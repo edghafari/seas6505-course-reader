@@ -1,0 +1,124 @@
+\CHAPTER{Artificial Intelligence and Partial Differential Equations}{``I want to model the whole world.'' --- H.}{}
+
+\section{Chapter Introduction}
+The opening sequence of \emph{Top Gun: Maverick} (2022) depicts an experimental aircraft accelerating toward 10 Mach before losing stability near 10.2 Mach, whereas the fastest nonfictional manned aircraft---the X-15---reached 6.7 Mach. Whether fictional or real, keeping high-speed aircraft aloft depends on four coupled families of \textbf{partial differential equations (PDEs)}: the \textbf{wave equation} for sound propagation across varying air densities, the \textbf{Navier--Stokes equations} for fluid dynamics and turbulence, the \textbf{G-equation} for engine combustion fronts, and material elasticity equations for structural airframe stress. \pe{A PDE is a rule that says how a quantity, such as temperature, air pressure, or stress, changes from place to place and moment to moment. Most of physics and engineering is written in PDEs.} Most PDEs admit no closed-form analytical formula, only weak solutions, and can develop singularities such as shock waves; consequently, PDE theorists spend careers proving solution existence and derivative regularity via integral inequalities.
+
+Figure~\ref{fig:ai-pde} sketches the three ways AI enters this chapter's story: physics-informed neural networks that build the equation into the training loss, neural operators that learn to map inputs such as initial conditions straight to solutions, and hybrid solvers that keep classical numerics and use machine learning to speed them up.
+
+\FIG{fig/ai_pde.jpg}{Artificial intelligence and partial differential equations. Left: a physics-informed neural network $u_\theta(x,t)$ trained on $\mathcal{L}=\mathcal{L}_{\text{Data}}+\mathcal{L}_{\text{PDE}}+\mathcal{L}_{\text{Boundary}}+\mathcal{L}_{\text{Initial}}$, with derivatives from automatic differentiation (Navier--Stokes example). Center: a Fourier neural operator learning $G:a\mapsto u$ by filtering in the frequency domain, which lets it run at resolutions it was not trained on. Right: hybrid AI--PDE solvers (learned preconditioners, closure models, super-resolution, PDE discovery) and applications in fluid dynamics, weather, materials, and medicine.\label{fig:ai-pde}}
+
+\section{Can AI Step In?}
+Traditional PDE solvers require bespoke grids, boundary conditions, and parameter sweeps for every single equation instance. Deep learning raises two reciprocal questions that structure this chapter:
+
+\begin{enumerate}
+
+\item \textbf{What can AI do for PDEs?} Can neural networks learn solution operators across variations in PDE parameters, irregular geometries, and high-dimensional spaces?
+
+%% ----p.92
+\item \textbf{What can PDEs do for AI?} Can PDE regularity theory, dynamic programming, and continuous-time transport equations explain and power modern AI?
+
+\end{enumerate}
+
+\pe{AI can make physics simulations thousands of times faster, and, in the other direction, the math of PDEs explains how today's image generators and reinforcement learners work.}
+
+\begin{update}{Two-Way Maturation by December 2026}
+Between 2022 and December 2026, AI and PDEs matured in both directions simultaneously. First, neural PDE solvers evolved from single-equation surrogates trained on $N = 10,000$ periodic trajectories into cross-domain \textbf{PDE foundation models} (Poseidon, Walrus) and \textbf{160-million-cell industrial surrogates} (Transolver-3). Second, PDEs moved from a specialized analysis tool (Sobolev training) to the \textbf{core generative engine} of modern AI through the Continuity Equation and the Fokker--Planck PDE.
+
+\end{update}
+
+\section{Numerical Solutions Are Very Valuable}
+Writing a differential equation is only the first step; we must solve it. Even when an analytical proof exists---for example, reducing a thin-film crystal PDE to an unrealistic 1D segment---realistic 2D or 3D laboratory geometries immediately trigger the \textbf{curse of dimensionality}: discretizing 100 points in 1D jumps to $100^2 = 10{,}000$ (and $100^3 = 1{,}000{,}000$ in 3D), while equations like the quantum Schrödinger equation, multi-asset Black--Scholes, and multi-agent Hamilton--Jacobi--Bellman (HJB) equations begin in hundreds or thousands of dimensions before discretization even starts. Irregular domain boundaries demand even denser meshes, inflating vector and matrix sizes. Above all, practitioners must \emph{model things that they care for}---grounding mathematical abstractions in physical reality rather than pursuing sterile analytical exercises. \pe{Grid-based methods become hopeless as dimensions grow: each extra dimension multiplies the number of grid points by 100, which is why problems such as pricing options on 100 stocks need the AI methods of Section 13.9.}
+
+\section{Discretization and the Curse of Dimensionality}
+To reconcile continuous PDEs with discrete computers, we first mesh the domain and then discretize the differential operator using one of four classical paradigms: \textbf{Finite Differences} (deterministic, suited to regular spatial grids and time), \textbf{Finite Elements} (deterministic, suited to complex or time-varying geometries), \textbf{Variational / Energy Methods} (equivalent to minimizing an energy functional $\nabla E(u) = 0),$ and \textbf{Monte Carlo Methods} (probabilistic random walks aggregating pointwise expectations). \pe{Computers cannot handle a continuous region, so we sample it at a finite set of points (a mesh) and replace rates of change with differences between neighboring points.}
+
+For the 1D heat equation $u_t = \alpha u_{xx}$ on $x \in (0,1)$ with initial condition $u(x,0) = g(x)$ ($u_{i,0} = g_i$), applying a forward difference in time (step $s$) and a second-order centered difference in space (step $h$) yields:
+\begin{equation} \frac{u_{i,j+1} - u_{i,j}}{s} = \alpha\frac{u_{i+1,j} - 2u_{i,j} + u_{i-1,j}}{h^2} \implies u_{i,j+1} = \frac{\alpha s}{h^2}\big(u_{i+1,j} - 2u_{i,j} + u_{i-1,j}\big) + u_{i,j}, \end{equation}
+for interior spatial nodes $i = 1, \ldots, n$ and time steps $j = 0, 1, 2, \ldots$. Starting from $u_{i,1} = \frac{\alpha s}{h^2}(g_{i+1} - 2g_i + g_{i-1}) + g_i$, we march forward in time; this explicit scheme is stable only if $r = \alpha s/h^2 \leq \frac{1}{2}$ (Appendix B.10). \pe{Each point's next temperature is its current temperature nudged toward the average of its two neighbors, so heat spreads out step by step. The stability condition is a practical warning: if the time step is too large for the grid spacing, the numbers blow up into nonsense.}
+
+\FIG[0.86]{fig/img-093-027.png}{Coarse discrete numerical nodes ($n = 4$) compared against the exact analytical parabola $y(x) = 0.5x^2 + 0.5x - 1$ (Panel A, cf.\ Fig.~13-9) and the Gaussian heat kernel evolution of $u_t = u_{xx}$ (Panel B).\label{fig:heat}}
+\section{Finite Elements}
+Unlike finite differences, \textbf{Finite Element Methods (FEM)} operate on a weak (weighted, averaged, integrated-by-parts) formulation of the PDE. Consider the 2D Poisson equation in electrostatics on a circular or irregular domain $\Omega \subset \mathbb{R}^2$:
+\begin{equation} -\Delta u(x,y) = f(x,y) \quad (x,y) \in \Omega \subset \mathbb{R}^2, \qquad u(x,y) = 0 \quad (x,y) \in \partial\Omega. \end{equation}
+We approximate the infinite-dimensional solution $u(x, y)$ in a finite-dimensional subspace spanned by locally supported piecewise linear or polynomial basis functions over a triangular mesh:
+\begin{equation} u(x,y) \approx u_1\,\text{basis}_1(x,y) + u_2\,\text{basis}_2(x,y) + \cdots + u_n\,\text{basis}_n(x,y). \end{equation}
+Because each basis function is nonzero on only one or two adjacent mesh elements, global integrals reduce to sparse local element integrations. \pe{Finite elements cut an awkwardly shaped object, such as a car body or a bridge, into many small triangles and build the solution from simple pieces on each triangle. This is the standard method in structural and automotive engineering software.}
+
+\begin{update}{Scaling to 160-Million-Cell Industrial Meshes (Transolver-3)}
+Industrial CFD requires $> 10^{8}$ cells to resolve boundary layers; a single 100M-cell tensor at dimension 128 consumes 51.2 GB in FP32. While early neural surrogates (FNO, MeshGraphNet) stalled near $10^5$ cells and original Transolver peaked at 700,000 cells, \textbf{Transolver-3} (Tsinghua, 2026) scales Physics-Attention to 160M-cell industrial meshes (DrivAerML, AhmedML, NASA-CRM), outperforming Graph U-Net, GINO, MeshGraphNet, and AB-UPT on 9 of 10 metrics for drag ($C_d$) and lift ($C_l$). \pe{AI surrogates can now estimate the drag and lift on a full car or aircraft model almost instantly, letting engineers screen many designs before running slow, exact simulations on the best few.}
+
+\end{update}
+
+\section{Variational or Energy Methods}
+%% ----p.94
+When a PDE corresponds to the Euler--Lagrange condition $\nabla E(u) = 0$ of an energy functional, solving the PDE is equivalent to minimizing energy. For the heat equation $u_t = \Delta u$ with $u = 0$ on $\partial D$ and $u(x,0) = g(x)$, the solution slides in steepest descent down the Dirichlet energy functional in $L^{2}(D)$ toward a harmonic minimizer:
+\begin{equation} E(u) = \frac{1}{2}\int_D|\nabla u(x,t)|^2\,dx, \qquad u_t = \Delta u = -\nabla_{L^2(D)}E(u), \qquad \min_{u = 0 \text{ on } \partial D}\ \frac{1}{2}\int_D|\nabla u(x,t)|^2\,dx. \end{equation}
+\pe{Many physical laws mean ``nature settles into the lowest-energy state.'' Heat flow is literally gradient descent (Chapter 4) on an energy that measures how uneven the temperature is, so solving the PDE and minimizing that energy are the same task.} Similarly, finding the shortest path between $(x_1, y_1)$ and $(x_2, y_2)$ in $\mathbb{R}^{2}$ minimizes the arc-length functional:
+\begin{equation} \min_{y(x_1) = y_1,\ y(x_2) = y_2}\int_{x_1}^{x_2}\sqrt{1 + y'(x)^2}\,dx. \end{equation}
+\pe{Here the unknown is a whole curve; minimizing its total length over all curves through the two points gives, as expected, a straight line.}
+
+\section{Integral Transforms \& Solution Operators}
+The \textbf{Fourier transform} converts spatial differentiation into algebraic multiplication in frequency space $\xi$ and converts convolution into pointwise multiplication:
+\begin{equation} \text{F.T.}(f * g) = \hat{f}(\xi)\hat{g}(\xi), \qquad \text{F.T.}(u_x) = i\xi\,\hat{u}(\xi), \qquad \text{F.T.}(u_{xx}) = -\xi^2\hat{u}(\xi). \end{equation}
+\pe{Rewriting a signal as a sum of waves turns hard calculus into easy algebra: taking a derivative becomes multiplying by the frequency.} Applying the Fourier transform to the 1D infinite-rod heat
+equation $u_t(x,t) = \alpha u_{xx}(x,t)$ with $u(x,0) = u_0(x)$ yields $\hat{u}_t(\xi,t) = -\alpha\xi^2\hat{u}(\xi,t)$, whose solution is $\hat{u}(\xi,t) = e^{-\alpha\xi^2t}\hat{u}_0(\xi)$. Inverting back to $x$-space produces the exact Green's-function heat kernel convolution:
+\begin{equation} u(x,t) = \text{F.T.}^{-1}\big(e^{-\alpha\xi^2t}\hat{u}_0(\xi)\big) = \int_{-\infty}^{\infty}\frac{1}{\sqrt{4\pi\alpha t}}\,e^{-\frac{(x-s)^2}{4\alpha t}}\,u_0(s)\,ds. \end{equation}
+\pe{In frequency terms, heat flow simply fades each wave, with fast wiggles fading fastest. Back in space, that means the starting temperature profile gets blurred by a widening bell curve, exactly the Gaussian blur of image editing (Fig.~\ref{fig:heat}, Panel B).}
+
+For general dynamical systems, reformulating an ODE as a fixed-point integral equation $u = F(u)$ yields Picard's iteration. For $u'(t) = u(t)$ with $u_0(t) = 1$, $u_n(t) = 1 + \int_0^t u_{n-1}(s)\,ds = \sum_{k=0}^{n}\frac{t^k}{k!} \to e^t$. Writing the solution operator $u(t) = \mathcal{G}(a(t))$ gives $\mathcal{G}(a(t)) = u_0 + \int_{t_0}^{t} f\big(\mathcal{G}(a(s)), a(s), s\big)\,ds$. Crucially,
+because operators map functions to functions rather than points to points, neural operators achieve mesh independence: $a(t)$ and $u(t)$ can be discretized at different grids or resolutions. \pe{A solution operator is a machine that takes a whole input function (the initial conditions or material properties) and returns the whole solution function. Learning that machine, rather than one answer, lets a model solve new cases instantly and at any resolution.}
+
+\section{AI for PDEs \& Neural Operators}
+%% ----p.95
+Standard neural networks approximate mappings between finite-dimensional spaces; \textbf{neural operators} approximate mappings between infinite-dimensional function spaces. Under the \textbf{Universal Approximation Theorem for Operators}, for any continuous nonpolynomial $\sigma$, Banach space $X$, compact sets $K_1 \subset X$, $K_2 \subset \mathbb{R}^d$, compact $V \subset C(K_1)$, and continuous nonlinear operator $\mathcal{G} : V \to C(K_2)$, for any $\epsilon > 0$ there exist constants such that:
+\begin{equation} \Big|\mathcal{G}(u)(y) - \sum_{k=1}^{p}\sum_{i=1}^{n} c_i^k\,\sigma\Big(\sum_{j=1}^{m}\xi_{ij}^k u(x_j) + \theta_i^k\Big)\,\sigma(\omega_k \cdot y + \zeta_k)\Big| < \epsilon \qquad \forall u \in V,\ y \in K_2. \end{equation}
+\pe{Just as an ordinary network can approximate any function (Chapter 4), a network of this two-part form can approximate any reasonable solution operator: one part reads the input function at sample points, the other handles the location $y$ where you want the answer.} In practice, iterative neural operators compose global integral kernels with local linear transformations:
+\begin{equation} u_{n+1}(x) = \sigma\Big(\int_D \text{kernel}\big(x, s, a(x), a(s); \omega\big)\,u_n(s)\,ds + Wu_n(x)\Big). \end{equation}
+\pe{Each layer mixes information from the whole domain (the integral, a learned version of the heat kernel above) with a local adjustment at each point, then applies an activation.} Three foundational architectures launched this field: \textbf{DeepONet} (Lu et al., 2020), \textbf{Graph Kernel Networks} (Li et al., 2020), and the \textbf{Fourier Neural Operator (FNO)} (Li et al., 2021), which required $N = 10{,}000$ Navier--Stokes pairs ($\nu = 10^{-4}$) on uniform periodic grids.
+
+\FIG[0.86]{fig/img-095-028.png}{December 2026 scaling breakthroughs: industrial CFD mesh capacity reaching 160M cells in Transolver-3 (Panel A) and derivative-free DRDM scaling parabolic PDEs to $10^5$D and HJB to $10^4$D (Panel B).}
+\begin{update}{PDE Foundation Models, FC-PINO \& Hybrid NeuralGCM (2024--2026)}
+
+\begin{itemize}
+
+\item \textbf{Poseidon} (ETH Zurich): Uses a multiscale scOT (SwinV2 + ConvNeXt) and semigroup all2all pretraining (77,840 trajectories $\to$ 5.11M pairs), matching FNO's 1,024-sample accuracy in just 20 samples (50$\times$ gain) across 15 OOD PDEs.
+
+\item \textbf{Walrus} (Polymathic AI, Nov 2025): A 1.3B-parameter transformer pretrained across 19 physical scenarios and 63 fields (astrophysics, MHD, rheology, fluids).
+
+\item \textbf{FC-PINO} (Caltech, Oct 2026): Uses well-conditioned Fourier Continuation to eliminate boundary Gibbs phenomena on non-periodic domains.
+
+\item \textbf{NeuralGCM} (Google \& ECMWF): Couples a differentiable JAX spectral dynamical core with learned subgrid physics, beating ECMWF-ENS 95\% of the time on 2--15 day forecasts and running climate simulations $>$3{,}500$\times$ faster than NOAA X-SHiELD.
+
+\end{itemize}
+
+%% ----p.96
+\pe{As with language, physics now has pretrained foundation models that adapt to a new equation from a handful of examples; the most trusted weather models are hybrids that keep the known physics and learn only the parts that are hard to model.}
+
+\end{update}
+
+\section{Numerical Solutions of High-Dimensional Differential Equations}
+To overcome the curse of dimensionality in 100-asset Black--Scholes pricing or multi-agent systems, Han, Jentzen, and E (2018) reformulated high-dimensional parabolic PDEs as backward stochastic differential equations (\textbf{Deep BSDEs}), alongside Picard multilevel Monte Carlo (E et al., 2017). A January 2026 tutorial review (Zhang, Hu, Cai, \& Karniadakis) organizes solvers up to 1,000D into PDE residual PINNs, stochastic Feynman--Kac / DeepMartNet networks, and derivative-free random-difference methods. Crucially, the \textbf{Deep Random Difference Method (DRDM)} (Cai, Fang, \& Zhou, Jan 2026) avoids $d \times d$ Hessian automatic differentiation by approximating convection-diffusion via first-order random differences along Euler--Maruyama paths, scaling accurately to $10^5$D parabolic PDEs and $10^4$D HJB equations. \pe{Instead of filling space with a grid, these methods simulate many random paths and train a network to match what happens along them; random sampling does not suffer the curse of dimensionality the way grids do.}
+
+\Needspace{12\baselineskip}
+\section{Hamilton--Jacobi--Bellman PDE for Dynamic Programming}
+In optimal control and deterministic reinforcement learning, a state vector $\vec{x}(t)$ evolves under policy $\vec{a}(t)$
+via $\frac{d\vec{x}(t)}{dt} = \vec{f}(\vec{x}(t), \vec{a}(t), t)$, minimizing cumulative cost:
+\begin{align}
+\text{Cost}(\vec{x}(t), \vec{a}(t), t_{\text{initial}}, t_{\text{final}}) &= \text{Cost}_{\text{final}}(\vec{x}(t_{\text{final}}), t_{\text{final}}) + \int_{t_{\text{initial}}}^{t_{\text{final}}}\text{Cost}_{\text{incremental}}(\vec{x}(s), \vec{a}(s))\,ds,\\
+\text{Value}(\vec{x}(t_{\text{initial}}), t_{\text{initial}}, t_{\text{final}}) &= \min_{\vec{a}(t)}\ \text{Cost}(\vec{x}(t), \vec{a}(t), t_{\text{initial}}, t_{\text{final}}).
+\end{align}
+\pe{Total cost is the running cost along the way plus a final cost at the end; the value is the cheapest total any control strategy can achieve from where you start.} By Bellman's optimality principle
+$\big(\text{Value}(t_{\text{initial}}, t_{\text{final}}) = \text{Value}(t_{\text{initial}}, t_{\text{mid}}) + \text{Value}(t_{\text{mid}}, t_{\text{final}})$ along $\vec{x}^*(t)\big)$, the value function satisfies the \textbf{Hamilton--Jacobi--Bellman (HJB) PDE} solved backward from $\text{Value}(\vec{x}(t_{\text{final}}), t_{\text{final}}) = \text{Cost}_{\text{final}}$:
+\begin{equation} -\frac{\partial\,\text{Value}}{\partial t} = \min_{\vec{a}(t)}\Big[\Big(\frac{\partial\,\text{Value}}{\partial\vec{x}}\Big)^T\vec{f}(\vec{x}(t), \vec{a}(t)) + \text{Cost}_{\text{incremental}}(\vec{x}(t), \vec{a}(t))\Big]. \end{equation}
+\pe{HJB is Bellman's equation from Chapter 11 in continuous time: at every moment, pick the action that best balances the cost right now against how it moves you toward cheaper future states. It is solved backward from the deadline, like planning a trip from the arrival time.} Because HJB solutions are generally non-smooth, theory relies on weak viscosity or mini-max solutions in Sobolev spaces, high-dimensional Hopf formulas (Darbon \& Osher, 2016), and Neuro-Dynamic Programming (Bertsekas et al., 1996).
+
+\section{PDEs for AI? (From Sobolev Training to 2026 Generative PDEs)}
+%% ----p.97
+Chapter 13 closed by noting how PDE regularity theory and Sobolev training (Czarnecki et al., 2017) could analyze neural networks. By March 2026 (MIT CSAIL 6.S184, Holderrieth \& Erives), PDEs sit at the very center of generative AI: models such as Stable Diffusion 3, FLUX, and AlphaFold 3 transport a Gaussian prior $p_{\text{init}} = \mathcal{N}(0, I_d)$ to $p_{\text{data}}$ along a probability path $p_t(x)$. Deterministic Flow Matching ODEs $\frac{d}{dt}X_t = u_t(X_t)$ are governed by the \textbf{Continuity Equation}, while Score-Based Diffusion SDEs $dX_t = u_t(X_t)\,dt + \sigma_t\,dW_t$ evolve under the parabolic \textbf{Fokker--Planck PDE}:
+\begin{equation} \frac{\partial p_t}{\partial t} + \nabla \cdot (p_t u_t) = 0 \quad \text{(Flow Matching)}, \qquad \frac{\partial p_t}{\partial t} = -\nabla \cdot (p_t u_t) + \frac{1}{2}\sigma_t^2\Delta p_t \quad \text{(Diffusion)}. \end{equation}
+\pe{Think of all possible images as a cloud of probability. Image generators move this cloud, like a fluid, from a shapeless blob of noise to the shape of real images. The continuity equation says the probability is carried along without being created or destroyed; diffusion adds the spreading term from the heat equation.}
+
+\section{Other Considerations \& Chapter Summary}
+%% ----p.98
+Across both physics and generative modeling, conservation laws and boundary conditions define physical validity; integral kernel operators bridge discrete meshes to continuous physics; and Bellman optimality together with Feynman--Kac stochastic calculus unify optimal control, quantitative finance, and continuous-time generative AI. \pe{Whether simulating airflow or generating images, the same few equations describe how things spread, flow, and settle; AI now makes them fast enough to use at scale.}
+

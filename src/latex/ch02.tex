@@ -1,0 +1,179 @@
+\CHAPTER{Data, Data, Data}{``Maybe if I know where it all came from, and why, I would know where it's all headed, and why.''}{H.}
+
+\section{Chapter Introduction}
+Data is the fuel that powers modern AI systems. Chapter 2 introduces the data types, modeling distinctions, and statistical vocabulary---random variables, joint probability density functions, expectation, variance, covariance, standard distributions, and A/B testing---needed to understand how machines extract insights and make predictions from complex information. \pe{Every model is only as good as the data behind it, and the tools in this chapter are how we describe data: where its typical value sits, how much it varies, and how its pieces move together.}
+
+\section{The AI Taxonomy: Perception, Understanding, and Control AI}
+Chapter 2 divides data-driven AI into three functional domains:
+
+\begin{itemize}
+
+\item \textbf{Perception AI:} Statistical learning from data in which an agent perceives its environment, models patterns, and makes predictions (the primary focus of this book). \pe{Example: recognizing a tumor in a scan or a word in speech.}
+
+%% ----p.12
+\item \textbf{Understanding AI:} Reasoning, semantic comprehension, and causal abstraction beyond surface pattern recognition. \pe{Example: explaining why a patient's condition changed, not just predicting that it will.}
+
+\item \textbf{Control AI:} Physical actuation and motor control in robotics and cyber-physical systems. \pe{Example: steering a drone or adjusting a power grid in real time.}
+
+\end{itemize}
+
+\begin{update}{Trillion-Parameter MoE Scale \& KV-Cache Arithmetic}
+By December 2026, unified multimodal Mixture-of-Experts (MoE) models integrate perception, reasoning, and tool control across \textbf{1T to 2.4T total parameters} (e.g., Qwen3.8-2.4T-A95B, DeepSeek V4 Pro 1.6T, Mistral Large 4 1T) with \textbf{1M+ token context windows}. Under 4-bit quantization ($\sim 0.5$ bytes/parameter), a 27B model requires $\sim 14$ GB and a 70B model requires $\sim 35$ GB for weights alone, while the KV cache ($2LH_{kv}d_hb$ bytes/token; $\approx 10.7$ GB per 32K tokens for Llama-3-70B, FP16) shifts the bottleneck to memory bandwidth. \pe{A ``Mixture of Experts'' model has many specialist sub-networks but uses only a few for each word, so it is huge on disk yet cheaper to run. ``4-bit quantization'' stores each number with fewer digits to save memory. The KV cache is the model's short-term memory of the conversation, and it grows with every word, so long conversations need a lot of memory.}
+
+\end{update}
+
+\section{Data Challenges: Interactions, Performance, Volume, and Structure}
+Working with real-world data involves four recurring challenges:
+
+\begin{enumerate}
+
+\item \textbf{Feature interactions:} High-dimensional features interact in complex linear and nonlinear ways. \pe{A ``feature'' is one measured input, such as age or blood pressure; features often matter in combination rather than alone.}
+
+\item \textbf{Performance and ground truth:} Missing, noisy, or incomplete labels complicate model verification. \pe{If the ``right answers'' you train on are wrong, the model learns the mistakes.}
+
+\item \textbf{Volume and high dimensionality:} Processing massive feature spaces requires scalable linear algebra and hardware.
+
+\item \textbf{Structure (Structured vs. Unstructured Data): Structured data} is organized in rows (instances) and columns (features, e.g., height, weight, gender, health index). \textbf{Unstructured and semistructured data} includes audio files, social media posts, images, video, emails, and fragmented hospital or military archives. \pe{Structured data looks like a spreadsheet; unstructured data is everything else, and it is most of the world's data.}
+
+\end{enumerate}
+
+\begin{update}{Native Multimodality, TabPFN-3.5 \& Governed Context}
+Unified multimodal models now ingest scanned PDFs, audio, and video natively, while \textbf{Tabular Foundation Models (TabPFN-3.5)} process up to \textbf{1,000,000 rows} $\times$ \textbf{6,000 features} in a single forward pass using Fourier feature encodings and in-context empirical CDF (ECDF) ranks $u \in (0,1)$; SAP acquired Prior Labs in 2026 (terms undisclosed) and committed more than EUR 1 billion to it over four years. Meanwhile, enterprise analyses (Oct 2026) identify governed operational context---not model weights---as the primary enterprise bottleneck. \pe{Pretrained table models can now read a whole spreadsheet and predict without being trained on it; for companies, the hard part is now feeding models the right, approved information.}
+
+\end{update}
+
+\section{Real Data Versus Simulated Data}
+%% ----p.13
+\textbf{Real data} is collected through physical observations---sensors, surveys, medical questionnaires, telescopes, websites, stock markets, and controlled experiments. It is noisy and imperfect, and we do not know the exact mathematical function or probability distribution that generated it.
+
+\textbf{Simulated data} is generated from a known mathematical function or sampled from a known probability distribution---ranging from PDEs for turbulent flows, protein folding, and heat diffusion to Disney animation physics (water in \emph{Moana}, hair in \emph{Frozen}) and Chapter 2's 5,000-row linear simulation: weight = $-314.5 + 7.07 \times$ height. \pe{Simulated data is useful for testing a method because you know the true answer in advance; real data is what the method must eventually handle.}
+
+\begin{update}{Shrinking Web Crawls, Synthetic Distillation \& Model Collapse}
+\begin{itemize}
+\item \textbf{Shrinking Web Crawls:} Cloudflare data (Dec 2026) showed Google crawled $\sim 13$ pages per referral versus 1,655 for OpenAI and 71,200 for Anthropic. In a Nov 2, 2026 study of the top 1,000 Tranco domains, CrawlerBros measured \texttt{robots.txt} disallow rates of 25.3\% (CCBot), 22.4\% (GPTBot), 22.2\% (ClaudeBot), 19.2\% (Google-Extended), and 11.8\% (OAI-SearchBot) vs. 2.7\% for Googlebot (Fig. 2.1), alongside default-deny infrastructure, EU AI Act training summaries, and copyright litigation. \pe{More websites are blocking AI companies from copying their pages, so fresh human-written training data is getting harder to collect.}
+
+\item \textbf{Synthetic Distillation vs. Model Collapse:} Human preference labeling costs \$1--\$10+ per prompt vs.\ $<$\$0.01 for AI feedback, fueling 10B-token corpora (OpenThoughts 3) and clinical twins (372 papers in 2025, yet only 5\% using real clinical data). However, Shumailov et al. (\emph{Nature}, 2024) showed recursive training on synthetic outputs causes \textbf{model collapse} and tail-knowledge erosion, requiring real-data anchoring and on-policy distillation. \pe{Training models on text written by other models is cheap, but repeated over generations it is like photocopying a photocopy: rare details fade first.}
+
+\end{itemize}
+
+\end{update}
+
+\FIG[0.86]{fig/img-013-001.png}{November 2026 AI crawler \texttt{robots.txt} disallow rates across the top 1,000 Tranco domains compared with traditional search indexing (CrawlerBros, Nov 2026).}
+\section{Mathematical Models: Linear Versus Nonlinear}
+A \textbf{linear model} combines features linearly with unknown weights $\omega_i$ and bias $\omega_0$:
+\[ f(x_1,x_2,x_3) = \omega_0 + \omega_1 x_1 + \omega_2 x_2 + \omega_3 x_3, \]
+%% ----p.14
+which produces a straight line in 1D (weight $= \omega_0 + \omega_1 \times \text{height}$) or a flat hyperplane in higher dimensions. \pe{``Linear'' means each input adds its own fixed contribution: double an input and its contribution doubles.} \textbf{Nonlinear models} capture curved and multiplicative feature interactions, such as:
+\begin{gather*}
+f(x_1,x_2,x_3) = \omega_0 + \omega_1\sqrt{x_1} + \omega_2\frac{x_2}{x_3}, \qquad f(x_1,x_2,x_3) = \omega_0 + \omega_1 x_1^2 + \omega_2 x_2^2 + \omega_3 x_3^2,\\
+f(x_1,x_2,x_3) = \omega_1 e^{x_1} + \omega_2 e^{x_2} + \omega_3\cos(x_3).
+\end{gather*}
+\pe{Nonlinear models let effects bend, flatten out, or depend on each other, as when a drug helps at low doses but harms at high ones. Start with a linear model; move to a nonlinear one when a plot of the data clearly curves.} In Chapter 2's two Kaggle real-data explorations, Dataset 1 (conditioning on Health Index 3) and Dataset 2 (showing a bimodal mixture of male and female clusters) contrast sharply with the straight-line simulated dataset (Fig. 2.2).
+
+\FIG[0.86]{fig/img-014-002.png}{Simulated linear height-weight data (weight = $-314.5 + 7.07$ height) versus a bimodal real-data population mixture.}
+\section{Random Variables, Joint PDFs, and Bayes' Rule}
+A \textbf{random variable} assigns numerical values to random outcomes. When modeling multiple variables simultaneously, we study their \textbf{joint probability distribution} $f(x_1, x_2, \ldots, x_n, \omega)$---whose complexity grows exponentially with dimension (the \textbf{curse of dimensionality}). \pe{A joint distribution describes how several quantities vary together, like height and weight. With many quantities, the number of combinations explodes, which is why AI needs so much data.} Conditioning on observed features (slicing a joint density, e.g., $f(x_1 = 1.2, \omega)$) connects directly to \textbf{Bayes' Rule} and the product rule for probabilities:
+\[ P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}, \qquad P(A,B) = P(A \mid B)\,P(B). \]
+%% ----p.15
+\pe{Bayes' Rule updates a belief when new evidence arrives. Read $P(A \mid B)$ as ``the chance of $A$ given that we saw $B$.'' Example: the chance a patient has a disease given a positive test depends on how accurate the test is and on how common the disease is to begin with. Use it whenever you reason from evidence back to causes, as in spam filters and diagnosis.} Chapter 2 illustrates generative sampling from learned joint distributions via DeepMind's \textbf{WaveNet} (2016) generating raw audio waveforms.
+
+\begin{update}{Unified Speech-Text Models}
+By late 2026, autoregressive audio generation evolved into real-time unified speech-text models---including Mistral \textbf{Voxtral}, Amazon \textbf{Nova 2 Sonic}, \textbf{Gemini 3.8 Flash TTS}, \textbf{GPT Live Transcribe}, and Microsoft \textbf{MAI-Transcribe-2}---streaming low-latency multimodal audio directly from learned joint distributions. \pe{Voice assistants now generate speech the same way language models generate text: one small piece at a time, each chosen from a learned probability distribution.}
+
+\end{update}
+
+\section{Expectation, Mean, Variance, and Uncertainty}
+Four quantities quantify center and spread:
+
+\begin{itemize}
+
+\item \textbf{Expectation} (theoretical average outcome) for discrete and continuous random variables:
+\[ E[X] = \sum_i x_i P(X = x_i), \qquad E[X] = \int_{-\infty}^{\infty} x\, f(x)\, dx. \]
+\pe{The expectation is the long-run average: weight each possible value by how likely it is and add them up. The integral is the same idea for a smooth range of values.}
+
+\item \textbf{Sample mean} (observed average across $m$ data points):
+\[ \bar{x} = \frac{1}{m}\sum_{i=1}^{m} x_i. \]
+\pe{This is the ordinary average of the data you actually have.}
+
+\item \textbf{Variance and standard deviation} (quantifying uncertainty and spread):
+\[ \operatorname{Var}(X) = \sigma^2 = E\big[(X - E[X])^2\big], \qquad \sigma = \sqrt{\operatorname{Var}(X)}, \]
+with sample variance $s^2 = \frac{1}{m}\sum_{i=1}^{m}(x_i - \bar{x})^2$ (or $\frac{1}{m-1}$ for unbiased estimation). \pe{Variance is the average squared distance from the mean; the standard deviation is its square root, back in the original units. A small value means the data cluster tightly; a large one means predictions built on it are less certain.}
+
+\end{itemize}
+
+By the \textbf{Law of Large Numbers}, as the sample size $m \to \infty$, the sample mean $\bar{x}$ converges to the theoretical expectation $E[X].$ \pe{More data gives a more trustworthy average, which is why larger samples and test sets give more reliable conclusions.}
+
+\section{Covariance, Correlation, Standardization, and Normalization}
+For multiple variables $X_{i}$ and $X_{j}$ with $t$ observations and means $\bar{x}_i, \bar{x}_j$, covariance and Pearson correlation measure linear co-movement:
+\[ \sigma_{ij} = \operatorname{Cov}(X_i, X_j) = \frac{1}{t}\sum_{k=1}^{t}\big(x_i(k) - \bar{x}_i\big)\big(x_j(k) - \bar{x}_j\big), \qquad \rho_{ij} = \frac{\sigma_{ij}}{\sigma_i\sigma_j} \in [-1, 1]. \]
+%% ----p.16
+\pe{Covariance asks: when one variable is above its average, is the other one too? Correlation rescales that answer to lie between $-1$ (move in opposite directions) and +1 (move together), with 0 meaning no straight-line relationship. Correlation is not causation.} Chapter 2 defines three essential feature-scaling transformations:
+\begin{gather*}
+\text{Standardization (z-score): } z_i = \frac{x_i - \bar{x}}{\sigma}, \qquad \text{Min-max scaling ([0,1]): } x_i' = \frac{x_i - x_{\min}}{x_{\max} - x_{\min}},\\
+\text{Unit-vector normalization: } \hat{\vec{v}} = \frac{\vec{v}}{\|\vec{v}\|_2}.
+\end{gather*}
+\pe{These put features on a common scale so that one measured in dollars does not drown out one measured in years. A z-score says how many standard deviations a value sits from average; min-max squeezes values into 0--1; unit-vector normalization keeps only direction, which is how text embeddings are compared. Scale features before training most models other than trees.}
+
+\section{The Various Uses of the Word ``Distribution''}
+In data science and AI, \emph{distribution} carries four distinct meanings: (1) an empirical histogram of observed samples, (2) a discrete PMF/CDF assigning probabilities to countable outcomes, (3) a continuous PDF/CDF where probabilities equal integrals over intervals, and (4) a joint multivariable distribution over feature vectors. \pe{In every case, a distribution answers ``which values are likely, and how likely?''; the four meanings differ only in whether the values are counted, measured, observed, or combined.}
+
+\section{Distribution of Data: The Uniform Distribution}
+The continuous uniform distribution models evenly distributed data over $(x_{\min}, x_{\max})$ with constant density (Fig. 2.3, left):
+\[ f(x; x_{\min}, x_{\max}) = \begin{cases} \dfrac{1}{x_{\max} - x_{\min}} & \text{for } x_{\min} < x < x_{\max},\\[4pt] 0 & \text{otherwise.}\end{cases} \]
+\pe{Every value in the range is equally likely, like a fair spinner.} Uniform random number generators on $[0,1]$ underpin computer simulations for sampling from arbitrary probability distributions. \pe{Computers start from uniform random numbers and transform them to imitate any other distribution.}
+
+\FIG[0.86]{fig/img-016-003.png}{Reproduced Chapter 2 density plots: Uniform PDF on $[0,1]$ (Fig.~2-8) and Standard Normal PDF $g(x;0,1)$ (Fig.~2-9).}
+%% ----p.17
+\section{Distribution of Data: The Bell-Shaped Normal (Gaussian) Distribution}
+Among all distributions with a fixed variance, the \textbf{normal (Gaussian) distribution} encodes the maximum uncertainty (least prior knowledge). Its univariate PDF with mean $\mu$ and standard deviation $\sigma$ is (Fig. 2.3, right):
+\[ g(x;\mu,\sigma) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big). \]
+\pe{This is the familiar bell curve: most values sit near the mean $\mu$, and $\sigma$ sets how wide the bell is. About 68\% of values fall within one standard deviation of the mean and 95\% within two. It is the default assumption for measurement noise because it assumes nothing beyond an average and a spread.}
+
+For two random variables $(x,y)$ with means $\vec{\mu} = \left(\begin{smallmatrix}\mu_1\\ \mu_2\end{smallmatrix}\right)$, standard deviations $\left(\begin{smallmatrix}\sigma_1\\ \sigma_2\end{smallmatrix}\right)$, correlation $\rho$, and covariance matrix $\Sigma = \left(\begin{smallmatrix}\sigma_1^2 & \rho\sigma_1\sigma_2\\ \rho\sigma_1\sigma_2 & \sigma_2^2\end{smallmatrix}\right)$, the bivariate normal PDF (Fig.~2.4) is:
+\[ g(x,y;\mu_1,\sigma_1,\mu_2,\sigma_2,\rho) = \frac{1}{\sqrt{(2\pi)^2\det(\Sigma)}}\exp\Big(-\frac{1}{2}\begin{pmatrix} x-\mu_1 & y-\mu_2\end{pmatrix}\Sigma^{-1}\begin{pmatrix} x-\mu_1\\ y-\mu_2\end{pmatrix}\Big), \]
+or in compact vector notation with $\vec{u} = (x,y)^T$:
+\[ g(\vec{u};\vec{\mu},\Sigma) = \frac{1}{\sqrt{(2\pi)^d\det(\Sigma)}}\exp\Big(-\frac{1}{2}(\vec{u}-\vec{\mu})^T\Sigma^{-1}(\vec{u}-\vec{\mu})\Big). \]
+\pe{The multivariable version is a bell-shaped hill instead of a curve. The covariance matrix $\Sigma$ records each variable's spread and how each pair moves together, which tilts and stretches the hill.} For $d = 100$ features, $\vec{\mu}$ has 100 entries and $\Sigma$ is a $100 \times 100$ matrix with 100 variances on the diagonal and $\binom{100}{2} = 4{,}950$ distinct pairwise covariances off the diagonal. \pe{That growth in the number of pairs is the curse of dimensionality in action.}
+
+\FIG[0.86]{fig/img-017-004.png}{Reproduced Chapter 2 bivariate Gaussian visualizations: 3D PDF surface (Fig. 2-10) and 6,000 sampled points with contour lines (Fig. 2-11).}
+\section{Distribution of Data: Other Important and Commonly Used Distributions}
+%% ----p.18
+Chapter 2 surveys eleven additional distributions essential across AI and engineering. \pe{Each one is a ready-made shape for a common kind of data; choose by what you are modeling.}
+
+\begin{itemize}
+
+\item \textbf{Weibull \& Exponential:} Continuous; Exponential models constant-rate event waiting times, while Weibull models time-varying failure rates via shape, scale, and location parameters. \pe{Use them for time until the next customer, failure, or request.}
+
+\item \textbf{Log-normal:} Continuous; $\ln(X) \sim \mathcal{N}$, arising from products of positive variables (e.g., petroleum reserves, daily security price ratios). \pe{Use it for positive quantities that grow by percentages.}
+
+\item \textbf{Chi-squared ($\boldsymbol{\chi^2}$):} Continuous; sum of squares of independent standard normal variables, underpinning variance estimation, goodness-of-fit, and independence tests. \pe{Mostly a tool for statistical tests rather than for modeling data directly.}
+
+\item \textbf{Pareto:} Continuous heavy-tailed distribution parameterized by $\alpha$ (supercomputer job times, income, social-network degree, internet traffic; in 2026, governs bursty reasoning-token lengths). \pe{Use it when a few cases are enormous, the ``80/20'' pattern.}
+
+\item \textbf{Student's $\boldsymbol{t}$:} Continuous; bell-shaped with heavier tails for small samples with unknown population variance. \pe{A more cautious bell curve for when you have little data.}
+
+\item \textbf{Beta:} Continuous; produces random values on a bounded interval $[0,1]$. \pe{Natural for modeling a rate or probability, such as a click-through rate.}
+
+\item \textbf{Cauchy:} Continuous; pathological distribution with undefined mean and variance, generated via tangents of random angles. \pe{A warning case: with extreme outliers, averages can be meaningless.}
+
+\item \textbf{Gamma:} Continuous; waiting time until $n$ independent events occur.
+
+\item \textbf{Negative Binomial:} Discrete; number of independent trials needed to achieve $r$ successes. \pe{Also used for counts that vary more than expected, such as daily incident reports.}
+
+\item \textbf{Hypergeometric:} Discrete; sampling without replacement where trials are not independent. \pe{Use it when drawing from a small pool changes the odds, as in auditing a fixed batch of records.}
+
+\end{itemize}
+
+\section{A/B Testing}
+Classical single-blind and double-blind \textbf{A/B split tests} (widely used at Microsoft, Amazon, LinkedIn, and Google) compare a control variant against a treatment variant using hypothesis testing to isolate causal impact. \pe{Randomly split users into two groups, change one thing for one group, and use statistics to check whether the difference in results is bigger than chance alone would produce. It is the standard way to prove that a change actually caused an improvement.}
+
+\begin{update}{Non-Deterministic LLM Evaluations}
+%% ----p.19
+Even at temperature 0, production LLMs are not fully deterministic: kernels that are not batch-invariant reorder floating-point reductions as batch sizes vary with load (Thinking Machines, 2025); run-to-run differences of up to $\sim$15\% are reported. Modern 2026 LLM A/B testing requires a four-stage framework: (1) five-layer isolation (prompt, model, retrieval, tools, routing), (2) 20--50+ offline regression baselines and shadow scoring, (3) deterministic code graders paired with LLM-as-a-Judge, and (4) continuous silent drift detection. \pe{The same question can get different answers from the same model, so a fair comparison must change only one component at a time and repeat each test many times.}
+
+\end{update}
+
+\section{Summary and Looking Ahead}
+%% ----p.20
+Chapter 2's statistical foundations---empirical vs. theoretical distributions (governing TabPFN-3.5 ECDFs and model-collapse tail detection), heavy-tailed Pareto workloads, Bayes' Rule, and variance control---remain the bedrock of 2026 AI engineering as we transition to \textbf{Chapter 3: Fitting Functions to Data}. \pe{Before fitting any model, know your data: its center, its spread, how its features move together, and which distribution best describes it.}
+

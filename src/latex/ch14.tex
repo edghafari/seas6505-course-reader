@@ -1,0 +1,106 @@
+\CHAPTER{Artificial Intelligence, Ethics, Mathematics, Law, and Policy}{``Torture the data enough and it will confess to anything.''}{Nobel Laureate Ronald Coase (1910--2013)}
+
+\section{Chapter Introduction}
+AI ethics sits at the intersection of philosophy, mathematics, law, and engineering, and this closing chapter carries one central imperative: \textbf{we need more technical practitioners situated in both AI and policy}. AI cannot be disentangled from governance; the two must evolve together. History warns that when powerful technologies scale across populations before guardrails exist, harms are routinely dismissed as isolated mistakes while accountability lags behind. Technical fluency in data pipelines, objective functions, and counterfactuals is therefore inseparable from legal and ethical stewardship. \pe{The math in this book decides who gets a loan, a job interview, or extra police attention. People who understand both the math and the law are needed to make those decisions fair and accountable.}
+
+\section{Good AI: Eight Pillars of Trustworthy Systems}
+Rather than treating terminology debates (explainability vs. interpretability, fairness vs. equity) as distractions, we focus on the operational end goal: systems must be trustworthy, accessible, and understandable to those who depend on them. Trustworthy AI rests on eight foundational pillars:
+
+\begin{enumerate}
+
+\item \textbf{Secure:} Physical and software security protocols must evolve continuously, especially as cloud computing moves both data and computation off local machines.
+
+%% ----p.99
+\item \textbf{Private:} Formal privacy standards must be paired with radical transparency about data ownership, intended use (e.g., drug discovery or personalized medicine), and both successes and failures.
+
+\item \textbf{Accomplishes What It Claims:} Formal verification and continuous edge-case testing must bound capabilities, limitations, and untested regimes.
+
+\item \textbf{Robust to Perturbations and Noise:} Small input perturbations must not trigger arbitrary output swings; noise tolerance must be mathematically quantified.
+
+\item \textbf{Efficient:} Real-world deployment demands computational efficiency across high-dimensional variables.
+
+\item \textbf{Fair:} Biased pipelines propagate unfair decisions; identifying and correcting data bias is prerequisite.
+
+\item \textbf{Accessible and Understandable:} Beneficial AI must be industrialized and made accessible to disadvantaged communities.
+
+\item \textbf{Transparent:} Clear, continuous communication of data sources, capabilities, and limitations builds public trust.
+
+\end{enumerate}
+
+\pe{Use the eight pillars as a checklist when reviewing any AI system: each one maps to math covered earlier, such as robustness to the condition number (Chapter 6), verification to logic (Chapter 12), and fairness to causal reasoning (Section 14.6).}
+
+\section{Policy Matters}
+In 2022, AI governance consisted largely of non-binding guidelines (such as the EU's Draft AI Ethics Guidelines, the U.S. National AI Initiative, and national research centers) alongside isolated enforcement actions---such as Clearview AI's May 2022 Illinois biometric privacy settlement restricting facial recognition primarily to government agencies, and U.S. sanctions scrutiny over Hikvision's surveillance deployments.
+
+\FIG{fig/img-099-029.png}{December 2026 governance and privacy landscape: phased binding enforcement of the EU AI Act (Panel A) and cloud privacy latency overhead comparing GPU Confidential Computing TEEs against FHE (Panel B).}
+%% ----p.100
+\begin{update}{Binding Statutory Enforcement in December 2026}
+By December 2026, voluntary aspirations have been replaced by live statutory enforcement:
+
+\begin{itemize}
+
+\item \textbf{EU AI Act (Regulation 2024/1689):} Entered into force August 1, 2024; Article 5 prohibitions and AI literacy took effect February 2, 2025; GPAI provider rules August 2, 2025; general application, including Article 50 transparency and California's CAITA, August 2, 2026. The July 2026 Digital Omnibus moved high-risk obligations to December 2, 2027 (Annex III) and August 2, 2028 (Annex I).
+
+\item \textbf{Anti-Fraud Enforcement:} U.S. SEC, DOJ, and FTC ``AI washing'' prosecutions now directly audit corporate technical claims and model logs against misleading capability assertions.
+
+\end{itemize}
+
+\pe{AI rules are now law with deadlines and penalties, and regulators check that what a company claims its AI does matches what the logs show. Engineers' documentation is now legal evidence.}
+
+\end{update}
+
+\section{Privacy: Homomorphic Encryption vs. Confidential Computing}
+Cloud AI creates a tension between computational scale and data confidentiality. Chapter 14 highlighted \textbf{Homomorphic Encryption (HE)}---citing MetaAI's Kristin Lauter on encrypted fitness tracking, encrypted ZIP-code weather queries, and encrypted chest X-ray diagnosis---while candidly questioning how engineers can troubleshoot models when they cannot inspect encrypted data. \pe{Homomorphic encryption lets a cloud server compute on data it cannot read, much like a locked glovebox you can work inside without seeing the contents.}
+
+\begin{update}{GPU Confidential Computing (TEEs) Dominates 2026 Production}
+As documented in Phala Cloud's 2026 comparison, \textbf{Fully Homomorphic Encryption (FHE)} computes directly on ciphertexts without trusting hardware, but remains 100$\times$ to 10{,}000$\times$ slower and restricts supported operations. Consequently, 2026 production cloud AI relies on \textbf{GPU Confidential Computing} via hardware Trusted Execution Environments (NVIDIA Hopper/Blackwell TEEs, Intel TDX, AMD SEV-SNP), which isolate memory enclaves with remote attestation at just 2\%--15\% overhead while running standard PyTorch workloads. \pe{In practice, companies trust a sealed hardware vault inside the chip instead: it is almost as fast as normal computing and can prove to you remotely that it is genuine, at the cost of trusting the chipmaker (Fig. 14.1, Panel B).}
+
+\end{update}
+
+\section{Addressing Fairness: From Static Vector Arithmetic to FairSteer}
+A baseline 2022 remedy for algorithmic bias subtracted gender directions in static Word2Vec embeddings (e.g., $\vec{w}_{\text{software engineer}} - \vec{w}_{\text{man}} + \vec{w}_{\text{woman}}$). However, static vector arithmetic does not transfer to deep autoregressive transformers where token representations shift contextually across dozens of layers. \pe{In word embeddings (Chapter 7), concepts such as gender show up as directions in space, so early fixes simply subtracted that direction; in modern models the meaning of a word changes with context, so a single fixed direction no longer works.}
+
+%% ----p.101
+In 2026, interpretability research uses dynamic \textbf{activation steering}. In \textbf{FairSteer} (ACL 2025 Findings), linear classifiers trained on intermediate LLM residual-stream activations detect social bias signatures with $>$ 90\% linear separability and inject contrastive debiasing vectors at inference time---mitigating bias across QA, counterfactuals, and open-ended generation without retraining. \pe{Steering watches the model's internal activity as it runs, detects when it is heading toward a biased answer, and nudges it back, without retraining the whole model.}
+
+\section{Bias vs. Discrimination: Counterfactual Mathematics}
+Popular discussions frequently conflate bias and discrimination, yet they require distinct mathematical frameworks:
+
+\begin{itemize}
+
+\item \textbf{Statistical Bias (Observational Association):} A pattern of association in observed data between a sensitive attribute $A$ and an outcome $Y$, detectable from observational conditionals $P(Y = 1 \mid A = a)$ without causal assumptions.
+
+\item \textbf{Discrimination (Counterfactual Causality):} Intentional or causal influence of a protected attribute immaterial to qualification. Detecting discrimination requires ascending from observation to Judea Pearl's do-calculus and counterfactual interventions:
+\begin{equation} P\big(Y_{do(A = a')} = 1 \mid A = a,\ X = x,\ Y = y\big) \neq P(Y = 1 \mid A = a,\ X = x). \end{equation}
+\pe{Bias is a gap in the numbers between groups, which may have many causes. Discrimination is a causal claim: would this same person, with the same qualifications, have received a different decision if only their protected attribute (race, sex, and so on) had been different? The equation asks exactly that ``what if'' question, using the causal tools of Chapters 9 and 11.} This exact counterfactual standard appears in U.S. case law: in \emph{Carson v. Bethlehem Steel Corp.} (1996), the Seventh Circuit defined employment discrimination by asking whether the employer would have taken the same action had the employee been of a different race, sex, religion, or national origin while everything else remained the same.
+
+\end{itemize}
+
+\section{Chemical Warfare Agents \& Dual-Use Biosecurity}
+Even models built for the highest human benefit---generative AI for drug discovery---carry severe dual-use risk. As Fabio Urbina and colleagues at Collaborations Pharmaceuticals demonstrated, a molecular generator trained to maximize therapeutic benefit and minimize toxicity can be inverted mathematically by simply flipping the sign of the toxicity term in its objective function:
+
+\begin{equation} \min_\theta\big(-\text{Benefit}(m_\theta) + \text{Toxicity}(m_\theta)\big) \longrightarrow \min_\theta\big(-\text{Benefit}(m_\theta) - \text{Toxicity}(m_\theta)\big). \end{equation}
+\pe{An optimizer pursues whatever goal it is given; changing one plus sign to a minus turned a medicine designer into a poison designer. The objective function is where values enter the math, so it deserves the most careful review.} In just 6 hours, that malicious sign flip generated 40,000 toxins, including known chemical warfare agents absent from the training set. By December 2026, the UK AI Security Institute (AISI) and national safety institutes systematically evaluate $>$30 frontier models against CBRN bio/chemical uplift, autonomous cyber exploitation, and self-replication (RepliBench).
+
+\section{Election Integrity, Generative Media \& Moral Alignment}
+Chapter 14 warned against social-media microtargeting bots and uncurated web datasets (Imagen / LAION-400M), and examined the Allen Institute's \textbf{Ask Delphi} (v1.0.4, trained on MTurk and Reddit atop GPT-3) as an early moral-judgment prototype. By 2026, both fronts transformed sharply:
+
+\begin{itemize}
+
+%% ----p.102
+\item \textbf{LLM Botnets \& Provenance Laws:} The Brennan Center (Sep 2026) documented LLM botnets (Green Cicada) and showed that instant-mode image generators (e.g., Flux.2, Runway) could strip visual watermarks from election misinformation---driving statutory metadata provenance under EU AI Act Art. 50 and CAITA (Aug 2, 2026). \pe{Because visible watermarks are easy to remove, the law now requires machine-readable records of where content came from.}
+
+\item \textbf{Collective Constitutional AI (CCAI):} In 2023, Anthropic and the Collective Intelligence Project drafted a model constitution from the input of $\sim 1,000$ public participants. Where Ask Delphi learned moral judgments from crowd labels, CCAI uses public input to set the principles a model is trained on, lowering bias across nine social dimensions without sacrificing capability. \pe{Rather than copying people's verdicts on cases, this approach asks the public to agree on principles and then trains the model to follow them.}
+
+\end{itemize}
+
+\section{Prioritizing High-Quality Data \& Municipal Case Studies}
+If this entire book were distilled into a single mathematical sentence, it would be: \textbf{the input features determine the final output}. Poor and wealthy populations exhibit distinct feature distributions, so algorithms compute exactly what their inputs encode unless data stewardship and separate group calibration are prioritized. In municipal collaborations with fire departments, public transit agencies (where bus-stop markings and driver counts went unrecorded), and university parking decks (requiring $> 5,000$ manual historical requests), messy, unjoined data dominated project cost---echoing Microsoft researcher Anna Fariha's work on user-facing data transparency. In 2026, this lesson endures: no TEE enclave or alignment layer can rescue models built on corrupted or misjoined data pipelines. \pe{A model can only reflect the data it is given: if a group is missing or mismeasured in the data, the model will be wrong about that group. Budget most of a project's effort for collecting, cleaning, and joining data.}
+
+\section{AI Hype, Quantum Computing \& Post-Quantum Cryptography}
+Chapter 14 closed by warning against Theranos-style AI hype and noting Peter Shor's (1994) quantum factoring algorithm as a long-term threat to RSA encryption. Between 2024 and 2026, the cryptographic response moved from theory to binding federal standards: on August 13, 2024 (updated August 2025), NIST finalized its first three \textbf{Post-Quantum Cryptography (PQC)} standards---\textbf{FIPS 203} (ML-KEM / CRYSTALS-Kyber for key encapsulation), \textbf{FIPS 204} (ML-DSA / CRYSTALS-Dilithium for digital signatures), and \textbf{FIPS 205} (SLH-DSA / SPHINCS+ stateless hash-based signatures)---compelling organizations to migrate TLS stacks and AI audit logs against ``harvest now, decrypt later'' attacks. \pe{Today's encryption relies on math problems, such as factoring huge numbers, that a large enough quantum computer could solve. Attackers can store encrypted data now and unlock it later, so long-lived sensitive data should move to the new quantum-resistant standards now.}
+
+\section{Summary: Why Chapter 14's Mathematical Core Endures}
+%% ----p.103
+Across every 2026 legal and architectural shift, Chapter 14's core lessons remain indispensable: (1) \textbf{counterfactual do-calculus} distinguishes statistical bias from unlawful discrimination; (2) \textbf{data representation and integrity} precede every downstream model or alignment layer; and (3) \textbf{policy literacy is engineering literacy}, now audited directly by Article 50, AISI safety evaluations, and SEC enforcement. \pe{The closing lesson of the course: every modeling choice, from the data to the objective to the deployment, is also an ethical and legal choice.}
+

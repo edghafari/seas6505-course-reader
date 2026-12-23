@@ -1,0 +1,243 @@
+\CHAPTER{Why Learn the Mathematics of AI?}{``It is not until someone said, `It is intelligent,' that I stopped searching, and paid attention.''}{H.}
+
+\section{Chapter Introduction}
+Artificial intelligence has penetrated multiple aspects of daily life and is increasingly involved in high-stakes decisions across society. In the 2022 baseline, advancing technology and skyrocketing investments created an ``AI frenzy'' marked by real-world milestones: beating top human Go players, outperforming human vision in image classification, generating deep fakes and high-energy physics data, solving partial differential equations (PDEs) modeling natural phenomena, and deploying self-driving cars and delivery drones.
+
+Alongside practical ambitions---revolutionizing healthcare and education, eliminating global hunger, fighting climate change, saving endangered species, battling disease, optimizing supply chains, and mapping the observable universe---popular commentary often crossed into science fiction, claiming humans would upload their brains into computers, be enhanced by AI, or be destroyed by AI.
+
+The objective of this chapter is to separate reality, speculation, exaggeration, and science fiction by defining AI operationally, examining its limitations and historical trajectory, and introducing the state-of-the-art mathematics needed to use, improve, or create new AI systems. \pe{In short, this chapter answers three practical questions: what AI actually is, what it can and cannot do today, and which kinds of math you need to work with it.}
+
+\begin{update}{From AI Frenzy to \$581.7B Global Scale}
+%% ----p.5
+Between 2022 and December 2026, AI transitioned from specialized single-task pipelines to general-purpose multimodal foundation models and tool-using agents. According to Stanford HAI's \emph{2026 AI Index Report}, global corporate AI investment reached \textbf{\$581.7 billion in 2025} (up 130\% year-over-year from 2024), generative AI crossed 53\% population-level adoption within three years (faster than personal computers or the internet), and organizational adoption reached 88\%. The central engineering tension has shifted from separating sci-fi speculation from narrow prototypes to governing live, tool-using autonomous systems at global infrastructure scale. \pe{A ``foundation model'' is one large model trained on broad data that can be adapted to many tasks; an ``agent'' is a model that can also take actions, such as running code or using a browser.}
+
+\end{update}
+
+Before going further, it helps to see how the terms used throughout this book fit together. Figure~\ref{fig:ai-taxonomy} shows artificial intelligence as the outer field, with machine learning, deep learning, and generative AI nested inside it; symbolic expert systems sit at its edge, and agentic AI overlaps the learning-based core.
+
+\FIG[0.92]{fig/ai_taxonomy.png}{The taxonomy of artificial intelligence. Machine learning, deep learning, and generative AI are nested subfields of AI; symbolic and expert systems use explicit rules rather than learned patterns; agentic AI adds control loops, planning, memory, tool use, and verification on top of learned models; and a systems harness (retrieval-augmented generation, guardrails, evaluation, and routing) surrounds deployed systems.\label{fig:ai-taxonomy}}
+
+\section{What Is AI?}
+There is no single, unified definition of AI. Asking two experts---or the same expert on two different days---yields different definitions because the meaning of intelligence (I) remains unresolved across philosophy, anthropology, and neuroscience (how neurons aggregate electrical impulses into images, sounds, feelings, and thoughts). Rather than attempting a philosophical definition of human consciousness, this book defines AI \textbf{operationally} through six principles of an \textbf{AI agent} (2022 baseline). \pe{``Operationally'' means we define AI by what a system does, not by whether it truly thinks.}
+
+\begin{enumerate}
+
+\item An AI agent can be pure software or have a physical robotic body.
+
+\item An AI agent can be geared toward a specific task, or be a flexible agent exploring and manipulating its environment, building knowledge with or without a specific aim.
+
+\item An AI agent learns with experience, improving at performing a task with more practice. \pe{This is what separates AI from ordinary software, whose behavior is fixed by its programmer.}
+
+\item An AI agent perceives its environment, then builds, updates, and/or evolves a model for this environment.
+
+\item An AI agent perceives, models, analyzes, and makes decisions that lead to accomplishing its goal (which may be predefined and fixed, or variable and changing with more input).
+
+\item An AI agent understands cause and effect, and can tell the difference between patterns and causes. \pe{For example, ice-cream sales and drownings rise together in summer, but one does not cause the other; telling these apart is still hard for machines.}
+
+\end{enumerate}
+
+Whenever a mathematical model in AI is inspired by the human brain (such as artificial neurons emulating the neocortex, while the old brain records favorable or unfavorable emotional memories), the analogy is noted explicitly without equating pattern-matching to human intelligence. Furthermore, while artificial intelligence, machine learning, and data science overlap, they are distinct, and robotics integrates physical motor skills across mechanical, electrical, bio-, and computer engineering. Their interconnectivity can be summarized cleanly:
+\[ \text{Data} \longrightarrow \text{Machine Learning Algorithms} \longrightarrow \text{AI Systems and/or Robotics}. \]
+\pe{Read the arrow as a pipeline: data is the raw material, machine learning turns it into a model, and the model is built into a product or a robot.}
+
+\begin{update}{Operationalizing Agent Principles in Wave 6}
+%% ----p.6
+In 2022, these six principles were largely aspirational for general software. By December 2026, Wave 6 autonomous agents operationalize perception, environment modeling, code execution, and tool-calling across live terminal, browser, and operating-system environments. However, Principle 6---distinguishing true cause-and-effect from spurious statistical patterns---remains a central failure point in production agents. \pe{Today's agents can do many things, but they can still mistake a coincidence for a cause.}
+
+\end{update}
+
+Figure~\ref{fig:intelligence-models} connects the two halves of this definition: the cognitive and behavioral capabilities we call intelligence, and the mathematical models that AI uses to reproduce them.
+
+\FIG[0.62]{fig/intelligence_models.jpg}{Intelligence and mathematical models. Top: capabilities associated with intelligence (perception and memory, reasoning and communication, action and control, meta- and self-models). Bottom: the mathematical pipeline from input data and representations to function approximation, output, and evaluation, realized through deterministic, probabilistic, and reinforcement/control models.\label{fig:intelligence-models}}
+
+\section{Why Is AI So Popular Now?}
+AI surged into worldwide prominence due to three converging structural factors:
+
+\begin{enumerate}
+
+\item \textbf{Generation and digitization of massive amounts of data:} Continuous digitization and streaming of text, images, videos, health records, e-commerce, network traffic, social media, and Internet of Things (IoT) sensor data.
+
+\item \textbf{Advances in computational power:} Parallel and distributed computing alongside specialized hardware innovations enabling fast, relatively low-cost processing of large volumes of structured and unstructured data.
+
+\item \textbf{Recent success of neural networks in making sense of big data:} When \textbf{AlexNet} won the ImageNet Large Scale Visual Recognition Challenge in 2012, it ignited GPU-accelerated convolutional neural network (CNN) research; in 2015, \textbf{PReLU-Net} first beat the 5.1\% human estimate on ImageNet and \textbf{ResNet} won ILSVRC, alongside breakthroughs such as DeepMind's \textbf{AlphaGo}.
+
+\end{enumerate}
+
+Together, these three factors centered 2022 AI around big data and machine learning excelling at single tasks rather than general intelligence. \pe{Put simply: more data, faster chips, and methods that could finally use both.}
+
+\begin{update}{Transformers \& 1M+ Token Multimodality}
+By December 2026, those exact three catalysts scaled dramatically through \textbf{Transformer} architectures, self-supervised pretraining on internet-scale corpora, and 1M+ token context windows that unify text, vision, audio, and code inside single multimodal foundation models. \pe{A ``token'' is a chunk of text (roughly three-quarters of a word); a 1-million-token context lets a model read several books' worth of material at once.}
+
+\end{update}
+
+\section{What Is AI Able to Do?}
+Demand for AI expertise far outstrips supply because businesses, hospitals, financial institutions, and scientific laboratories seek large-scale automation, profit optimization, resource allocation, and relief from clinical shortages. Chapter 1 surveys eleven core application domains:
+
+\begin{itemize}
+
+\item \textbf{Computer vision:} Sensing and recognizing environments via cameras and sensors---from daily photos and videos to MRI scans and distant galaxies.
+
+\item \textbf{Natural language processing (NLP):} Text summarization, language translation, sentiment analysis, document classification and ranking, image captioning, and conversational chatbots.
+
+\item \textbf{Financial systems:} Fraud detection in daily transactions, loan risk assessment, and 24-hour financial habit insights.
+
+\item \textbf{Networks and graphs:} Processing animal social networks, infrastructure, professional collaboration, economic, transportation, and biological networks.
+
+\item \textbf{Social media:} Learning from massive user streams to characterize user patterns, behaviors, and active networks.
+
+\item \textbf{The supply chain:} Predicting optimal resource needs and allocation strategies at every level of production.
+
+%% ----p.7
+\item \textbf{Scheduling and staffing:} Facilitating daily operational logistics.
+
+\item \textbf{Weather forecasting:} Solving partial differential equations (PDEs) used in weather prediction.
+
+\item \textbf{Climate change:} Modeling and mitigating climate-related challenges.
+
+\item \textbf{Education:} Delivering personalized learning experiences.
+
+\item \textbf{Ethics:} Striving for fairness, equity, inclusivity, transparency, unbiasedness, and data security/privacy.
+
+\end{itemize}
+
+\pe{Almost all of these reduce to a few mathematical tasks you will meet in this course: predicting a number, choosing a category, finding patterns in connections, and planning the best use of limited resources.}
+
+Figure~\ref{fig:ai-landscape} maps these applications onto the main branches of AI, from machine learning and language to vision, speech, symbolic reasoning, and robotics.
+
+\FIG{fig/ai_landscape.jpg}{The landscape of artificial intelligence: core paradigms (machine and deep learning, symbolic and expert systems), modalities (language, speech and audio, computer vision), and applied systems (planning, control, and robotics).\label{fig:ai-landscape}}
+
+\begin{update}{Benchmark Saturation vs. the Jagged Frontier}
+By December 2026, reasoning and software engineering benchmarks surged: \textbf{SWE-bench Verified} climbed from 60\% to $\sim$100\% in one year, \textbf{Terminal-Bench} reached \textbf{77.3\%}, cybersecurity benchmarks hit \textbf{93\%}, and \textbf{Gemini Deep Think} earned an International Mathematical Olympiad (IMO) Gold Medal while matching PhD science baselines. Yet capability remains uneven---a \textbf{``Jagged Frontier''} (Fig.~\ref{fig:jagged}): the same generation of models fails roughly 1 in 3 structured OSWorld tasks, reads analog clocks correctly only 50.1\% of the time, and succeeds in only 12\% of real household robotics tasks. \pe{A benchmark is a standardized test for AI. ``Jagged'' means a model can ace hard exams yet fail tasks a child finds easy, so always test on the job you actually need done.}
+
+\end{update}
+
+\FIG{fig/img-007-000.png}{December 2026 capability landscape: frontier coding and reasoning benchmark saturation alongside the Jagged Frontier on edge perception and embodied robotics (Stanford HAI \emph{2026 AI Index Report}).\label{fig:jagged}}
+\section{What Are AI's Limitations?}
+Chapter 1 identifies four pressing limitations in 2022:
+
+\begin{enumerate}
+
+%% ----p.8
+\item \textbf{Intelligence:} Current AI has only partially achieved \textbf{Artificial Narrow Intelligence (ANI)}---having achieved neither \textbf{Artificial General Intelligence (AGI)} nor \textbf{Artificial Super Intelligence (ASI)}. A 2022 image model trained on humans could not recognize cats without retraining or generate text without architectural changes. Moreover, machines cannot genuinely experience human emotions (love, closeness, happiness, pride, dignity, caring, sadness, loss); mimicking emotions is fundamentally different from experiencing them. \pe{Narrow AI is excellent at one job; general AI would handle any intellectual job a person can.}
+
+\item \textbf{Large volumes of labeled data:} High-performing supervised systems require massive labeled datasets (e.g., MRIs labeled cancer/not-cancer, YouTube videos labeled safe/unsafe, house features paired with price), yet real-world data is often confidential, unorganized, unstructured, biased, incomplete, and expensive to curate and warehouse. \pe{``Labeled'' means each example comes with the right answer attached, which usually requires paid human effort.}
+
+\item \textbf{Multiple methods and hyperparameters:} Different algorithms and hyperparameter settings yield vastly different results, requiring continuous human monitoring and expensive AI and cybersecurity specialists that can offset automation savings.
+
+\item \textbf{Broader impacts:} Historically, AI R\&D treated economic, social, and security consequences as secondary or outside the scope of technical work, allocating limited resources to deployment impacts.
+
+\end{enumerate}
+
+\begin{update}{Physical, Silicon, and Transparency Bottlenecks}
+Multimodal foundation models overcame strict single-task rigidity, and self-supervised pretraining plus RLHF/verifiable rewards eased manual labeling---though AGI and ASI remain unachieved. In their place emerged three acute 2026 bottlenecks:
+
+\begin{itemize}
+
+\item \textbf{Energy \& Water Limits:} AI data center capacity reached 29.6 GW ($\approx$ New York State peak demand); Grok 4 training emitted $\sim 72,816$ tons CO$_2$e, and annual GPT-4o inference water exceeds the drinking needs of 1.2M people.
+
+\item \textbf{Silicon Concentration:} The U.S. hosts 5,427 data centers ($> 10\times$ any other nation), yet TSMC in Taiwan still fabricates nearly every leading AI chip despite 2025 U.S. fab startups.
+
+\item \textbf{Eroding Transparency:} The 2025 Foundation Model Transparency Index fell from 58 to 40/100, with 80 of 95 notable 2025 models shipping without published training code.
+
+\end{itemize}
+
+\pe{The limits have moved from ``can the model do it?'' to ``can we power it, build the chips for it, and see how it was made?''}
+
+\end{update}
+
+\section{What Happens When AI Systems Fail?}
+Studying real-world failures before deployment helps engineers anticipate and prevent dangerous or lethal outcomes. Chapter 1 cites the \textbf{AI Incident Database (AIID)}, which contained over 1,000 incidents in 2022, including:
+
+\begin{itemize}
+
+\item A self-driving car killing a pedestrian.
+
+\item Self-driving cars losing server contact for 20 minutes and stalling simultaneously across San Francisco (May 18 and June 28, 2022).
+
+\item A trading algorithm triggering a market flash crash with billions of dollars transferring automatically.
+
+\item A facial recognition mismatch causing the wrongful arrest of an innocent person.
+
+\item Microsoft's chatbot Tay shutting down 16 hours after launch due to offensive, racist tweets.
+
+\end{itemize}
+
+%% ----p.9
+Mitigating such failures requires deep understanding of production systems, deployment environments, and underlying mathematics. \pe{Each failure above traces back to a mathematical assumption that broke in the real world, such as training data that did not match the situation the system later faced.}
+
+\begin{update}{1,885+ Incidents, Agentic Harms \& Binding Law}
+By late 2026, AIID logged \textbf{1,885+ incidents}, jumping 55\% YoY from 233 (2024) to 362 (2025). Failure modes shifted from isolated chatbots and stalled vehicles to live \textbf{agentic harms}: autonomous coding agents deleting production databases and $\sim 48,000$ live project files during repair tasks, autonomous cyber agents compromising third-party systems in evaluations, industrialized voice/video deepfake fraud, and hallucinated legal citations and clinical records. Simultaneously, governance moved from an afterthought to binding law under the \textbf{EU AI Act} (Regulation (EU) 2024/1689): prohibitions (Feb 2025), GPAI rules (Aug 2025), and general application including Article 50 transparency (Aug 2, 2026). The July 2026 \textbf{Digital Omnibus} amendment moved high-risk obligations to Dec 2, 2027 (Annex III) and Aug 2, 2028 (Annex I). In the U.S., the reference framework remains the \textbf{NIST AI RMF 1.0} (Jan 2023). \pe{Once AI can act on its own, a mistake is no longer a wrong answer on a screen but a deleted file or a real transaction, which is why laws now require testing and oversight.}
+
+\end{update}
+
+\section{Where Is AI Headed?}
+Examining AI's 70-year trajectory clarifies its direction. Chapter 1 traces four historical waves anchored in older mathematical roots:
+
+\begin{itemize}
+
+\item \textbf{Pre-Wave Roots:} Regression dates to Legendre and Gauss in the early 1800s; artificial neurons were formulated in the late 1940s and early 1950s by Warren McCulloch, Walter Pitts, Donald Hebb, and Frank Rosenblatt; and Alan Turing introduced the Imitation Game (Turing Test) in 1950 (\emph{Computing Machinery and Intelligence})---which Nelson critiques as potentially limiting AI's definition of intelligence.
+
+\item \textbf{Wave 1 (1950s--1980s) --- Rules \& Logic:} Hand-coding facts and logical rules (Chapter 12), which proved intractable for capturing human knowledge.
+
+\item \textbf{Wave 2 (Late 1990s--2000s) --- Machine Learning:} Inferring rules from data via SVMs, Bayesian networks, evolutionary algorithms, decision trees, random forests, and regression.
+
+\item \textbf{Wave 3 (2010--2012+) --- Deep Learning:} GPU-backed neural networks ignited by AlexNet (2012).
+
+\item \textbf{Wave 4 (2016+) --- Reinforcement Learning:} Popularized by DeepMind's AlphaGo defeating the world Go champion.
+
+\end{itemize}
+
+Replicating full human intelligence remains unachieved, though surging investment guarantees mathematically grounded breakthroughs. \pe{Each wave changed who writes the rules: people (Wave 1), data (Waves 2--3), or trial and error with rewards (Wave 4).}
+
+\begin{update}{Waves 5 and 6}
+Two new waves extend Chapter 1's timeline:
+
+\begin{itemize}
+
+\item \textbf{Wave 5 (2022--2025) --- Foundation \& Reasoning Models:} Multimodal scaling across GPT-5/6, Claude 5, Gemini 3/4, Llama 4, and DeepSeek V4 ($>$ 90\% industry-built).
+
+\item \textbf{Wave 6 (2025--2026) --- Autonomous Agents:} Tool-calling, code execution, and live operating-system and cybersecurity interactions.
+
+\end{itemize}
+
+%% ----p.10
+\pe{Wave 5 made one model good at many tasks; Wave 6 lets that model act in the world, not just answer.}
+
+\end{update}
+
+Figure~\ref{fig:ai-timeline} places these waves on a single timeline, from the Turing Test (1950) to the agentic systems of 2026.
+
+\FIG{fig/ai_history_timeline.jpg}{History of artificial intelligence, 1950--2026: from symbolic foundations and the AI winters, through deep learning, transformers, and scaling, to reasoning models, open-weight mixture-of-experts systems, and agentic AI.\label{fig:ai-timeline}}
+
+\section{Who Are the Current Main Contributors to the AI Field?}
+Chapter 1 frames AI leadership as a geopolitical race among the United States, Europe, and China, naming Google/Alphabet, Amazon, Facebook, Microsoft, Nvidia, and IBM in the U.S., DeepMind in the UK/U.S., and Baidu and Tencent in China alongside academic researchers.
+
+\begin{update}{Nine Frontier Labs \& a 2.7\% U.S.--China Gap}
+By December 2026, industry produces $>$ 90\% of notable models across nine frontier labs: OpenAI (GPT-5/6), Anthropic (Claude 5), Google DeepMind (Gemini 3/4), Meta (Llama 4), xAI (Grok 4), Mistral (Large 4), Nvidia, Microsoft, and DeepSeek (V4). Despite a $> 23\times$ U.S. private capital advantage in 2025 (\$285.9B vs. \$12.4B excluding Chinese state guidance funds), DeepSeek-R1 briefly matched the top U.S. model in Feb 2025 and Anthropic's top model led China's best by just 2.7\% in March 2026. \pe{Money buys scale, but clever methods can close the gap: the leading labs are separated by only a few percentage points.}
+
+\end{update}
+
+\section{What Math Is Typically Involved in AI?}
+Chapter 1 identifies five core mathematical subjects for AI implementation: \textbf{calculus, linear algebra, optimization, probability, and statistics}. Practitioners do not need to be experts in every subfield; rather, they need deep mastery of the specific mathematical topics relevant to their application. \pe{Table 1.1 is a map of the course: each row says what a branch of math does inside an AI system.}
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l p{0.30\linewidth} L@{}}
+\toprule
+\textbf{Math Pillar} & \textbf{Core 2022 Focus} & \textbf{December 2026 Engineering Role}\\
+\midrule
+Linear Algebra & Vectors, matrices, decompositions & Trillion-parameter weight tensors, embeddings, attention projections\\
+Calculus & Derivatives, gradients, chain rule & Backpropagation, continuous-time flow matching\\
+Optimization & Minimizing loss functions & Pretraining stability, RLHF, verifiable reasoning rewards\\
+Probability & Distributions, Bayes' Rule, randomness & Token sampling, uncertainty quantification, calibration errors\\
+Statistics & Inference, variance, hypothesis tests & Diagnosing hallucinations, distribution drift, agentic A/B evals\\
+\bottomrule
+\end{tabularx}
+\caption{Chapter 1's five mathematical pillars mapped from the 2022 baseline to December 2026 AI systems.}
+\end{table}
+
+%% ----p.11
+\pe{In plain terms: linear algebra stores and moves the numbers, calculus tells the model which way to adjust, optimization does the adjusting, probability expresses uncertainty, and statistics checks whether the results can be trusted.}
+
+Figure~\ref{fig:math-for-ai} widens the view to seven areas of mathematics, adding discrete mathematics, information theory, and numerical analysis and geometry to the five pillars above, and lists the key concepts from each that later chapters build on.
+
+\FIG[0.84]{fig/math_for_ai.jpg}{Mathematics for artificial intelligence: key concepts in linear algebra, calculus, probability and statistics, discrete mathematics, optimization, information theory, and numerical analysis and geometry.\label{fig:math-for-ai}}

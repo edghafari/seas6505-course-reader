@@ -1,0 +1,70 @@
+\CHAPTER{Operations Research and AI Systems}{Expanded Textbook Edition: Optimization, Duality, Games \& Queues (Dec 2026)}{}
+
+%% ----p.73
+\textbf{Chapter Overview.} Operations research (OR) provides the mathematical machinery for making optimal decisions under resource, budget, capacity, and physical constraints. Chapter 10 bridges classical OR---asymptotic complexity, linear and integer programming, the Simplex and Interior-Point methods, network flows, transportation and assignment problems, duality, Lagrange relaxation, zero-sum games, and queueing theory---with modern AI. \pe{Operations research answers ``what is the best decision given my limits?'': the cheapest delivery routes, the most profitable production mix, the shortest wait times.} Between 2022 and December 2026, both sides of this partnership converged: linear programming moved onto GPUs via matrix-free PDLP and GPU barrier solvers, LLMs automated optimization modeling (OptiMUS, AlphaEvolve), Decision-Focused Learning closed the predict-then-optimize loop, and queueing plus game theory moved inside LLM serving clusters and multi-agent coordination (Table 10.1).
+
+\begin{table}[!htb]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth} p{0.36\linewidth} L@{}}
+\toprule
+\textbf{Chapter 10 Topic} & \textbf{2022 Baseline} & \textbf{December 2026 State of Practice}\\
+\midrule
+LP Solvers & CPU-bound Simplex vs.\ Interior-Point (Barrier) trade-off & Concurrent GPU solvers pairing Simplex, matrix-free GPU PDLP, and GPU Barrier (NVIDIA cuOpt)\\
+Problem Formulation & Manual translation from business text to math & Closed-loop LLM auto-formulation (OptiMUS, Chain-of-Experts, ORLM) with solver debugging\\
+ML-Assisted Heuristics & Early learned pruning/delegation (Li et al.\ 2021 VRP) & Evolutionary LLM coding agents (FunSearch, AlphaEvolve) deploying production kernel \& scheduling heuristics\\
+Predict-then-Optimize & Two-stage: predict via MSE, then optimize separately & Decision-Focused Learning (SPO+, IMLE) scaled 6--8$\times$ via Lagrangian decomposition\\
+Queueing \& Scheduling & Emergency rooms, traffic lights, call centers & Two-class batch-service queueing for LLM prefill/decode serving and fork-join AI-agent DAGs\\
+Game Theory & Two-person zero-sum LP duality; 2018 deep BSDEs & Multi-agent LLM frameworks (Bayesian Nash equilibrium, ECON, self-play RL, mechanism design)\\
+\bottomrule
+\end{tabularx}
+\caption{Chapter 10 baseline vs.\ December 2026 state of operations research and AI systems.}
+\end{table}
+
+\section{Introduction: Supply Chains, Resource Allocation, and Complexity}
+Constrained optimization arose during World War II logistics and underpins modern global supply chains, energy grids, airline scheduling, and cloud compute orchestration. Because real-world instances involve millions of variables, engineers rely on asymptotic complexity analysis using \textbf{Big-O notation}: a function $g(n)$ is $O(f(n))$ if $g(n) \leq  c f(n)$ for some constant $c > 0$ and all $n \geq n_0$. For instance, a naive dot product of length $n$ takes $2n - 1 = O(n)$ operations, whereas $n \times n$ matrix multiplication or inversion requires $O(n^{3})$ operations. \pe{Big-O describes how work grows with problem size: doubling $n$ doubles $O$ ($n$) work but multiplies $O$ ($n^{3}$) work by eight. It tells you early whether a method will survive a problem ten times bigger.} Crucially, asymptotic order does not tell the whole story for moderate $n$ or average-case behavior---explaining why the exponential-worst-case Simplex method remained competitive with polynomial-time Interior-Point methods.
+
+Figure~\ref{fig:or-ai} shows how this chapter's two halves fit together: machine learning predicts what will happen (demand, travel times, failure rates), and operations research decides what to do about it by optimizing under real constraints, with the results feeding back to improve both.
+
+\FIG{fig/or_ai_systems.jpg}{Operations research and AI systems. Left: OR foundations, optimizing $f(\vec{x})$ subject to $g_i(\vec{x})\le b_i$ and $h_j(\vec{x})=c_j$ over continuous, integer, or binary decision variables, with linear and mixed-integer programming. Center: machine learning as the predictive engine for demand, risk, and travel-time forecasts. Right: hybrid systems in which predictions feed an optimizer that produces a plan, with feedback, including decision-focused learning, neural combinatorial optimization, reinforcement learning, and ML-guided solvers. Bottom: the path from descriptive to predictive to prescriptive analytics.\label{fig:or-ai}}
+
+\section{Optimization: The Heart of Operations Research}
+In machine learning, optimization typically minimizes an unconstrained differentiable loss $L(\vec{\omega})$. In operations research, we minimize an objective $f(\vec{x})$ subject to explicit feasibility constraints:
+\begin{equation} \min_{\vec{x} \in F} f(\vec{x}), \qquad F = \{\vec{x} \in \mathbb{R}^n : g_i(\vec{x}) \leq 0,\ h_j(\vec{x}) = 0\}. \end{equation}
+%% ----p.74
+\pe{The goal ($f$) is what you want to make small, such as cost or time; the constraints ($g$ and $h$) are the rules any acceptable plan must obey, such as budgets, capacities, and demand. The feasible set $F$ is every plan that follows the rules.} Chapter 10 organizes constrained optimization into six regimes: linear optimization (flat polyhedral boundaries), interior-point methods, integer programming (binary/integer decisions such as the knapsack problem solved via branch-and-bound), network optimization (shortest paths, minimum spanning trees, max-flow min-cut, traveling salesman Hamiltonian circuits), nonlinear and quadratic optimization ($f(\vec{x}) = \frac{1}{2}\vec{x}^tS\vec{x}$ with positive semidefinite $S$), and dynamic programming / Markov decision processes for multi-stage sequential decisions. \pe{Pick the regime by the shape of your decisions: straight-line costs and limits (linear), yes/no or whole-number choices (integer), routes through a network, curved costs (quadratic), or decisions made in stages over time (dynamic programming).}
+
+\section{The Simplex Method vs. Interior-Point Methods}
+A linear program (LP) in standard form is written as:
+\begin{equation} \min_{\vec{x}}\ \vec{c}^t\vec{x} \quad \text{subject to} \quad A\vec{x} = \vec{b}, \quad \vec{x} \geq \vec{0}, \end{equation}
+where $A$ is $m \times n$ with $\rank(A) = m \leq n$. Because the feasible set is a convex polyhedron, if a finite optimum exists, at least one extreme point (corner / basic feasible solution) is optimal. \pe{A linear program minimizes a straight-line cost subject to straight-line rules. The allowed plans form a many-sided shape, and the best plan always sits at a corner, so you only need to search the corners.} The \textbf{Simplex method} moves along boundary edges from corner to corner, reducing $\vec{c}^{t}\vec{x}$ at each pivot until optimality or unboundedness ($-\infty$) is detected. By contrast, \textbf{Interior-Point (Barrier)} methods traverse the strict interior of the polyhedron along the central path, converging in polynomial time. \pe{Simplex walks along the outside edges from corner to better corner; interior-point methods cut through the middle of the shape toward the best corner (Fig.~\ref{fig:simplex}, left). Both reach the same answer, and which is faster depends on the problem.}
+
+\FIG{fig/img-074-021.png}{Simplex boundary vertex-hopping versus Interior-Point central path (left) and constrained quadratic optimization level sets (right).\label{fig:simplex}}
+\begin{update}{GPU-Accelerated Solvers \& Concurrent Architecture (NVIDIA cuOpt, 2026)}
+%% ----p.75
+In 2025--2026, the two-way CPU trade-off became a three-way concurrent GPU architecture led by \textbf{NVIDIA cuOpt}. First-order \textbf{Primal-Dual Hybrid Gradient (PDLP)} replaces expensive sparse matrix factorizations with matrix-free sparse matrix-vector multiplies ($A\vec{x}, A^{t}\vec{y}$) that saturate GPU memory bandwidth, running concurrently with GPU-accelerated Barrier and dual Simplex solvers. Meanwhile, OptiMUS, Chain-of-Experts, ORLM automate LP formulation from natural language, and AlphaEvolve discovers production scheduling and kernel heuristics. \pe{Modern solvers run several methods at once on GPUs and keep whichever finishes first, and AI assistants can now turn a plain-language business problem into a solver-ready model, though a human should still check} the formulation.
+
+\end{update}
+
+\section{Transportation, Assignment, and Network Flow Problems}
+Transportation (allocating products from sources to warehouses) and Assignment (matching $n$ workers to $n$ tasks at minimum cost) are special cases of the minimum-cost network flow problem. Exploiting sparse network incidence matrices enables streamlined algorithms such as the network simplex method and the Hungarian method, which run orders of magnitude faster than general-purpose LP solvers. \pe{Shipping goods from factories to stores, or matching people to jobs, are linear programs with a special network shape; recognizing that shape lets you use much faster specialized algorithms.}
+
+\section{Duality, Lagrange Relaxation, Shadow Prices, and Quadratic Programming}
+Every constrained optimization problem (the primal) has a companion dual problem whose variables $\vec{p}$ (or $\vec{\lambda}$) act as \textbf{shadow prices} measuring the marginal cost of tightening each constraint. Introducing Lagrange multipliers relaxes constraints into a Lagrangian saddle-point problem:
+\begin{equation} L(\vec{x},\vec{p}) = f(\vec{x}) + \vec{p}^t(A\vec{x} - \vec{b}), \qquad \min_{\vec{x}}\max_{\vec{p}} L(\vec{x},\vec{p}) \geq \max_{\vec{p}}\min_{\vec{x}} L(\vec{x},\vec{p}). \end{equation}
+\pe{Instead of forbidding rule-breaking, the Lagrangian charges a price for it. The best prices are shadow prices: each one says how much the optimal cost would improve if that constraint were loosened by one unit, for example what one more hour of machine time is worth. Managers use them to decide which bottleneck to invest in.} For linear programs and convex quadratic programs ($\min_{A\vec{x} = \vec{b}} \frac{1}{2}\vec{x}^tS\vec{x}$ with $S \succeq 0$), \textbf{strong duality} holds: the primal optimum equals the dual optimum with zero duality gap. \pe{For these problems, the ``best plan'' view and the ``best prices'' view give exactly the same number, which provides a built-in check that a solution really is optimal.} In 2026, Decision-Focused Learning (SPO+, IMLE) uses Lagrangian decomposition to differentiate through combinatorial solvers end-to-end, scaling 6--8 $\times$ larger than 2022 predict-then-optimize pipelines. \pe{Rather than training a forecast to be accurate and then optimizing separately, decision-focused learning trains the forecast to produce good decisions, which is what the business actually cares about.}
+
+\section{Two-Person Zero-Sum Games, Nash Equilibrium, and Multi-Agent Systems}
+In a two-person zero-sum game with payoff matrix $M$, Player 1 chooses row probabilities $\vec{x}$ ($\sum x_i = 1$, $\vec{x} \geq 0$) to minimize expected loss, while Player 2 chooses column probabilities $\vec{y}$ ($\sum y_j = 1$, $\vec{y} \geq 0$) to maximize expected gain:
+\begin{equation} \min_{\vec{x}}\max_{\vec{y}}\ \vec{x}^tM\vec{y} = \max_{\vec{y}}\min_{\vec{x}}\ \vec{x}^tM\vec{y} = v^*. \end{equation}
+%% ----p.76
+\pe{In a game where one side's gain is the other's loss, each player should mix strategies randomly in just the right proportions. Then it no longer matters who moves first: both sides lock in the same expected value $v^{*}$, as in rock-paper-scissors played one-third each.} Player 2's LP is the exact dual of Player 1's LP, guaranteeing a shared expected payoff $v^{*}$ at the Nash equilibrium (where neither player gains by unilateral deviation). For multi-player continuous games, value functions satisfy high-dimensional Hamilton--Jacobi--Bellman (HJB) PDEs. In 2026, multi-agent LLM frameworks model tool-using debate and coordination via Bayesian Nash equilibria, self-play RL, and mechanism design. \pe{The same game math now helps design how multiple AI agents negotiate, debate, and cooperate.}
+
+\section{Queueing Theory and 2026 LLM Inference Serving}
+Classical OR designs queues for emergency rooms, traffic lights, and call centers using Markovian arrival/service rates and steady-state balance equations. By December 2026, queueing theory governs the throughput and latency of LLM serving clusters. \pe{Queueing theory predicts waiting times from how fast work arrives and how fast it is served; the key lesson is that as a server nears full use, waits grow sharply, so you need spare capacity.}
+
+\FIG{fig/img-076-022.png}{2026 two-class batch-service queueing for LLM prefill and decode stages alongside concurrent GPU LP solvers.\label{fig:queueing}}
+As shown in Fig.~\ref{fig:queueing}, LLM inference forms a two-class batch-service queueing system: incoming prompts enter a compute-bound \textbf{prefill} queue before transitioning to a memory-bandwidth-bound \textbf{decode} queue (generating one token per request per step) subject to a per-iteration token budget $b_{\text{max}}$ and batch cap $k_{\text{max}}.$ \pe{A chatbot server handles two kinds of work: reading your prompt all at once (prefill) and writing the reply word by word (decode). Batching many users' requests together, within limits, is how providers keep costs down without making anyone wait too long.}
+
+\section{Summary: Enduring Mathematical Core and Human-Centered Guardrails}
+%% ----p.77
+Duality and shadow prices provide the exact audit trail for LLM-generated optimization models, Lagrangian saddle points enable differentiable Decision-Focused Learning, and Chapter 10's closing warning---never optimize pure cost at the expense of human welfare and fairness---remains paramount as autonomous agents schedule both human labor and global compute fleets. \pe{An optimizer delivers exactly what you ask for, so write fairness and human limits into the constraints; it will not add them on its own.}
+

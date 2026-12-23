@@ -1,0 +1,105 @@
+\CHAPTER{Singular Value Decomposition}{``Show me the essential, and only the essential.'' --- H.}{}
+
+\section{Chapter Introduction: From Pixel Matrices to Low-Rank AI}
+\textbf{Singular Value Decomposition (SVD)} is one of the most universally applicable factorizations in linear algebra because it exists for any matrix---rectangular or square, invertible or singular. It powers Principal Component Analysis (PCA) in data science and Latent Semantic Analysis (LSA) in natural language processing, transforming dense, coupled arrays into diagonal scalings flanked by orthogonal rotations and reflections. \pe{SVD breaks any table of numbers into its most important patterns, ranked from strongest to weakest. Keeping only the strongest few lets you compress data, remove noise, and see its main structure.}
+
+
+Figure~\ref{fig:svd-overview} summarizes the whole chapter on one page: any $m\times n$ matrix factors as $A=U\Sigma V^t$, which geometrically means rotate, stretch along perpendicular axes, and rotate again; keeping only the largest singular values gives the low-rank approximations behind compression, PCA, recommender systems, denoising, and the pseudoinverse.
+
+\FIG{fig/svd_overview.jpg}{Singular value decomposition. Top: $A = U\Sigma V^t$, with orthogonal $U$ ($m\times m$) and $V$ ($n\times n$) and diagonal $\Sigma$ holding $\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r\ge 0$. Bottom: the unit circle mapped to an ellipse by rotate--scale--rotate; truncated SVD $A\approx\sum_{i=1}^k \sigma_i\vec{u}_i\vec{v}_i^t = U_k\Sigma_k V_k^t$ for compression; and key applications including PCA, recommender systems, denoising, and the pseudoinverse $A^+=V\Sigma^+U^t$.\label{fig:svd-overview}}
+
+%% ----p.49
+Between 2022 and December 2026, SVD's mathematical identity did not age; rather, its primary engineering target shifted. Instead of compressing raw RGB pixel grids or sparse word-count tables directly, modern AI applies low-rank factorization inside billion-parameter neural networks: compressing LLM weights via activation whitening, initializing LoRA adapters along principal or minor singular directions, shrinking attention Key--Value (KV) caches via Multi-Head Latent Attention (MLA), and accelerating scientific computing with GPU-native Randomized Numerical Linear Algebra (RNLA). Table 6.1 contrasts the baseline and 2026 landscapes.
+
+\begin{table}[!htb]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth} p{0.36\linewidth} L@{}}
+\toprule
+\textbf{Dimension} & \textbf{Chapter 6 Baseline (2022)} & \textbf{December 2026 State of Practice}\\
+\midrule
+Primary Target & Raw data matrices (images, gene expression, word-count tables) & Pretrained LLM weight matrices, LoRA adapters, and KV-cache activations\\
+Image/Video Compression & Truncated rank-$k$ SVD on R, G, B channels independently & Learned 2D/3D causal VAEs feeding Diffusion Transformers\\
+NLP \& Retrieval & Sparse word-count LSA ($X = U\Sigma V^t$) + cosine similarity & Hybrid retrieval: BM25 + dense embeddings + Matryoshka truncation + RRF ($k = 60$) + reranking\\
+Low-Rank PEFT & Not covered & LoRA, SVD-initialized adapters (PiSSA, MiLoRA), and gradient-adaptive GoRA\\
+Attention Memory & Standard matrix multiplication order ($AB$ vs.\ $A\vec{v}$) & MLA and MLRA using matrix associativity for query-side weight absorption\\
+Large-Scale SVD & Basic Randomized SVD ($Y = Q^tX$, $U_X = QU_Y$) & GPU-native RNLA and Randomized Block Krylov Iteration (RBKI)\\
+\bottomrule
+\end{tabularx}
+\caption{Chapter 6 baseline applications versus December 2026 low-rank AI practice.}
+\end{table}
+
+\section{Matrix Factorization and the SVD Formula}
+Just as a scalar integer can be factored in multiple ways ($12 = 4 \times 3 = 2 \times 2 \times 3$), an $m \times n$ matrix $C$ can be factored into smaller components that isolate its essential information. For any $m \times n$ real matrix $C$, its Singular Value Decomposition is:
+\begin{equation} C_{m \times n} = U_{m \times m}\,\Sigma_{m \times n}\,V^t_{n \times n}, \end{equation}
+where $U$ and $V$ are square orthogonal matrices ($U^tU = UU^t = I_m$ and $V^tV = VV^t = I_n$, meaning their columns are orthonormal) and $\Sigma$ is an $m \times n$ diagonal matrix whose nonnegative diagonal entries $\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_r \geq 0$ are the \textbf{singular values}, arranged in decreasing order. The columns of $U$ are the \textbf{left singular vectors} and the columns of $V$ (rows of $V^t$) are the \textbf{right singular vectors}. \pe{Every matrix acts in three steps: turn ($V^{t}$), stretch along the axes ($\Sigma$), and turn again ($U$). The singular values are the stretch amounts, listed from largest to smallest, so the first few tell you what matters most.}
+
+Chapter 6 illustrates this with $C_{3 \times 2} = A_{3 \times 3}B_{3 \times 2}$, where:
+\begin{equation} C_{3 \times 2} = \begin{pmatrix}1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 9\end{pmatrix}\begin{pmatrix}1 & 3\\ 4 & -2\\ 0 & 1\end{pmatrix} = \begin{pmatrix}9 & 2\\ 24 & 8\\ 39 & 14\end{pmatrix} = U_{3 \times 3}\begin{pmatrix}49.402266 & 0\\ 0 & 1.189980\\ 0 & 0\end{pmatrix}V^t_{2 \times 2}, \end{equation}
+yielding a condition number $\kappa = \frac{49.402266}{1.189980} = 41.515207$. \pe{Here one direction is stretched about 41 times more than the other: the matrix is lopsided, which, as Section 6.4 explains, makes calculations with it sensitive to small errors.}
+
+\section{Geometric Meaning of the Singular Value Decomposition}
+Because an orthogonal matrix satisfies $CC^t = C^tC = I$ (so $C^{-1} = C^t$), it preserves lengths and angles: it acts purely as a rotation or reflection, never stretching or warping space. \pe{Orthogonal matrices only turn or mirror things; all the stretching in SVD lives in $\Sigma$.} Chapter 6 dissects the geometric action of $A = \left(\begin{smallmatrix}1 & 5\\ -1 & 2\end{smallmatrix}\right) = U\Sigma V^t$ across four objects:
+%% ----p.50
+\subsection{Action of $A$ on the Right Singular Vectors}
+Multiplying $A = U\Sigma V^t$ on the right by $V$ and using $V^{t}V = I$ gives $AV = U\Sigma$. Column-by-column, $A$ maps each right singular vector $\vec{v}_{i}$ directly onto a scaled left singular vector:
+\begin{equation} A\vec{v}_1 = \sigma_1\vec{u}_1, \qquad A\vec{v}_2 = \sigma_2\vec{u}_2, \end{equation}
+with $\sigma_1 \approx 5.415655$ and $\sigma_2 \approx 1.292549$ for the $2 \times 2$ example. \pe{There are special input directions that the matrix only stretches and turns, without mixing them; the right singular vectors are those directions.}
+
+\subsection{Action of $A$ on Standard Unit Vectors and the Unit Square}
+A matrix $A$ sends the standard basis vectors $\vec{e}_{1} = (1, 0)^{t}$ and $\vec{e}_{2} = (0, 1)^{t}$ to the columns of $A$, transforming the unit square into a parallelogram without bending straight lines.
+
+\subsection{Action of $A$ on the Unit Circle}
+Transforming every point on the unit circle by $A$ produces an ellipse whose principal axes lie along the left singular vectors $\vec{u}_{1},\vec{u}_{2}$ with semi-axis lengths equal to the singular values $\sigma_1, \sigma_2$. Because $\sigma_1 \geq \sigma_2$, $\vec{u}_1$ points along the direction of greatest variation. \pe{A matrix turns a circle into an ellipse; the long axis of the ellipse is the matrix's dominant direction, and its length is the largest singular value.}
+
+\FIG{fig/img-050-013.png}{Geometric action of $A = \left(\begin{smallmatrix}1 & 5\\ -1 & 2\end{smallmatrix}\right)$ (Ch.~6, Figs. 6-6 \& 6-7): transforming the unit square into a parallelogram (left) and the unit circle into an ellipse aligned with $\sigma_1\vec{u}_1$ and $\sigma_2\vec{u}_2$ (right).}
+\subsection{Action of $A$ on a General Vector $\vec{x}$}
+For an arbitrary vector $\vec{x}$, $A\vec{x} = U\Sigma V^t\vec{x}$ decomposes into three elementary steps: (1) reflect/rotate $\vec{x}$ across the mirror line $L_{V^t}$ ($y = \tan(\theta_{V^t})x = 0.8962x$) to obtain $V^t\vec{x}$; (2) stretch/squeeze coordinates along the axes by $\sigma_1$ and $\sigma_2$ to obtain $\Sigma V^t\vec{x}$; and (3) reflect/rotate across $L_U$ ($y = \tan(\theta_U)x = 0.1790x$) to arrive at $A\vec{x}$.
+
+\section{The Condition Number and Computational Stability}
+For a square matrix, $|\det(A)| = \sigma_1\sigma_2\cdots\sigma_r$. The $\ell^2$ \textbf{condition number} measures how unevenly $A$ stretches space:
+\begin{equation} \kappa = \frac{\sigma_1}{\sigma_r}. \end{equation}
+%% ----p.51
+When $\kappa$ is very large, $A$ compresses space along $\vec{v}_{r}$ nearly to zero, making the linear system $A\vec{x}=\vec{b}$ acutely sensitive to perturbations in $\vec{b}$ and slowing iterative gradient descent convergence. Discarding tiny singular values regularizes the problem by working in a well-conditioned lower-dimensional subspace. \pe{The condition number is a warning light: it is the ratio of the strongest stretch to the weakest. Near 1, answers are stable; in the thousands or more, tiny errors in the data can swing the answer wildly. Check it before trusting a solution, and drop the weakest directions if it is too large.}
+
+\section{The Ingredients of the SVD and Comparison to Eigenvalue Decomposition}
+The matrices $U$, $\Sigma$, and $V$ arise directly from the symmetric positive semi-definite matrices $A^tA$ and $AA^t$:
+\begin{itemize}
+\item Columns of $V$ are the orthonormal eigenvectors of $A^tA$.
+
+\item Columns of $U$ are the orthonormal eigenvectors of $AA^t$.
+
+\item Singular values $\sigma_1, \ldots, \sigma_r$ are the square roots of the nonnegative eigenvalues of $A^tA$ (or $AA^t$).
+
+\end{itemize}
+
+While the SVD $A = U\Sigma V^{t}$ always exists for any matrix, the eigenvalue decomposition $A = PDP^{-1}$ exists only for square diagonalizable matrices (and $S = PDP^{-1}$ with orthogonal $P$ holds for symmetric matrices). Even when $A = PDP^{-1}$ exists, it equals $U\Sigma V^{t}$ only if $A$ is symmetric with nonnegative eigenvalues. Chapter 6 also notes \textbf{Power Iteration} ($\vec{v}_{k+1} = \frac{A\vec{v}_k}{\|A\vec{v}_k\|_2}$) for finding the dominant eigenvector iteratively. \pe{Eigenvalues work only for some square matrices; SVD works for every matrix, which is why it is the more general tool. Power iteration finds the strongest direction by repeatedly multiplying a vector by the matrix, which is how Google's original PageRank was computed (Chapter 9).}
+
+\section{The Pseudoinverse}
+When $A\vec{x}=\vec{b}$ involves a rectangular, singular, or nearly singular matrix, $A^{-1}$ does not exist. SVD defines the \textbf{Moore--Penrose pseudoinverse}:
+\begin{equation} A^+ = V\Sigma^+U^t, \qquad \vec{x} = A^+\vec{b}, \end{equation}
+where $\Sigma^{+}$ inverts every nonzero diagonal entry $\sigma_i \to 1/\sigma_i$ (thresholding near-zero entries for stability) and transposes the shape. When $A$ is square and invertible, $A^{+} = A^{-1}.$ \pe{When a system of equations has no exact solution, or too many, the pseudoinverse returns the best compromise: the least-squares answer of Chapter 3. Undo each step of the SVD in reverse, and skip the directions that were squashed to nearly nothing.}
+
+\section{Applying SVD to Images (Rank-$k$ Compression)}
+Rewriting SVD as a sum of rank-1 outer products exposes its compression power:
+\begin{equation} A = U\Sigma V^t = \sigma_1 U_{\text{col}_1}V^t_{\text{row}_1} + \sigma_2 U_{\text{col}_2}V^t_{\text{row}_2} + \cdots + \sigma_r U_{\text{col}_r}V^t_{\text{row}_r}. \end{equation}
+%% ----p.52
+Because singular values decrease monotonically, truncating after the top $k \ll r$ terms yields the \textbf{Eckart--Young} Frobenius-optimal rank-$k$ approximation. For a $960 \times 714$ RGB image ($960 \times 714 \times 3 = 2{,}056{,}320$ numbers), keeping only the top $k$ singular modes per channel slashes storage while preserving visual structure (Fig.~\ref{fig:svd-compress}, left). \pe{Any matrix is a sum of simple layers, each weighted by a singular value. Keep the heaviest few layers and you keep most of the picture at a fraction of the storage; Eckart--Young guarantees no other choice of the same size does better.}
+
+\begin{update}{Activation-Whitened LLM Compression, GoRA \& MLA}
+In 2026, truncated SVD compresses billion-parameter LLMs rather than raw pixels. Because input activations $X$ are highly anisotropic, SVD-LLM (ICLR/NAACL 2025) and Three-Level Optimization (\texttt{arXiv:2609.15838}, Sept 2026) compute a Cholesky whitening factor $S$ ($XX^t = SS^t$) and take the truncated SVD of $WS$, solving $\min_{A,B}\|(W - AB)X\|^2_F$ with Eckart--Young optimality. For fine-tuning, PiSSA, MiLoRA, and GoRA (NeurIPS 2025) initialize LoRA adapters from singular spectra or accumulated gradients---GoRA beating standard LoRA by +5.13 points on Llama3.1-8B math reasoning. Meanwhile, DeepSeek's \textbf{Multi-Head Latent Attention (MLA)} compresses KV states into a 4 $.5d_{h}$ latent vector $C^{KV}$ and uses matrix associativity to absorb $W^{UK}$ into the query projection. \pe{The same keep-the-strongest-patterns idea now shrinks AI models themselves: it compresses their weights, makes fine-tuning cheaper (LoRA trains only a few low-rank layers), and reduces the memory a chatbot needs to remember a conversation.}
+
+\end{update}
+
+\section{Principal Component Analysis (PCA), Clustering, and Social Media}
+Given centered data, the right singular vectors $V$ of the data matrix $X$ are the eigenvectors of the covariance matrix $X^{t}X$, defining \textbf{Principal Component Analysis (PCA)}. Projecting high-dimensional data onto the top 2 or 3 principal components orders features by maximum variance, enabling visualization and unsupervised clustering---such as separating cancer patients from healthy controls via thousands of gene-expression features, or Dan Vilenchik's (Dec 2020) unsupervised characterization of social media users and bot detection. \pe{PCA finds the few combined directions along which the data varies most and drops the rest. Use it to plot thousands of features in 2D, to spot natural groups, or to remove correlated duplicates before training (the Chapter 3 problem).}
+
+\FIG{fig/img-052-014.png}{Left: Rapid spectral energy capture under rank-$k$ truncation. Right: 2026 gradient-adaptive spectral PEFT (GoRA) outperforming standard LoRA and full fine-tuning on Llama3.1-8B math.\label{fig:svd-compress}}
+\section{Latent Semantic Analysis (LSA) and Hybrid Retrieval}
+%% ----p.53
+Applying SVD to a corpus TF-IDF matrix $X = U\Sigma V^{t}$ uncovers latent topic vectors in the columns of $U.$ Projecting a document onto the top $k$ columns compresses sparse 10,000+-word vectors into dense topic coordinates for cosine-similarity search. \pe{Applied to a table of word counts, SVD discovers topics: words that tend to appear together collapse into one direction, so a search for ``car'' can also find documents about ``automobiles.''} In 2026, enterprise RAG systems pair lexical BM25 with dense transformer embeddings, Matryoshka truncation, Reciprocal Rank Fusion ($k = 60),$ and cross-encoder reranking. \pe{Modern search blends exact keyword matching with meaning-based matching, then merges and re-sorts the two result lists.}
+
+\section{Randomized SVD and GPU-Native RNLA}
+When matrices outgrow deterministic QR and Householder algorithms, \textbf{Randomized SVD} samples the column space of $X$ with a small random sketch, computes an orthonormal basis $Q$ via QR, projects $Y = Q^tX$ ($X \approx QY$), computes $Y = U_Y\Sigma V^t$, and recovers $U_X = QU_Y$. By 2026, GPU-native Randomized Numerical Linear Algebra (RNLA) and Randomized Block Krylov Iteration (RBKI) handle slowly decaying spectra at foundation-model scale. \pe{For huge matrices, multiply by a few random vectors to get a small summary that captures the main directions, then do the exact SVD on the summary. It is fast and, with high probability, almost exact.}
+
+\section{Summary and Looking Ahead}
+Everything in Chapter 6 revolves around $X = U\Sigma V^t = \sum_{i=1}^{r}\sigma_i U_{\text{col}_i}V^t_{\text{row}_i}$ (equivalently $XV = U\Sigma$ and $X\vec{v}_i = \sigma_i\vec{u}_i$). Controlling $\kappa = \sigma_1/\sigma_r$, exploiting orthogonality ($U^tU = I$), whitening activations ($WS$), and leveraging randomized sketching remain core to 2026 AI engineering. \pe{SVD ranks the patterns in any matrix; use it to compress, to denoise, to measure stability, and to solve equations that have no exact answer.} Chapter 7 next turns to \textbf{Natural Language Processing and Time-Series AI}.
+

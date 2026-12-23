@@ -1,0 +1,97 @@
+\CHAPTER{Graph Models, GraphRAG, and Causal AI}{Expanded Textbook Edition: Relational Structure, Retrieval \& Causality (Dec 2026)}{}
+
+
+%% ----p.67
+\textbf{Chapter Overview.} Traditional machine learning models treat training examples as isolated points in $\mathbb{R}^n$. Yet many real-world systems---social networks, molecular bonds, repository call graphs, transportation grids, and causal mechanisms---are defined by the relationships between entities. Chapter 9 introduces non-Euclidean graph representations, algebraic graph matrices (adjacency, incidence, and Laplacian), random walks and PageRank, message-passing Graph Neural Networks (GNNs), Bayesian networks, and Judea Pearl's causal do-calculus. \pe{Some data is about connections, not just individual items: who follows whom, which atoms bond, which code calls which. Graphs store those connections, and this chapter shows how to compute with them.} Between 2022 and December 2026, isolated single-domain GNNs evolved into global Graph Transformers, Graph Foundation Models (GFMs), GraphRAG memory architectures, 3D all-atom diffusion co-folding models, and tool-using causal agents (Table 9.1).
+
+\begin{table}[!htb]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth} p{0.36\linewidth} L@{}}
+\toprule
+\textbf{Chapter 9 Topic} & \textbf{2022 Baseline (2018--2022)} & \textbf{December 2026 State of Practice}\\
+\midrule
+Graph Architecture & Single-domain message-passing GNNs (GCN, GAT, GraphSAGE) & Global/sparse Graph Transformers, graph rewiring, and cross-domain Graph Foundation Models (GFMs)\\
+NLP \& Knowledge Graphs & Sentence-as-graph GNNs, AMR parse trees, KG-to-text & LLM entity/relation extraction powering GraphRAG and Personalized PageRank (HippoRAG 2)\\
+Web Search \& Walks & PageRank (patent expired 2019), RankBrain, ANN search & Hybrid BM25 + HNSW + reranking + GraphRAG; PageRank revived inside agent memory graphs\\
+Biochemical Graphs & 2D atom-bond graphs (NCI1, PROTEINS), HyperFoods & 3D all-atom diffusion co-folding (AlphaFold 3, Boltz-2, Chai-1) and ensemble samplers (BioEmu2)\\
+Program Analysis & Standalone GNNs on ASTs for variable misuse (2018) & Code LLMs \& agents guided by dynamic repository call/dependency graphs (FeatLens)\\
+Causal Reasoning & Hand-drawn Bayesian networks and Pearl's do-calculus & CausalDS benchmarks agents across Pearl's Rungs 1--3; high ID, poor 95\% CI coverage\\
+\bottomrule
+\end{tabularx}
+\caption{Chapter 9 baseline vs.\ December 2026 practice across graph learning, retrieval, and causality.}
+\end{table}
+
+\section{Introduction: Why Graphs Capture Relational Structure}
+Human cognition transitions effortlessly between sequential text and relational diagrams. A graph $G = (V, E)$ consists of a set of $n = |V|$ vertices (nodes) and $m = |E|$ edges (links), enriched with node feature vectors $\vec{x}_v \in \mathbb{R}^{d_v}$ and edge feature vectors $\vec{e}_{uv} \in \mathbb{R}^{d_e}$. Unlike grid-structured images or 1D token sequences, graphs are permutation-invariant and non-Euclidean: relabeling node indices does not change the underlying topology. \pe{A graph is dots (nodes) joined by lines (edges), and each dot or line can carry data. Unlike an image, a graph has no natural ``first'' node or fixed layout, so models must give the same answer however the nodes are numbered.}
+
+Figure~\ref{fig:graph-causal} previews the three threads this chapter ties together: graph neural networks that learn from relational structure, GraphRAG systems that ground a language model's answers in a knowledge graph, and causal models that use directed graphs to separate cause from correlation.
+
+\FIG[0.72]{fig/graph_causal.jpg}{Graph models, GraphRAG, and causal AI. Left: graph neural networks update each node by message passing, $h_v^{(k+1)}=\operatorname{Update}\big(h_v^{(k)},\operatorname{Aggregate}(\{h_u^{(k)}:u\in N(v)\})\big)$, for node, link, and graph prediction. Center: GraphRAG combines dense vector retrieval with knowledge-graph traversal to give an LLM a hybrid context. Right: a causal DAG with confounder $Z$, the intervention $do(X=x)$ that cuts the $Z\to X$ edge, Pearl's ladder of causation, and a structural causal model $Y=f_Y(X,Z,U_Y)$.\label{fig:graph-causal}}
+
+\section{Algebraic Representations: Adjacency, Incidence, and Laplacian Matrices}
+To feed graphs into linear algebra and neural pipelines, Chapter 9 defines three foundational matrices:
+
+\begin{enumerate}
+
+\item \textbf{Adjacency Matrix} ($A \in \mathbb{R}^{n \times n}$): $A_{ij} = 1$ if an edge connects node $i$ to node $j$, and 0 otherwise (accommodating self-loops on the diagonal, symmetric for undirected graphs). \pe{A who-is-connected-to-whom table: row $i$ lists node $i$'s neighbors.}
+
+\item \textbf{Incidence Matrix} ($B \in \mathbb{R}^{n \times m}$): Rows index vertices and columns index edges; $B_{ij} = 1$ if edge $j$ connects node $i$ to another node, accommodating multigraphs at the cost of a wider $n \times m$ matrix. \pe{A table of which nodes each link touches; useful when two nodes can share several links.}
+
+\item \textbf{Graph Laplacian} ($L \in \mathbb{R}^{n \times n}$): For an undirected graph with degree matrix $D = \diag(d_1, \ldots, d_n)$ where $d_i = \sum_j A_{ij}$, the unnormalized Laplacian is:
+\begin{equation} L = D - A, \qquad \text{with} \quad \vec{x}^tL\vec{x} = \sum_{(i,j) \in E}(x_i - x_j)^2 \geq 0. \end{equation}
+%% ----p.68
+\end{enumerate}
+
+As the discrete analog of the continuous Laplace operator $-\Delta$, $L$ measures how much a node signal differs from its neighbors. Its eigenvalues $0 = \lambda_1 \leq \lambda_2 \leq \cdots \leq \lambda_n$ encode connectivity, random-walk mixing, and spectral encodings---which remain the primary positional encodings inside 2026 Graph Transformers. \pe{The Laplacian scores how ``bumpy'' a value is across the graph: the sum of squared differences between connected neighbors. Its eigenvalues reveal the graph's shape: the number of zero eigenvalues equals the number of disconnected pieces, and small ones point to natural clusters, which is the basis of spectral clustering (Fig.~\ref{fig:laplacian}, left).} Many real-world networks also exhibit \textbf{scale-free} degree distributions following a power law $P(k) \propto k^{-\alpha}$, featuring a small number of high-degree hubs. \pe{A few nodes, such as major airports or celebrity accounts, have huge numbers of connections while most have few.}
+
+
+
+\section{Directed Graphs and the PageRank Algorithm}
+In directed graphs, edge orientation matters: properties such as strong connectedness, arborescence, and incoming versus outgoing degree govern information flow. Google's classic \textbf{PageRank} algorithm ranks web pages as the stationary distribution $\vec{\pi}$ of a damped random walk over the link graph:
+\begin{equation} \vec{\pi} = \alpha P^t\vec{\pi} + (1 - \alpha)\vec{v}, \qquad \pi_i = \frac{1 - \alpha}{n} + \alpha\sum_{j \in N_{\text{in}}(i)}\frac{\pi_j}{d^{\text{out}}_j}, \end{equation}
+where $\alpha \approx 0.85$ is the damping factor and $\vec{v}$ is the teleportation vector. \pe{Imagine a web surfer clicking random links, and 15\% of the time jumping to a random page. PageRank is the share of time the surfer spends on each page: a page ranks high when important pages link to it. It is computed by power iteration (Chapter 6).} Google retired its public PageRank score in 2016 and the Stanford PageRank patent expired in 2019, yet \textbf{Personalized PageRank (PPR)}---where $\vec{v}$ concentrates probability mass on query-matched seed entities---was revived in 2025--2026 as a fast, training-free traversal engine inside HippoRAG 2 agent memory and FeatLens repository code graphs. \pe{Personalized PageRank makes the surfer jump back to topics related to the question, so it finds the nodes most relevant to that query; AI assistants use it to pull related facts from a knowledge graph.}
+
+\section{Graph Neural Networks (GNNs): Message Passing, Over-Smoothing, and Graph Transformers}
+Message-passing GNNs iteratively update each node's representation $\vec{h}^{(l)}_v$ by aggregating transformed features from its local neighborhood $N(v)$. In Kipf and Welling's \textbf{Graph Convolutional Network (GCN)}, the layer-wise propagation rule is:
+\begin{equation} H^{(l+1)} = \sigma\Big(\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}H^{(l)}W^{(l)}\Big), \qquad \tilde{A} = A + I_n, \end{equation}
+%% ----p.69
+where $\tilde{D}_{ii} = \sum_j \tilde{A}_{ij}$ normalizes neighbor messages symmetrically. \pe{Each layer lets every node average its own features with its neighbors' and pass the result through a learned transformation, so after $k$ layers a node knows about everything within $k$ hops. Dividing by the degrees keeps busy hubs from drowning out everyone else.} \textbf{Graph Attention Networks (GAT)} replace fixed degree weights with learned attention coefficients $\alpha_{ij}$, while \textbf{GraphSAGE} samples fixed-size neighborhoods for web-scale graphs such as Pinterest's PinSage (3B nodes, 18B edges).
+
+\begin{update}{Graph Transformers, Rewiring, and Graph Foundation Models (2026)}
+Between 2022 and 2026, two bottlenecks limited classical message passing: \textbf{over-smoothing} (deep layers collapse node embeddings to indistinguishable constants) and \textbf{over-squashing} (exponentially many distant messages squeeze through narrow graph bottlenecks). Surveys in IJCAI 2026 and ACM Computing Surveys (Nov 2026) document how graph rewiring and global/sparse Graph Transformers---endowed with Laplacian eigenvectors and shortest-path encodings---overcame these limits, culminating in cross-domain Graph Foundation Models (GFMs). \pe{Too many rounds of averaging make all nodes look alike, and information from far away gets squeezed through a few links. Graph Transformers fix this by letting nodes attend directly to distant nodes, using the Laplacian's eigenvectors to tell the model where each node sits.}
+
+\end{update}
+
+\section{GraphRAG, Biochemical Co-Folding, and Repository Code Graphs}
+Chapter 9 surveys applications across NLP parse trees, 2D biochemical graphs (NCI1, PROTEINS, HyperFoods), and AST-based program analysis. By December 2026, all three domains scaled dramatically:
+
+\begin{itemize}
+
+\item \textbf{GraphRAG \& Hybrid Retrieval:} Rather than replacing text retrieval with parse trees, LLMs extract entity--relation knowledge graphs paired with hybrid BM25 + HNSW + Personalized PageRank (HippoRAG 2) for multi-hop reasoning. \pe{Building a map of who-relates-to-what lets an assistant answer questions that need several linked facts.}
+
+\item \textbf{3D All-Atom Biochemical Modeling:} 2D molecular graphs gave way to 3D all-atom diffusion co-folding models (AlphaFold 3, Boltz-2, Chai-1) and equilibrium ensemble samplers (BioEmu2). \pe{Molecules are graphs of atoms; models now predict their full 3D shapes, which guides drug design.}
+
+\item \textbf{Repository-Level Code Graphs:} Dynamic call and dependency graphs (FeatLens, Sep 2026) guide coding agents across multi-file repositories rather than standalone AST classifiers. \pe{A map of which functions call which helps AI coding agents find what to change.}
+
+\end{itemize}
+
+\section{Bayesian Networks and Causal Junctions (Chains, Forks, Colliders)}
+A \textbf{Bayesian network} encodes a joint distribution over $n$ variables as a Directed Acyclic Graph (DAG) factored via conditional probabilities given each node's parents:
+\begin{equation} P(x_1, x_2, \ldots, x_n) = \prod_{i=1}^{n} P\big(x_i \mid \text{parents}(X_i)\big). \end{equation}
+%% ----p.70
+\pe{A Bayesian network draws arrows from causes to effects, so each variable only needs a probability table given its direct causes. That turns one impossibly large table into many small, easy ones.} Three fundamental three-node junctions govern conditional independence in DAGs: \textbf{chains} ($A \to B \to C$, where observing $B$ blocks information flow), \textbf{forks} ($A \leftarrow B \to C$, where $B$ is a common cause/confounder and observing $B$ blocks the spurious link), and \textbf{colliders} ($A \to B \leftarrow C$, where $A$ and $C$ are marginally independent but conditioning on $B$ opens a spurious path). \pe{These three patterns tell you which variables to control for. A fork is a hidden common cause (hot weather drives both ice-cream sales and drownings), so control for it. A collider is a common effect, so do not control for it: among admitted students, talent and wealth can look negatively related even if they are unrelated in general.}
+
+\FIG[0.72]{fig/img-070-019.png}{The three canonical Bayesian network junctions: Chain, Fork, and Collider.}
+\section{Graph Diagrams for Probabilistic Causal Modeling and Do-Calculus}
+As Judea Pearl argues in \emph{The Book of Why}, standard ML operates at Rung 1 (association), whereas true intelligence requires Rung 2 (intervention) and Rung 3 (counterfactuals). To compute the effect of an intervention $do(X_j = x^*)$, we sever all incoming edges to $X_j$, apply the adjustment formula over confounders, and use Pearl's three do-calculus rules to reduce interventional queries to observational data when identifiable. \pe{Seeing that two things move together is not the same as knowing that changing one changes the other. The do-operator asks ``what if we set this ourselves?'' and do-calculus tells you when observational data alone can answer that, for example estimating a drug's effect without a new trial.}
+
+\FIG[0.72]{fig/img-070-020.png}{Undirected graph Laplacian spectrum (left) and 2026 CausalDS benchmark results showing strong identification vs. poor 95\% confidence-interval coverage (right).\label{fig:laplacian}}
+\begin{update}{CausalDS (Jul 2026) and Symbolic Verification (DoVerifier)}
+%% ----p.71
+The \textbf{CausalDS} benchmark (Leban \& Sun, Jul 2026) tests tool-using data-science agents across 953 synthetic Structural Causal Models. While Claude Opus 4.8 reaches 100\% on Rung 2 identification and GPT-5.5 achieves 92.9\% R2 Pass Rate, 95\% ATE confidence interval empirical coverage collapses to 20.0\%--71.4\%, exposing severe overconfidence. Symbolic verifiers such as \textbf{DoVerifier} (EACL 2026) formally check LLM-derived do-calculus expressions against the causal DAG. \pe{AI agents can usually set up a causal question correctly, but they are far too sure of their numeric answers: a 95\% confidence range should contain the true value 95\% of the time, and theirs often do not. Check their uncertainty before relying on it.}
+
+\end{update}
+
+\section{Summary: What Remains Essential from Chapter 9}
+%% ----p.72
+Laplacian spectra power Graph Transformer positional encodings, Personalized PageRank drives low-cost traversal in agent memory and repository code graphs, and chains, forks, colliders, and do-calculus remain the exact mathematical criteria separating valid causal inference from statistical hallucination. \pe{Use graphs when relationships carry the signal, and use causal diagrams whenever the question is ``what happens if we change this?''}
+

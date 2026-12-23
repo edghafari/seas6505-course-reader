@@ -1,0 +1,168 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{amsmath,amssymb,amsfonts,mathtools,bm}
+\usepackage[letterpaper,left=0.85in,right=0.85in,top=0.95in,bottom=0.9in,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{needspace}
+\usepackage{xstring}\noexpandarg
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{gwnavy}{HTML}{033C5A}
+\definecolor{gwteal}{HTML}{0B5D6B}
+\definecolor{gwgold}{HTML}{AA9868}
+\definecolor{gwcream}{HTML}{F6F3EA}
+\definecolor{gwslate}{HTML}{475569}
+
+\hypersetup{pdftitle={SEAS 6505: Quantitative Methods in AI -- Course Reader (December 2026 Edition, Revision 14)},
+  pdfauthor={Edward Ghafari},
+  pdfsubject={SEAS 6505 Complete Course Reader},
+  pdfkeywords={SEAS 6505, GWU, Quantitative Methods in AI, Essential Math for AI}}
+
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\linespread{1.03}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+% Plain-English sentences
+\newcommand{\pe}[1]{{\color{gwteal}#1}}
+
+% ---------- Numbering ----------
+\newcounter{chap}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\renewcommand{\thesection}{\arabic{chap}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\counterwithin*{section}{chap}
+\renewcommand{\theequation}{\arabic{chap}.\arabic{equation}}
+\counterwithin*{equation}{chap}
+\renewcommand{\thefigure}{\arabic{chap}.\arabic{figure}}
+\counterwithin*{figure}{chap}
+\renewcommand{\thetable}{\arabic{chap}.\arabic{table}}
+\counterwithin*{table}{chap}
+
+\titleformat{\section}{\color{gwnavy}\Large\rmfamily}{\textsf{\bfseries\large\thesection}}{0.55em}{}[{\color{gwgold}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\color{gwnavy}\large\rmfamily}{\textsf{\bfseries\normalsize\thesubsection}}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+% keep headings with their text (applied before the heading, not inside it)
+\usepackage{etoolbox}\pretocmd{\section}{\Needspace{6\baselineskip}}{}{}\pretocmd{\subsection}{\Needspace{4\baselineskip}}{}{}
+\titleformat{name=\section,numberless}{\color{gwnavy}\Large\rmfamily}{}{0pt}{}[{\color{gwgold}\titlerule[0.6pt]}]
+
+% ---------- Running heads ----------
+\newcommand{\runpart}{Front Matter}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{gwslate}\small SEAS6505: Quantitative Methods in AI \textbar{} \runpart{} (December 2026 Edition)}
+\fancyhead[R]{\color{gwnavy}\sffamily\bfseries\small GW Engineering}
+\fancyfoot[L]{\sffamily\scriptsize Edward Ghafari \textbar{} GW Engineering}
+\fancyfoot[R]{\sffamily\bfseries\scriptsize Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\renewcommand{\headrule}{{\color{gwnavy}\hrule height\headrulewidth width\headwidth \vskip-\headrulewidth}}
+\renewcommand{\footrule}{{\vskip-\footruleskip\vskip-\footrulewidth\hrule width\headwidth height\footrulewidth\vskip\footruleskip}}
+
+% ---------- Chapters ----------
+% \CHAPTER{title}{epigraph}{attribution}
+\newcommand{\CHAPTER}[3]{%
+  \clearpage
+  \stepcounter{chap}%
+  \renewcommand{\runpart}{Chapter \arabic{chap}}%
+  \markboth{}{}\phantomsection\label{ch\arabic{chap}-start}%
+  \addcontentsline{toc}{part}{Chapter \arabic{chap}: #1}%
+  \begin{center}
+    \vspace*{4pt}
+    {\color{gwnavy}\fontsize{20}{24}\selectfont Chapter \arabic{chap}: #1\par}
+    \vspace{12pt}
+    \begin{minipage}{0.86\linewidth}\centering\small\emph{#2}\ifx\relax#3\relax\else\hfill\mbox{--- #3}\fi\end{minipage}
+  \end{center}
+  \vspace{6pt}
+  \startcontents[chap]
+  {\color{gwnavy}\large Contents\par}\vspace{3pt}
+  {\small\printcontents[chap]{}{1}[2]{}\par}
+  \vspace{4pt}
+}
+\newcommand{\APPENDIX}[2]{%
+  \clearpage
+  \stepcounter{chap}%
+  \renewcommand{\runpart}{Appendices A--E}%
+  \phantomsection\label{app-start}%
+  \renewcommand{\thesection}{\Alph{section}}%
+  \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}%
+  \phantomsection
+  \addcontentsline{toc}{part}{Appendices A--E}%
+  \begin{center}
+    \vspace*{4pt}
+    {\color{gwnavy}\fontsize{20}{24}\selectfont Appendices A--E\par}
+    \vspace{8pt}
+    \begin{minipage}{0.88\linewidth}\centering\small #1\par\vspace{2pt}{\color{gwteal}\footnotesize #2}\end{minipage}
+  \end{center}
+  \vspace{6pt}
+  \startcontents[chap]
+  {\color{gwnavy}\large Contents\par}\vspace{3pt}
+  {\small\printcontents[chap]{}{1}[2]{}\par}
+  \vspace{4pt}
+}
+\titlecontents{section}[2.6em]{\color{gwnavy}\vspace{1pt}}{\contentslabel{2.6em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[5.4em]{\color{gwnavy}}{\contentslabel{2.8em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+% ---------- December 2026 Update boxes ----------
+\newtcolorbox{update}[1]{enhanced,breakable,colback=gwcream,colframe=gwnavy,boxrule=0.6pt,arc=1.5pt,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=white,colbacktitle=gwnavy,
+  title={\IfBeginWith{#1}{December 2026}{#1}{December 2026 Update: #1}},before skip=6pt,after skip=6pt,
+  fontupper=\small}
+\newtcolorbox{infobox}[1]{enhanced,colback=gwcream,colframe=gwnavy,boxrule=0.6pt,arc=1.5pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=white,colbacktitle=gwnavy,title={#1}}
+\newtcolorbox{exercise}{enhanced,breakable,colback=gwcream,colframe=gwgold,boxrule=0.5pt,arc=1pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt,fontupper=\small,before skip=4pt,after skip=6pt}
+
+% ---------- Figures, tables, lists ----------
+\captionsetup{font=small,labelfont={sf,bf,color=gwnavy},labelsep=colon,skip=4pt}
+\captionsetup[table]{position=bottom}
+\newcommand{\FIG}[3][0.98]{% \FIG[width]{file}{caption}
+  \begin{figure}[htbp]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\newcommand{\FIGH}[3][0.98]{% here-placed figure
+  \begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.6em}
+\setlist[itemize]{label=\textbullet}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\topic}[1]{{\color{gwslate}\footnotesize #1}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\setlength{\intextsep}{8pt plus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator{\ReLU}{ReLU}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}

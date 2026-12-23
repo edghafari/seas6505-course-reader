@@ -1,0 +1,101 @@
+\CHAPTER{Natural Language and Finance AI}{Expanded Textbook Edition: Vectorization, Transformers \& Time Sequences (Dec 2026)}{}
+
+\section{Chapter Introduction: From 2022 NLP Pipelines to 2026 Foundation Systems}
+Chapter 7 addresses how machines---which manipulate only numbers---represent human language and sequential financial data as vectors, projections, and neural sequence models. Anchored in an explicit ``as of 2022'' snapshot, the baseline textbook covered word-level tokenization and stemming, static 300-dimensional embeddings (Word2Vec, GloVe), encoder-decoder Transformers (BERT, GPT-3), open debate over whether recurrent neural networks (RNNs) were obsolete, and a TensorFlow/Keras software stack. \pe{Computers only understand numbers, so the central problem of language AI is turning words into lists of numbers that keep their meaning: words with similar meanings should get similar lists.}
+
+By December 2026, the underlying linear algebra---dot products, cosine similarity, matrix factorization, and recurrent state transitions---remains intact, while every layer of the modeling and systems stack has evolved (Table 7.1).
+
+\section{Text Preprocessing and Zipf's Law}
+Classical NLP pipelines began by segmenting text into words and $n$-grams, applying stemming and lemmatization to collapse inflections, and running parsers like spaCy to address huge vocabularies (e.g., 135,000 distinct French words). Natural language word counts obey \textbf{Zipf's law}, a power law relating term frequency $f_{r}$ to its frequency rank $r:$
+\begin{equation} f_1 = 2f_2 = 3f_3 = \cdots \iff f_r = f(r) = f_1 r^{-1}. \end{equation}
+%% ----p.55
+\pe{The most common word appears about twice as often as the second most common, three times as often as the third, and so on. A handful of words (``the,'' ``of'') dominate, while most words are rare, which is why models must handle a long tail of words they have barely seen.}
+
+\begin{table}[!htb]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{0.15\linewidth} p{0.36\linewidth} L@{}}
+\toprule
+\textbf{Dimension} & \textbf{Chapter 7 Baseline (2022)} & \textbf{State of AI (December 2026)}\\
+\midrule
+Preprocessing & Word tokenization, stemming, lemmatization, $n$-grams, spaCy & Subword tokenization (BPE, WordPiece, SentencePiece; 30K--250K vocabs)\\
+Word/Doc Vectors & Static 300-d Word2Vec, fastText, Doc2Vec, GloVe, TF-IDF, LSA, LDA & 32K--128K-context, instruction-tuned, Matryoshka embeddings (\textbf{Qwen3-Embedding}, \textbf{harrier-oss-v1})\\
+Vector Search & k-d trees, LSH \& ANN on topic vectors & Hybrid search: \textbf{BM25} + dense HNSW vectors + cross-encoder reranking\\
+Transformers & Encoder-decoder (Vaswani 2017), sinusoidal encodings, BERT, GPT-3 & Decoder-only LLMs with \textbf{RoPE}, \textbf{PagedAttention} KV caching, and MCP tool loops\\
+Recurrent Nets & Open question whether LSTMs/GRUs are obsolete ($O(N)$ bottleneck) & Linear-time $O(N)$, constant-memory resurgence: \textbf{Mamba}, \textbf{RWKV-7}, and \textbf{xLSTM}\\
+Time Series/Finance & Per-series ARMA, CNNs, and LSTMs trained from scratch & Zero-shot TSFMs (\textbf{TimesFM-3}, \textbf{Chronos-2}, \textbf{Moirai-2.0}); equity alpha remains scarce\\
+Framework Stack & Python TensorFlow and Keras libraries & \textbf{PyTorch 2.14} (base), \textbf{Transformers v5} (PyTorch-only), \textbf{vLLM}, \textbf{llama.cpp}, Keras 3\\
+\bottomrule
+\end{tabularx}
+\caption{Chapter 7 baseline framing versus December 2026 NLP and time-series practice.}
+\end{table}
+
+Taking logarithms produces a linear relationship on a log-log plot:
+
+\begin{equation} \log(f_r) = \log(f_1) + \alpha\log(r), \qquad \alpha \approx -1. \end{equation}
+
+\pe{On a log-log plot, Zipf's law becomes a straight line sloping down at $-$ 1 (Fig. 7.1, left); a straight line on such a plot is the signature of any power law.} In 2026, subword tokenizers (\textbf{BPE}, \textbf{WordPiece}, \textbf{SentencePiece}) with 30K--250K vocabularies have replaced stemming and lemmatization, eliminating out-of-vocabulary failures while preserving Zipf's heavy-tailed behavior over subword tokens. \pe{Modern tokenizers split rare words into common pieces (``un-believ-able''), so a model never meets a word it cannot represent.}
+
+\section{Statistical Vector Representations: Bag-of-Words, TF-IDF, BM25, LSA, and LDA}
+Before neural embeddings, documents were embedded in a vocabulary space (e.g., 10,000 tokens):
+
+\begin{itemize}
+
+\item \textbf{Bag-of-Words / Normalized Term Frequency:} Counts token occurrences and divides by total document length (e.g., so 10 mentions of ``cat'' in a 100-word note outranks 100 mentions in a 50,000-word book), often applying log compression. \pe{A document becomes a long list of word counts, ignoring word order.}
+
+\item \textbf{TF-IDF \& Okapi BM25:} Downweights ubiquitous words across a corpus of $N$ documents via inverse document frequency $\text{IDF}(t) = \log\frac{N}{\text{df}(t)}$; BM25 adds length normalization and term-frequency saturation. \pe{A word that appears in every document (``the'') tells you nothing, while a word that appears in only a few is a strong clue; IDF gives rare words more weight. BM25 is still the workhorse of keyword search engines.}
+
+%% ----p.56
+\item \textbf{Latent Semantic Analysis (LSA) \& LDA:} Applies SVD ($X = U\Sigma V^t$) to the term-document TF-IDF matrix so each new document vector $\vec{d}$ projects onto compact topic coordinates via dot products $\vec{u}^t_i\vec{d}$. Latent Dirichlet Allocation (LDA) models documents as probabilistic mixtures of topics. \pe{Both discover topics automatically: LSA with Chapter 6's SVD, LDA by treating each document as a blend of topics such as 70\% sports and 30\% finance.}
+
+\end{itemize}
+
+\section{Static Neural Embeddings, Cosine Similarity, and 2026 Matryoshka Vectors}
+To capture semantics beyond exact word overlap, 2013--2014 introduced static dense embeddings: Google's \textbf{Word2Vec} (300-d vectors for 3M words), Facebook's \textbf{fastText} (294 languages), \textbf{Doc2Vec}, and Stanford's \textbf{GloVe}, paired with sentiment baselines (VADER, Naive Bayes, Word2Vec on IMDb). Similarity between vectors $\vec{u}$ and $\vec{v}$ is measured by \textbf{cosine similarity}:
+\begin{equation} \cos(\theta) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\|_2\|\vec{v}\|_2}. \end{equation}
+\pe{An embedding places each word or document as a point in space so that related meanings sit close together. Cosine similarity measures the angle between two such arrows: 1 means same direction (same meaning), 0 means unrelated. It is the comparison behind semantic search, recommendations, and retrieval for chatbots.} Exact k-d tree search degrades above roughly 10--20 dimensions and LSH needs many hash tables for good recall, so modern retrieval uses graph-based Approximate Nearest Neighbors (HNSW). \pe{Comparing a query with millions of vectors one by one is too slow, so search engines use clever indexes that find the closest matches almost exactly in a fraction of the time.}
+
+\begin{update}{Matryoshka, Multimodal, and Hybrid Retrieval}
+Static 300-d vectors are replaced by 32K--128K-context, instruction-tuned encoders with \textbf{Matryoshka Representation Learning (MRL)} packing variance into early coordinates: \texttt{Qwen3-Embedding-8B} ($4096 \to 32$ dims), \texttt{Cohere Embed 5} ($2048 \to 256$), and \texttt{gemini-embedding-001} ($3072 \to 128$). Native multimodal encoders (\texttt{EmbeddingGemma 2} 740M, \texttt{gemini-embedding-2}) align text, code, images, audio, and video in one space, while sub-billion \texttt{Qwen3-Embedding-0.6B} (0.6183) and \texttt{harrier-oss-v1-0.6b} (0.5845) far surpass legacy \texttt{all-MiniLM-L6-v2} (0.4292) on MTEB English v2. Production RAG pairs \textbf{BM25} lexical matching with dense HNSW and cross-encoder reranking. \pe{Matryoshka embeddings, named after nesting dolls, put the most important information first, so you can cut a vector short to save space and still get useful search results.}
+
+\end{update}
+
+\FIG{fig/img-056-015.png}{Left: Zipf's law log-log power-law decay. Right: Sub-billion 2026 encoders (\texttt{Qwen3-Embedding-0.6B}, \texttt{harrier-oss-v1-0.6b}) outperforming legacy baselines on MTEB English v2 retrieval.}
+%% ----p.57
+\section{Recurrent Neural Networks: RNNs, LSTMs, GRUs, and Linear-Time Resurgence}
+Classical recurrent neural networks process a sequence $\vec{x}_1, \ldots, \vec{x}_T$ step-by-step via a hidden state $\vec{h}_t$:
+\begin{equation} \vec{h}_t = \tanh\big(W_{hh}\vec{h}_{t-1} + W_{xh}\vec{x}_t + \vec{b}_h\big), \qquad \hat{y}_t = g(W_{hy}\vec{h}_t + \vec{b}_y). \end{equation}
+\pe{An RNN reads one word at a time and keeps a running summary, the hidden state $\vec{h}_t$. Each new summary blends the previous summary with the new word, much like a reader carrying the gist of a story forward sentence by sentence.} To combat vanishing gradients over long horizons, \textbf{LSTMs} add a memory cell regulated by input, forget, and output gates, while \textbf{GRUs} merge cell and hidden state and use reset and update gates. \pe{Gates are learned valves that decide what to remember, what to forget, and what to pass on, which lets the network keep information over longer stretches.} Chapter 7 left open whether RNNs were obsolete due to $O(N)$ sequential bottlenecks on GPUs. \pe{Because each step must wait for the previous one, RNNs cannot use a GPU's parallel power during training.}
+
+By July 2026 (ACL 2026 Big Picture), linear-time $O(N)$, constant-memory recurrent/state-space architectures have returned to match quadratic attention at long context: \textbf{Mamba} (input-dependent selective state spaces via parallel scans), \textbf{RWKV-7 (Goose)} (vector-gated generalized delta-rule matrix states), and \textbf{xLSTM (7B)} (exponential gating with parallelizable matrix-memory mLSTM cells). \pe{New recurrent designs keep a fixed-size memory no matter how long the text is, and can still be trained in parallel, which makes them attractive for very long documents.}
+
+\section{Attention Mechanisms and the Transformer Architecture}
+Transformers (Vaswani et al., 2017) eliminate sequential recurrence during training by computing all pairwise token alignments in parallel. Each token embedding is projected into Query ($Q$), Key ($K$), and Value ($V$) matrices, and \textbf{scaled dot-product attention} computes:
+\begin{equation} \operatorname{Attention}(Q,K,V) = \softmax\Big(\frac{QK^t}{\sqrt{d_k}}\Big)V, \end{equation}
+\pe{Attention lets every word look at every other word and decide which ones matter for it. Each word asks a question (its query), every word offers a label (its key), the dot products score how well they match, softmax turns the scores into weights that add up to 1, and the word collects a weighted blend of the others' information (their values). In ``The animal didn't cross the street because it was tired,'' attention links ``it'' to ``animal.''} Dividing by $\sqrt{d_k}$ stabilizes softmax variance. For token $i$, its context vector is the probability-weighted sum $\overrightarrow{\text{context}}_i = \sum_j \alpha_{ij}\vec{v}_j$. \textbf{Multi-head attention} runs $h$ parallel projections $(W^{(r)}_q, W^{(r)}_k, W^{(r)}_v)$, concatenates their outputs, and projects via $W^O$:
+\begin{equation} \operatorname{MultiHead}(Q,K,V) = \operatorname{Concat}(\text{head}_1, \ldots, \text{head}_h)W^O. \end{equation}
+%% ----p.58
+\pe{Several attention ``heads'' run side by side, each free to track a different kind of relationship, such as grammar in one and meaning in another, and their results are combined. Because every pair of words is compared, cost grows with the square of the text length (Fig. 7.2, right).}
+
+\FIG{fig/img-058-016.png}{Left: Multi-head attention architecture (Ch. 7, Fig. 7-6) updated with RoPE. Right: $O(N^2)$ quadratic self-attention scaling versus $O(N)$ linear-time recurrence (Mamba, RWKV-7, xLSTM).}
+Figure~\ref{fig:transformer} assembles these pieces into the full original Transformer: scaled dot-product attention, multi-head attention, and the encoder and decoder stacks with residual ``Add \& Norm'' connections, together with an example of what self-attention captures (``it'' attending to ``animal'').
+
+\FIG{fig/transformer_attention.jpg}{Attention mechanisms and the Transformer architecture. Left: scaled dot-product attention $\operatorname{softmax}(QK^t/\sqrt{d_k})V$ and multi-head attention. Center: the encoder--decoder Transformer (Vaswani et al., 2017), with masked self-attention and cross-attention in the decoder. Right: self-attention linking a pronoun to its referent, and the main advantages of parallel training, constant path length between tokens, and a single architecture for language, vision, and multimodal models.\label{fig:transformer}}
+
+\begin{update}{December 2026 Transformer Stack: Decoder-Only, RoPE, PagedAttention \& PyTorch 2.14}
+Three major shifts reshaped Transformers by December 2026: (1) frontier LLMs standardized on \textbf{decoder-only} stacks; (2) \textbf{Rotary Position Embeddings (RoPE)} replaced fixed sinusoidal additions by rotating $Q$ and $K$ vectors in 2D subspaces so inner products encode relative distance (enabling 128K+ context via YaRN); and (3) \textbf{vLLM PagedAttention} manages KV caches in virtual-memory pages for 2--4 $\times$ serving throughput. Meanwhile, the implementation stack consolidated around \textbf{PyTorch 2.14} (Sept 2026) and \textbf{Hugging Face Transformers v5} (Jan 2026, PyTorch-only), while \texttt{llama.cpp}/GGUF leads edge quantized serving. \pe{Attention by itself ignores word order, so RoPE encodes position by rotating each word's vectors by an angle that grows with its position; the angle between two words then reveals how far apart they are.}
+
+\end{update}
+
+\section{CNNs for Time Sequences and Zero-Shot Financial Forecasting}
+Chapter 7 notes that time series in finance and NLP are strictly finite time sequences (since series denote infinite sums). Classical quantitative finance relied on per-series \textbf{ARMA}$(p,q)$ models, 1D CNNs, and LSTMs trained from scratch on historical prices. \pe{An ARMA model predicts the next value from a few recent values and recent prediction errors, the time-series version of linear regression.}
+
+In August 2026, Google Research introduced \textbf{TimesFM-3} (330M parameters pretrained on $> 1$ trillion time points), outputting zero-shot multivariate quantiles (P10--P90) alongside \textbf{Chronos-2}, \textbf{Moirai-2.0}, and \textbf{TimeGPT}. Yet a June 2026 financial benchmark (\texttt{arXiv:2606.27100} on AAPL, AMZN, GOOG, JPM, META) found that while TSFMs won 8 of 10 rank comparisons, statistically significant gains over a \textbf{random-walk benchmark} were sparse (passing Diebold--Mariano tests only on Chronos for AMZN and Moirai-2.0 for GOOG, while locally trained iTransformer led META)---confirming Chapter 7's quantitative caution that low signal-to-noise ratios still limit effortless equity alpha. \pe{Pretrained forecasting models work well for many business series, but stock prices are mostly noise: the honest test is whether a model beats ``tomorrow's price equals today's,'' and most do not, at least not reliably.}
+
+Figure~\ref{fig:tcn} brings these ideas together: causal convolutions that never look into the future, dilations that let a few layers see a long history, and a foundation model pretrained across many markets that forecasts an unseen asset from its recent history alone, with no fine-tuning.
+
+\FIG{fig/tcn_forecasting.jpg}{CNNs for time sequences and zero-shot financial forecasting. Left: a temporal convolutional network built from dilated causal convolutions $(F *_d x)(t)=\sum_{i=0}^{k-1} f(i)\,x(t-d\,i)$, whose receptive field $1+\sum_l (k_l-1)\,d_l$ grows exponentially with depth when $d_l=2^l$. Center: pretraining on diverse series (equities, FX, crypto, commodities, macroeconomic and synthetic data) and zero-shot forecasting $P(X_{t+1:t+H}\mid X_{t-N:t};\Theta_{\text{pre-trained}})$ for an unseen asset. Right: why 1D CNNs suit finance and what zero-shot models add.\label{fig:tcn}}
+
+\section{Summary and Looking Ahead}
+%% ----p.59
+%% ----p.60
+Even as 2022's Word2Vec, LSH, and TensorFlow defaults gave way to Matryoshka embeddings, RoPE decoder-only LLMs, linear-time recurrences, and PyTorch 2.14, Chapter 7's mathematical primitives---dot products, cosine similarity, SVD variance ordering, Zipf's power law, and recurrent state equations---remain the exact machinery inside December 2026 language and time-series systems. \pe{Language AI rests on three ideas: turn text into vectors, compare vectors by angle, and let each word gather information from the others.} Chapter 8 next turns to \textbf{Probabilistic Generative Models}.
+

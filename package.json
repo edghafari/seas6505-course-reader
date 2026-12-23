@@ -1,0 +1,14 @@
+{
+  "name": "seas6505-course-reader",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SEAS 6505: Quantitative Methods in AI — Complete Course Reader (December 2026 Expanded Edition, Revision 14)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  },
+  "devDependencies": {
+    "katex": "^0.16.22"
+  }
+}
