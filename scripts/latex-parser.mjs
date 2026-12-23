@@ -388,12 +388,29 @@ function renderInline(str, ctx) {
           i = pos;
           continue;
         }
+        if (cmd === 'thesection') {
+          buf += ctx.isAppendix
+            ? String.fromCharCode(64 + ctx.secNum)
+            : `${ctx.chapNum}.${ctx.secNum}`;
+          if (str.slice(pos, pos + 2) === '{}') pos += 2;
+          i = pos;
+          continue;
+        }
+        if (cmd === 'thesubsection') {
+          buf += ctx.isAppendix
+            ? `${String.fromCharCode(64 + ctx.secNum)}.${ctx.subsecNum}`
+            : `${ctx.chapNum}.${ctx.secNum}.${ctx.subsecNum}`;
+          if (str.slice(pos, pos + 2) === '{}') pos += 2;
+          i = pos;
+          continue;
+        }
         if (cmd === 'small' || cmd === 'footnotesize' || cmd === 'normalsize' || cmd === 'centering' || cmd === 'noindent' || cmd === 'clearpage') {
           while (pos < str.length && str[pos] === ' ') pos++;
           i = pos;
           continue;
         }
-        if (cmd === 'Needspace' || cmd === 'vspace') {
+        if (cmd === 'Needspace' || cmd === 'needspace' || cmd === 'vspace' || cmd === 'enlargethispage') {
+          if (str[pos] === '*') pos++;
           const arg = readBalanced(str, pos);
           i = arg ? arg.endIdx : pos;
           continue;
@@ -627,10 +644,29 @@ function parseBlocks(src, ctx) {
       i += '\\clearpage'.length;
       continue;
     }
-    if (src.startsWith('\\Needspace', i)) {
+    if (src.startsWith('\\Needspace', i) || src.startsWith('\\needspace', i)) {
       flushPara();
       const arg = readBalanced(src, i + '\\Needspace'.length);
       i = arg ? arg.endIdx : i + '\\Needspace'.length;
+      continue;
+    }
+    if (src.startsWith('\\enlargethispage', i)) {
+      flushPara();
+      let pos = i + '\\enlargethispage'.length;
+      if (src[pos] === '*') pos++;
+      const arg = readBalanced(src, pos);
+      i = arg ? arg.endIdx : pos;
+      continue;
+    }
+    if (src.startsWith('\\pbhead', i) && !/[a-zA-Z]/.test(src[i + 7] || '')) {
+      flushPara();
+      const arg = readBalanced(src, i + 7);
+      const headHtml = renderInline(arg.content, ctx);
+      blocks.push(`<h4 class="pb-head">${headHtml}</h4>`);
+      if (ctx.currentSection) {
+        ctx.currentSection.text += ' ' + stripHtml(headHtml);
+      }
+      i = arg.endIdx;
       continue;
     }
 
@@ -770,7 +806,7 @@ function parseBlocks(src, ctx) {
     // Group wrapping a block environment like {\small \begin{longtable}...} or {\small \begin{itemize}...}
     if (src[i] === '{') {
       const grp = readBalanced(src, i, '{', '}');
-      if (grp && /\\begin\{(longtable|itemize|enumerate|table|update|exercise|equation|align|gather)/.test(grp.content)) {
+      if (grp && /\\begin\{(longtable|itemize|enumerate|table|update|plainbox|exercise|equation|align|gather|figure)/.test(grp.content)) {
         flushPara();
         blocks.push(parseBlocks(grp.content.replace(/^\\(?:small|footnotesize|normalsize)\s*/, ''), ctx));
         i = grp.endIdx;
@@ -790,7 +826,17 @@ function parseBlocks(src, ctx) {
         const titleArg = readBalanced(src, bodyStart);
         extraTitle = titleArg.content;
         bodyStart = titleArg.endIdx;
-      } else if (envName === 'table' || envName === 'itemize' || envName === 'enumerate') {
+      } else if (envName === 'plainbox') {
+        let p = bodyStart;
+        while (p < src.length && src[p] === ' ') p++;
+        if (src[p] === '[') {
+          const opt = readBalanced(src, p, '[', ']');
+          if (opt) {
+            extraTitle = opt.content;
+            bodyStart = opt.endIdx;
+          }
+        }
+      } else if (envName === 'table' || envName === 'figure' || envName === 'itemize' || envName === 'enumerate') {
         let p = bodyStart;
         while (p < src.length && src[p] === ' ') p++;
         if (src[p] === '[') {
@@ -846,6 +892,24 @@ function parseBlocks(src, ctx) {
   </div>
   <div class="callout-body">${innerHtml}</div>
 </aside>`);
+      } else if (envName === 'plainbox') {
+        const rawSubtitle = extraTitle ? extraTitle.trim() : 'Section \\thesection';
+        const titleHtml = renderInline(`In Plain English: ${rawSubtitle}`, ctx);
+        const titlePlain = stripHtml(titleHtml);
+        ctx.plainBoxCount++;
+        const pbId = `plain-${ctx.chapNum || 'app'}-${ctx.plainBoxCount}`;
+        const innerHtml = parseBlocks(endInfo.body, ctx);
+        if (ctx.currentSection) {
+          ctx.currentSection.text += ` ${titlePlain}`;
+        }
+        blocks.push(`<aside class="callout callout-plain" id="${pbId}">
+  <div class="callout-header">
+    <span class="callout-badge">Plain English</span>
+    <span class="callout-title">${titleHtml}</span>
+    <button type="button" class="callout-toggle" aria-expanded="true" aria-label="Toggle Plain-English guide">Hide</button>
+  </div>
+  <div class="callout-body">${innerHtml}</div>
+</aside>`);
       } else if (envName === 'infobox') {
         const titleHtml = renderInline(extraTitle.trim(), ctx);
         const innerHtml = parseBlocks(endInfo.body, ctx);
@@ -863,6 +927,42 @@ function parseBlocks(src, ctx) {
   </div>
   <div class="callout-body">${innerHtml}</div>
 </aside>`);
+      } else if (envName === 'figure') {
+        const figBody = endInfo.body;
+        const incMatch = figBody.match(/\\includegraphics(?:\[[^\]]*width=([0-9.]+)\\linewidth[^\]]*\])?\{([^}]+)\}/);
+        const filePath = incMatch ? incMatch[2].trim() : '';
+        const width = incMatch && incMatch[1] ? incMatch[1] : '0.98';
+        let captionHtml = '';
+        const capIdx = figBody.indexOf('\\caption');
+        ctx.figNum++;
+        const figNumStr = ctx.isAppendix ? `App.${ctx.figNum}` : `${ctx.chapNum}.${ctx.figNum}`;
+        const figId = `fig-${figNumStr.replace(/[^a-zA-Z0-9]+/g, '-')}`;
+        const prevCap = ctx.captureLabels;
+        ctx.captureLabels = [];
+        if (capIdx !== -1) {
+          const capArg = readBalanced(figBody, capIdx + '\\caption'.length);
+          if (capArg) captionHtml = renderInline(capArg.content, ctx);
+        }
+        for (const m of figBody.matchAll(/\\label\{([^}]+)\}/g)) {
+          if (!ctx.captureLabels.includes(m[1].trim())) ctx.captureLabels.push(m[1].trim());
+        }
+        for (const lbl of ctx.captureLabels) {
+          ctx.labels[lbl] = { num: figNumStr, id: figId, chapterSlug: ctx.slug, kind: 'Figure' };
+        }
+        ctx.captureLabels = prevCap;
+        const captionPlain = stripHtml(captionHtml);
+        ctx.figures.push({ id: figId, num: figNumStr, src: filePath, caption: captionPlain });
+        if (ctx.currentSection) {
+          ctx.currentSection.text += ` Figure ${figNumStr} ${captionPlain}`;
+        }
+        const widthPct = Math.min(100, Math.round(parseFloat(width) * 100) || 100);
+        blocks.push(`<figure class="reader-figure" id="${figId}" data-fig-num="Figure ${figNumStr}" data-fig-src="../${escapeHtml(filePath)}" data-fig-caption="${escapeHtml(captionPlain)}">
+  <button type="button" class="figure-zoom-trigger" aria-label="Zoom Figure ${figNumStr}">
+    <img src="../${escapeHtml(filePath)}" alt="Figure ${figNumStr}: ${escapeHtml(captionPlain.slice(0, 180))}" loading="lazy" style="max-width: ${widthPct}%">
+    <span class="figure-zoom-hint">Click to enlarge</span>
+  </button>
+  <figcaption><span class="fig-label">Figure ${figNumStr}:</span> ${captionHtml}</figcaption>
+</figure>`);
       } else if (envName === 'itemize') {
         blocks.push(parseList(endInfo.body, 'ul', ctx));
       } else if (envName === 'enumerate') {
@@ -888,6 +988,42 @@ function parseBlocks(src, ctx) {
   return blocks.join('\n\n');
 }
 
+export function splitSingleFileTex(fullTex) {
+  const docStart = fullTex.indexOf('\\begin{document}');
+  const docEnd = fullTex.lastIndexOf('\\end{document}');
+  const docBody = docStart !== -1
+    ? fullTex.slice(docStart + '\\begin{document}'.length, docEnd !== -1 ? docEnd : undefined)
+    : fullTex;
+
+  const markers = [];
+  const re = /\\(CHAPTER|APPENDIX)\{/g;
+  let m;
+  while ((m = re.exec(docBody)) !== null) {
+    markers.push({ kind: m[1], index: m.index });
+  }
+
+  const parts = [];
+  let chapNum = 0;
+  for (let idx = 0; idx < markers.length; idx++) {
+    const start = markers[idx].index;
+    const end = idx + 1 < markers.length ? markers[idx + 1].index : docBody.length;
+    let slice = docBody.slice(start, end).trim();
+    // Strip trailing \label{chN-end}
+    slice = slice.replace(/\\label\{ch\d+-end\}\s*$/, '').trim();
+    const isAppendix = markers[idx].kind === 'APPENDIX';
+    chapNum++;
+    const slug = isAppendix ? 'appendices' : `ch${String(chapNum).padStart(2, '0')}`;
+    parts.push({
+      file: `${slug} (single-file)`,
+      chapNum,
+      slug,
+      isAppendix,
+      tex: slice,
+    });
+  }
+  return parts;
+}
+
 export function parseChapterTex(texSource, { file, chapNum, slug, isAppendix = false }) {
   const cleaned = stripComments(texSource);
   const ctx = {
@@ -901,6 +1037,7 @@ export function parseChapterTex(texSource, { file, chapNum, slug, isAppendix = f
     tableNum: 0,
     eqNum: 0,
     updateCount: 0,
+    plainBoxCount: 0,
     exerciseCount: 0,
     peCount: 0,
     mathCount: 0,
@@ -971,6 +1108,7 @@ export function parseChapterTex(texSource, { file, chapNum, slug, isAppendix = f
       figures: ctx.figures.length,
       tables: ctx.tables.length,
       updates: ctx.updateCount,
+      plainBoxes: ctx.plainBoxCount,
       exercises: ctx.exerciseCount,
       plainEnglish: ctx.peCount,
     },

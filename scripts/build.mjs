@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { parseChapterTex, escapeHtml } from './latex-parser.mjs';
+import { parseChapterTex, splitSingleFileTex, escapeHtml } from './latex-parser.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -431,10 +431,10 @@ function buildHomePage(chapters, totals) {
   <section class="home-stats-strip" aria-label="Course reader overview statistics">
     <div class="stat-tile"><div class="stat-tile-num">14 + App.</div><div class="stat-tile-label">Chapters &amp; Appendices A–E</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.sections}</div><div class="stat-tile-label">Numbered Sections</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">${totals.plainBoxes}</div><div class="stat-tile-label">In Plain English Boxes</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">${totals.pe}</div><div class="stat-tile-label">Inline Plain-English Guides</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.mathExprs.toLocaleString()}</div><div class="stat-tile-label">Typeset Math Expressions</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.figures}</div><div class="stat-tile-label">Zoomable Figures</div></div>
-    <div class="stat-tile"><div class="stat-tile-num">${totals.updates}</div><div class="stat-tile-label">Dec 2026 Update Boxes</div></div>
-    <div class="stat-tile"><div class="stat-tile-num">${totals.pe}</div><div class="stat-tile-label">Plain-English Guides</div></div>
   </section>
 
   <section class="home-section">
@@ -443,14 +443,14 @@ function buildHomePage(chapters, totals) {
     </div>
     <div class="how-to-grid">
       <div class="editorial-card">
-        <h3>Unified Reference for SEAS 6505</h3>
-        <p>This volume compiles all fourteen rewritten chapters of <em>Essential Math for AI</em> into a single searchable web reference for SEAS 6505 (Spring 2027). Every chapter preserves the baseline textbook’s complete section-by-section structure, chapter-numbered equations, tables, and figures, and integrates verified <strong>December 2026 Update</strong> boxes alongside classical theory.</p>
-        <p><strong>Appendices A–E</strong> provide Revision 14 notes, supplementary mathematical derivations with exercises, a frontier-model reference table, worked examples with companion notebooks, and a selected bibliography.</p>
+        <h3>Expanded Edition (Revision 14)</h3>
+        <p>This copy adds a shaded <strong>In Plain English</strong> box at the end of every section (and every supplementary section in Appendix B). Each box is written for readers without a mathematics background: it says what the section is about, walks through each formula, function, or method in everyday language (what it does and why practitioners need it), and ends with an example or analogy.</p>
+        <p>The original text, chapter-numbered equations, 44 <strong>December 2026 Update</strong> boxes, and Appendices A–E are preserved alongside the Plain-English guides.</p>
       </div>
       <div class="editorial-card">
         <h3>Interactive Plain-English Layer</h3>
         <p><span class="pe-text">Sentences printed in this teal color are plain-English explanations woven directly into the text. After each definition, equation, or method, they say what it does, when you would use it, and why it matters.</span></p>
-        <p>You do not need to solve every derivation to follow the course: use the <strong>Standard / Highlight / Plain-English</strong> toggle in the header to scan for intuition first, then click any dimmed paragraph to reveal the formal math.</p>
+        <p>Use the <strong>Standard / Highlight / Plain-English</strong> toggle in the header to scan both the <strong>${totals.plainBoxes} In Plain English boxes</strong> and <strong>${totals.pe} inline teal guides</strong> first—clicking any dimmed formal paragraph reveals it immediately.</p>
       </div>
     </div>
   </section>
@@ -487,8 +487,8 @@ function buildHomePage(chapters, totals) {
 </div>`;
 
   return buildHtmlShell({
-    title: 'SEAS 6505: Quantitative Methods in AI — Complete Course Reader (Dec 2026, Rev. 14)',
-    description: 'GW Engineering SEAS 6505 Complete Course Reader (December 2026 Expanded Edition, Revision 14) by Edward Ghafari — 14 chapters + Appendices A–E with typeset LaTeX math and plain-English guides.',
+    title: 'SEAS 6505: Quantitative Methods in AI — Complete Course Reader (Expanded Edition, Rev. 14)',
+    description: 'GW Engineering SEAS 6505 Complete Course Reader (December 2026 Expanded Edition, Revision 14) by Edward Ghafari — 14 chapters + Appendices A–E with 162 In Plain English companion boxes, inline teal guides, and typeset LaTeX math.',
     rootPrefix: './',
     bodyAttrs: 'data-chapter="home" data-chapter-title="Course Overview"',
     shellClass: 'is-home',
@@ -523,9 +523,9 @@ function buildChapterPage(ch, idx, chapters) {
   </div>
   <div class="toc-meta-stats">
     <div><span class="toc-stat-val">${ch.stats.readingMinutes}m</span> read</div>
+    <div><span class="toc-stat-val">${ch.stats.plainBoxes}</span> PE boxes</div>
     <div><span class="toc-stat-val">${ch.stats.figures}</span> figures</div>
     <div><span class="toc-stat-val">${ch.stats.mathExprs}</span> math</div>
-    <div><span class="toc-stat-val">${ch.stats.plainEnglish}</span> plain-Eng.</div>
   </div>
 </aside>`;
 
@@ -559,7 +559,7 @@ function buildChapterPage(ch, idx, chapters) {
     <div class="chapter-eyebrow">
       <span>${chLabel}</span>
       <span class="chapter-lecture-tag">${escapeHtml(meta.session)}</span>
-      <span class="chapter-readtime">~${ch.stats.readingMinutes} min read · ${ch.stats.wordCount.toLocaleString()} words</span>
+      <span class="chapter-readtime">~${ch.stats.readingMinutes} min read · ${ch.stats.wordCount.toLocaleString()} words · ${ch.stats.plainBoxes} Plain-English boxes</span>
     </div>
     <h1 class="chapter-title">${ch.titleHtml}</h1>
     ${
@@ -584,7 +584,7 @@ function buildChapterPage(ch, idx, chapters) {
 
   return buildHtmlShell({
     title: `${pageHeadingLabel} — SEAS 6505 Course Reader`,
-    description: `${pageHeadingLabel} from SEAS 6505: Quantitative Methods in AI (December 2026 Edition, Revision 14).`,
+    description: `${pageHeadingLabel} from SEAS 6505: Quantitative Methods in AI (December 2026 Expanded Edition, Revision 14).`,
     rootPrefix: '../',
     bodyAttrs: `data-chapter="${ch.slug}" data-chapter-title="${escapeHtml(ch.title)}" data-chapter-label="${escapeHtml(chLabel)}"`,
     crumbLabel: pageHeadingLabel,
@@ -600,21 +600,14 @@ function main() {
   fs.mkdirSync(path.join(DIST, 'chapters'), { recursive: true });
   fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
 
-  // 1. Parse all 14 chapters + Appendices A–E
-  const specs = [
-    ...Array.from({ length: 14 }, (_, i) => ({
-      file: `ch${String(i + 1).padStart(2, '0')}.tex`,
-      chapNum: i + 1,
-      slug: `ch${String(i + 1).padStart(2, '0')}`,
-      isAppendix: false,
-    })),
-    { file: 'app.tex', chapNum: 15, slug: 'appendices', isAppendix: true },
-  ];
+  // 1. Parse all 14 chapters + Appendices A–E from the single-file EXPANDED LaTeX source
+  const singleFile = path.join(SRC_LATEX, 'SEAS6505_Reader_Rev14_EXPANDED.tex');
+  const fullTex = fs.readFileSync(singleFile, 'utf8');
+  const parts = splitSingleFileTex(fullTex);
 
   const allLabels = {};
-  const chapters = specs.map((spec) => {
-    const tex = fs.readFileSync(path.join(SRC_LATEX, spec.file), 'utf8');
-    const parsed = parseChapterTex(tex, spec);
+  const chapters = parts.map((part) => {
+    const parsed = parseChapterTex(part.tex, part);
     Object.assign(allLabels, parsed.labels);
     return parsed;
   });
@@ -658,23 +651,25 @@ function main() {
       figures: a.figures + c.stats.figures,
       tables: a.tables + c.stats.tables,
       updates: a.updates + c.stats.updates,
+      plainBoxes: a.plainBoxes + c.stats.plainBoxes,
       exercises: a.exercises + c.stats.exercises,
       pe: a.pe + c.stats.plainEnglish,
     }),
-    { words: 0, sections: 0, equations: 0, mathExprs: 0, figures: 0, tables: 0, updates: 0, exercises: 0, pe: 0 }
+    { words: 0, sections: 0, equations: 0, mathExprs: 0, figures: 0, tables: 0, updates: 0, plainBoxes: 0, exercises: 0, pe: 0 }
   );
 
   const searchIndex = [];
   for (const ch of chapters) {
     const chLabel = ch.isAppendix ? 'App.' : `Ch. ${ch.chapNum}`;
     for (const s of ch.sections) {
+      const cleanText = s.text.replace(/\[\[REF:([^\]]+)\]\]/g, (_, lbl) => allLabels[lbl]?.num || lbl);
       searchIndex.push({
         slug: ch.slug,
         chLabel,
         sectionNum: s.num,
         title: s.title,
         id: s.id,
-        text: s.text.slice(0, 2600),
+        text: cleanText.slice(0, 3200),
       });
     }
   }
@@ -703,9 +698,9 @@ function main() {
   });
 
   const elapsed = Date.now() - startTime;
-  console.log(`Built SEAS 6505 Course Reader in ${elapsed}ms -> dist/`);
+  console.log(`Built SEAS 6505 Course Reader (EXPANDED) in ${elapsed}ms -> dist/`);
   console.log(
-    `Pages: ${chapters.length + 1} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Updates: ${totals.updates} | Plain-English: ${totals.pe}`
+    `Pages: ${chapters.length + 1} | Words: ${totals.words.toLocaleString()} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Updates: ${totals.updates} | Plain-English Boxes: ${totals.plainBoxes} | Inline PE: ${totals.pe}`
   );
 }
 

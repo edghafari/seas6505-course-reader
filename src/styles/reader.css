@@ -801,7 +801,7 @@ em {
   -webkit-box-decoration-break: clone;
 }
 
-/* Focus mode: dims dense technical text while keeping Plain-English crisp */
+/* Focus mode: dims dense technical text while keeping Plain-English boxes & sentences crisp */
 [data-pe-mode="focus"] .reader-body p:not(.pe-revealed),
 [data-pe-mode="focus"] .reader-body .reader-list li:not(.pe-revealed) {
   color: color-mix(in srgb, var(--ink-primary) 28%, transparent);
@@ -825,6 +825,19 @@ em {
 
 [data-pe-mode="focus"] .reader-body .equation-block:hover {
   opacity: 1;
+}
+
+[data-pe-mode="focus"] .reader-body .callout-plain,
+[data-pe-mode="focus"] .reader-body .callout-plain p,
+[data-pe-mode="focus"] .reader-body .callout-plain p strong,
+[data-pe-mode="focus"] .reader-body .callout-plain .reader-list li {
+  opacity: 1 !important;
+  color: var(--ink-primary) !important;
+  cursor: auto;
+}
+
+[data-pe-mode="focus"] .reader-body .callout-plain {
+  box-shadow: 0 4px 18px rgba(11, 93, 107, 0.16);
 }
 
 [data-pe-mode="focus"] .pe-text {
@@ -931,7 +944,7 @@ em {
   border-color: var(--gw-teal);
 }
 
-/* ---------- Callout Boxes (Dec 2026 Update, Exercise, Infobox) ---------- */
+/* ---------- Callout Boxes (Dec 2026 Update, Plain-English, Exercise, Infobox) ---------- */
 .callout {
   margin: 1.5em 0;
   border-radius: var(--radius-md);
@@ -955,6 +968,45 @@ em {
 .callout-info .callout-header {
   background: var(--gw-navy-header);
   color: #FFFFFF;
+}
+
+.callout-plain {
+  background: #EEF6F7;
+  border-color: rgba(11, 93, 107, 0.42);
+}
+
+[data-theme="dark"] .callout-plain {
+  background: #10252C;
+  border-color: rgba(90, 200, 212, 0.34);
+}
+
+.callout-plain .callout-header {
+  background: #0B5D6B;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .callout-plain .callout-header {
+  background: #0E4D59;
+  color: #FFFFFF;
+}
+
+.callout-plain .callout-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.pb-head {
+  margin: 1.05em 0 0.35em;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--gw-teal);
+}
+
+.callout-body > .pb-head:first-child {
+  margin-top: 0;
 }
 
 .callout-exercise {
