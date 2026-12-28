@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -343,7 +344,10 @@ function buildHtmlShell({
   sidebarHtml,
   mainHtml,
   tocHtml = '',
+  assetHashes = {},
 }) {
+  const cssVer = assetHashes.css ? `?v=${assetHashes.css}` : '';
+  const jsVer = assetHashes.js ? `?v=${assetHashes.js}` : '';
   const faviconSvg = encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#033C5A"/><rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#AA9868" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#FFFFFF">GW</text></svg>'
   );
@@ -359,7 +363,7 @@ function buildHtmlShell({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${rootPrefix}assets/katex/katex.min.css">
-  <link rel="stylesheet" href="${rootPrefix}assets/reader.css">
+  <link rel="stylesheet" href="${rootPrefix}assets/reader.css${cssVer}">
   <script>
     (function(){
       try {
@@ -388,12 +392,12 @@ function buildHtmlShell({
   </div>
   ${buildModals()}
   <script src="${rootPrefix}assets/search-index.js" defer></script>
-  <script src="${rootPrefix}assets/reader.js" defer></script>
+  <script src="${rootPrefix}assets/reader.js${jsVer}" defer></script>
 </body>
 </html>`;
 }
 
-function buildHomePage(chapters, totals) {
+function buildHomePage(chapters, totals, assetHashes) {
   const chMap = new Map(chapters.map((c) => [c.slug, c]));
 
   const lectureCards = LECTURES.map((lec) => {
@@ -435,20 +439,12 @@ function buildHomePage(chapters, totals) {
 
   const mainHtml = `<div class="home-container">
   <section class="hero-cover" aria-label="SEAS 6505 Course Reader Cover">
-    <div class="hero-cover-plate">
-      <img class="hero-cover-img" src="./assets/${BOOK_COVER_FILENAME}" alt="The George Washington University — SEAS 6505: Quantitative Methods in Artificial Intelligence, Spring 2027, Edward Ghafari, GW School of Engineering &amp; Applied Science" width="1344" height="756">
-    </div>
+    <h1 class="hero-cover-plate">
+      <img class="hero-cover-img" src="./assets/${BOOK_COVER_FILENAME}" alt="The George Washington University — SEAS 6505: Quantitative Methods in Artificial Intelligence, Spring 2027, Edward Ghafari, GW School of Engineering &amp; Applied Science" width="1344" height="756" style="display:block;width:100%;max-width:100%;height:auto;">
+    </h1>
     <div class="hero-cover-body">
-      <h1 class="sr-only">SEAS 6505: Quantitative Methods in Artificial Intelligence — Complete Course Reader</h1>
       <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (20 December 2026)</div>
-      <p class="hero-subtitle">All fourteen chapters of <em>Essential Math for AI</em> rebuilt with lossless LaTeX mathematics, plain-English explanations, 14 chapter video overviews, and verified December 2026 engineering updates.</p>
-
-      <div class="hero-meta-grid">
-        <div><span class="hero-meta-label">Course</span>SEAS 6505 (MN1) · Spring 2027</div>
-        <div><span class="hero-meta-label">Instructor</span>Edward Ghafari (eghafari@gwu.edu)</div>
-        <div><span class="hero-meta-label">Baseline Textbook</span>Hala Nelson, <em>Essential Math for AI</em> (Ch. 1–14)</div>
-        <div><span class="hero-meta-label">Supplemental Material</span>SEAS 6505 Supplemental (Dec 2026)</div>
-      </div>
+      <p class="hero-subtitle">All fourteen chapters of Hala Nelson's <em>Essential Math for AI</em> and the SEAS 6505 Supplemental (Dec 2026), rebuilt with lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews.</p>
 
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
@@ -527,6 +523,7 @@ function buildHomePage(chapters, totals) {
     crumbLabel: 'Course Overview',
     sidebarHtml: buildSidebar(chapters, 'home', './'),
     mainHtml,
+    assetHashes,
   });
 }
 
@@ -564,7 +561,7 @@ function buildChapterVideoCard(ch, video) {
 </section>`;
 }
 
-function buildChapterPage(ch, idx, chapters) {
+function buildChapterPage(ch, idx, chapters, assetHashes) {
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
   const meta = CHAPTER_TOPICS[ch.slug] || { session: 'Course Reader' };
@@ -668,6 +665,7 @@ function buildChapterPage(ch, idx, chapters) {
     sidebarHtml: buildSidebar(chapters, ch.slug, '../'),
     mainHtml,
     tocHtml,
+    assetHashes,
   });
 }
 
@@ -752,8 +750,16 @@ function main() {
   }
 
   // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF)
-  fs.copyFileSync(path.join(ROOT, 'src', 'styles', 'reader.css'), path.join(DIST, 'assets', 'reader.css'));
-  fs.copyFileSync(path.join(ROOT, 'src', 'client', 'reader.js'), path.join(DIST, 'assets', 'reader.js'));
+  const cssPath = path.join(ROOT, 'src', 'styles', 'reader.css');
+  const jsPath = path.join(ROOT, 'src', 'client', 'reader.js');
+  const cssBuf = fs.readFileSync(cssPath);
+  const jsBuf = fs.readFileSync(jsPath);
+  const assetHashes = {
+    css: crypto.createHash('sha256').update(cssBuf).digest('hex').slice(0, 8),
+    js: crypto.createHash('sha256').update(jsBuf).digest('hex').slice(0, 8),
+  };
+  fs.writeFileSync(path.join(DIST, 'assets', 'reader.css'), cssBuf);
+  fs.writeFileSync(path.join(DIST, 'assets', 'reader.js'), jsBuf);
   const katexDist = path.join(ROOT, 'node_modules', 'katex', 'dist');
   fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
   copyDirSync(path.join(katexDist, 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
@@ -776,9 +782,9 @@ function main() {
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   // 6. Emit HTML pages
-  fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(chapters, totals), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(chapters, totals, assetHashes), 'utf8');
   chapters.forEach((ch, idx) => {
-    const html = buildChapterPage(ch, idx, chapters);
+    const html = buildChapterPage(ch, idx, chapters, assetHashes);
     fs.writeFileSync(path.join(DIST, 'chapters', `${ch.slug}.html`), html, 'utf8');
   });
 
