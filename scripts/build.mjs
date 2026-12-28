@@ -78,6 +78,7 @@ const CHAPTER_TOPICS = {
 };
 
 const PDF_FILENAME = 'SEAS6505_Course_Reader_Dec_2026_Rev14_EXPANDED.pdf';
+const BOOK_COVER_FILENAME = 'GWU_SEAS_6505_cover.jpg';
 const VIDEO_COVER_FILENAME = 'seas6505-video-cover.jpg';
 const YOUTUBE_PLAYLIST_ID = 'PLZO4a0v1d2vE';
 const YOUTUBE_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${YOUTUBE_PLAYLIST_ID}`;
@@ -433,23 +434,28 @@ function buildHomePage(chapters, totals) {
     .join('\n');
 
   const mainHtml = `<div class="home-container">
-  <section class="hero-cover">
-    <div class="hero-school">The George Washington University · School of Engineering &amp; Applied Science</div>
-    <h1 class="hero-title">SEAS 6505: Quantitative Methods in AI</h1>
-    <p class="hero-subtitle">Complete Course Reader — December 2026 Expanded Edition (Revision 14 · 20 December 2026). All fourteen chapters of <em>Essential Math for AI</em> rebuilt with lossless LaTeX mathematics, plain-English explanations, and verified December 2026 engineering updates.</p>
-
-    <div class="hero-meta-grid">
-      <div><span class="hero-meta-label">Course</span>SEAS 6505 (MN1) · Spring 2027</div>
-      <div><span class="hero-meta-label">Instructor</span>Edward Ghafari (eghafari@gwu.edu)</div>
-      <div><span class="hero-meta-label">Baseline Textbook</span>Hala Nelson, <em>Essential Math for AI</em> (Ch. 1–14)</div>
-      <div><span class="hero-meta-label">Supplemental Material</span>SEAS 6505 Supplemental (Dec 2026)</div>
+  <section class="hero-cover" aria-label="SEAS 6505 Course Reader Cover">
+    <div class="hero-cover-plate">
+      <img class="hero-cover-img" src="./assets/${BOOK_COVER_FILENAME}" alt="The George Washington University — SEAS 6505: Quantitative Methods in Artificial Intelligence, Spring 2027, Edward Ghafari, GW School of Engineering &amp; Applied Science" width="1344" height="756">
     </div>
+    <div class="hero-cover-body">
+      <h1 class="sr-only">SEAS 6505: Quantitative Methods in Artificial Intelligence — Complete Course Reader</h1>
+      <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (20 December 2026)</div>
+      <p class="hero-subtitle">All fourteen chapters of <em>Essential Math for AI</em> rebuilt with lossless LaTeX mathematics, plain-English explanations, 14 chapter video overviews, and verified December 2026 engineering updates.</p>
 
-    <div class="hero-actions">
-      <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
-      <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
-      <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
-      <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Rev. 14 PDF</a>
+      <div class="hero-meta-grid">
+        <div><span class="hero-meta-label">Course</span>SEAS 6505 (MN1) · Spring 2027</div>
+        <div><span class="hero-meta-label">Instructor</span>Edward Ghafari (eghafari@gwu.edu)</div>
+        <div><span class="hero-meta-label">Baseline Textbook</span>Hala Nelson, <em>Essential Math for AI</em> (Ch. 1–14)</div>
+        <div><span class="hero-meta-label">Supplemental Material</span>SEAS 6505 Supplemental (Dec 2026)</div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
+        <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
+        <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
+        <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Rev. 14 PDF</a>
+      </div>
     </div>
   </section>
 
@@ -755,6 +761,10 @@ function main() {
   const pdfSrc = path.join(ROOT, 'src', 'assets', PDF_FILENAME);
   if (fs.existsSync(pdfSrc)) {
     fs.copyFileSync(pdfSrc, path.join(DIST, 'assets', PDF_FILENAME));
+  }
+  const bookCoverSrc = path.join(ROOT, 'src', 'assets', BOOK_COVER_FILENAME);
+  if (fs.existsSync(bookCoverSrc)) {
+    fs.copyFileSync(bookCoverSrc, path.join(DIST, 'assets', BOOK_COVER_FILENAME));
   }
   const coverSrc = path.join(ROOT, 'src', 'assets', VIDEO_COVER_FILENAME);
   if (fs.existsSync(coverSrc)) {
