@@ -78,6 +78,26 @@ const CHAPTER_TOPICS = {
 };
 
 const PDF_FILENAME = 'SEAS6505_Course_Reader_Dec_2026_Rev14_EXPANDED.pdf';
+const VIDEO_COVER_FILENAME = 'seas6505-video-cover.jpg';
+const YOUTUBE_PLAYLIST_ID = 'PLZO4a0v1d2vE';
+const YOUTUBE_PLAYLIST_URL = `https://www.youtube.com/playlist?list=${YOUTUBE_PLAYLIST_ID}`;
+
+const CHAPTER_VIDEOS = {
+  ch01: { id: 'Re4fr98ylK8', index: 1, duration: '5:17', title: 'The Jagged Frontier: Unmasking the Math of AI' },
+  ch02: { id: 'ia6Z0BGwKpk', index: 2, duration: '8:55', title: 'The Mathematical Shape of Data: Statistics for 2026 AI Engine' },
+  ch03: { id: '_rVT_lZihHA', index: 3, duration: '6:14', title: 'The Engine of Learning: Fitting Functions to Data' },
+  ch04: { id: 'Jf6qPu8IjD0', index: 4, duration: '8:21', title: 'Navigating the Loss Valley: The Geometry of Neural Training' },
+  ch05: { id: '1EcXqZEgXw0', index: 5, duration: '6:40', title: 'The Matrix Mechanics of CNNs: From Inductive Bias to Edge AI' },
+  ch06: { id: 'x2hrYToZZiE', index: 6, duration: '6:54', title: 'The Geometry of Compression' },
+  ch07: { id: 'PT90nhMBTfQ', index: 7, duration: '6:06', title: 'The Geometry of Meaning: How AI Learned to Read' },
+  ch08: { id: '3rBlnnjHwwE', index: 8, duration: '5:37', title: 'The Three Paths to Forging Reality' },
+  ch09: { id: '_VSyBCl3s9A', index: 9, duration: '5:17', title: 'The Architecture of Context' },
+  ch10: { id: 'D--TaZnYIjI', index: 10, duration: '9:49', title: 'From Prediction to Prescription' },
+  ch11: { id: '4cBc16U2sdE', index: 11, duration: '4:20', title: 'The Ladder of Agency' },
+  ch12: { id: 'jCkofX2QnQM', index: 12, duration: '6:01', title: 'The Architecture of Certainty: Scaling Formal Logic in AI' },
+  ch13: { id: 'EBMTd_-Dby4', index: 13, duration: '6:34', title: 'The PDE Symbiosis: Escaping the Grid' },
+  ch14: { id: '2s3_RWCerkA', index: 14, duration: '5:50', title: 'The Anatomy of a Decision' },
+};
 
 function copyDirSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -395,7 +415,11 @@ function buildHomePage(chapters, totals) {
   const tocRows = chapters
     .map((c) => {
       const meta = CHAPTER_TOPICS[c.slug] || { session: '—', topics: '' };
+      const video = CHAPTER_VIDEOS[c.slug];
       const chBadge = c.isAppendix ? 'App.' : `Ch. ${c.chapNum}`;
+      const videoLinkHtml = video
+        ? `<br><a class="toc-video-link" href="./chapters/${c.slug}.html#chapter-video" title="Watch Chapter ${c.chapNum} video: ${escapeHtml(video.title)}">▶ ${escapeHtml(video.duration)} video</a>`
+        : '';
       return `<tr>
         <td><strong>${chBadge}</strong></td>
         <td>
@@ -403,7 +427,7 @@ function buildHomePage(chapters, totals) {
           <span class="toc-topics">${escapeHtml(meta.topics)}</span>
         </td>
         <td style="white-space:nowrap">${escapeHtml(meta.session)}</td>
-        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.stats.readingMinutes} min · ${c.stats.figures} fig</td>
+        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.stats.readingMinutes} min · ${c.stats.figures} fig${videoLinkHtml}</td>
       </tr>`;
     })
     .join('\n');
@@ -423,13 +447,15 @@ function buildHomePage(chapters, totals) {
 
     <div class="hero-actions">
       <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
-      <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Full Reader (⌘K)</button>
-      <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Download Rev. 14 PDF</a>
+      <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
+      <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
+      <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Rev. 14 PDF</a>
     </div>
   </section>
 
   <section class="home-stats-strip" aria-label="Course reader overview statistics">
     <div class="stat-tile"><div class="stat-tile-num">14 + App.</div><div class="stat-tile-label">Chapters &amp; Appendices A–E</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">14 Videos</div><div class="stat-tile-label">Chapter Video Overviews</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.sections}</div><div class="stat-tile-label">Numbered Sections</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.plainBoxes}</div><div class="stat-tile-label">In Plain English Boxes</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.pe}</div><div class="stat-tile-label">Inline Plain-English Guides</div></div>
@@ -498,19 +524,60 @@ function buildHomePage(chapters, totals) {
   });
 }
 
+function buildChapterVideoCard(ch, video) {
+  if (!video) return '';
+  const watchUrl = `https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`;
+  const fullTitle = `Chapter ${ch.chapNum}: ${video.title}`;
+  return `<section class="chapter-video-card" id="chapter-video" aria-label="${escapeHtml(fullTitle)} video overview">
+  <div class="chapter-video-header">
+    <div class="chapter-video-header-main">
+      <span class="chapter-video-badge">Chapter Video</span>
+      <span class="chapter-video-title">${escapeHtml(video.title)}</span>
+      <span class="chapter-video-duration">${escapeHtml(video.duration)}</span>
+    </div>
+    <div class="chapter-video-header-actions">
+      <a class="chapter-video-ext" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" title="Open in YouTube">YouTube ↗</a>
+      <button type="button" class="chapter-video-toggle" data-video-toggle aria-expanded="true" aria-controls="chapter-video-body-${ch.slug}">Hide</button>
+    </div>
+  </div>
+  <div class="chapter-video-body" id="chapter-video-body-${ch.slug}">
+    <div class="chapter-video-stage" data-video-embed data-video-id="${video.id}" data-video-list="${YOUTUBE_PLAYLIST_ID}" data-video-title="${escapeHtml(fullTitle)}">
+      <button type="button" class="chapter-video-poster" data-video-play aria-label="Play ${escapeHtml(fullTitle)} (${escapeHtml(video.duration)})">
+        <img class="chapter-video-cover" src="../assets/${VIDEO_COVER_FILENAME}" alt="SEAS 6505 Chapter ${ch.chapNum} video overview cover">
+        <span class="chapter-video-scrim" aria-hidden="true"></span>
+        <span class="chapter-video-play-btn" aria-hidden="true">
+          <span class="chapter-video-play-circle">▶</span>
+          <span class="chapter-video-play-meta">
+            <span class="chapter-video-play-label">Play Chapter ${ch.chapNum} Video</span>
+            <span class="chapter-video-play-sub">${escapeHtml(video.duration)} · Embedded Player</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>`;
+}
+
 function buildChapterPage(ch, idx, chapters) {
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
   const meta = CHAPTER_TOPICS[ch.slug] || { session: 'Course Reader' };
+  const video = CHAPTER_VIDEOS[ch.slug] || null;
   const chLabel = ch.isAppendix ? 'Appendices A–E' : `Chapter ${ch.chapNum}`;
 
-  const tocItems = ch.sections
-    .map(
-      (s) => `<li class="${s.level === 3 ? 'toc-item-sub' : 'toc-item'}">
+  const tocVideoItem = video
+    ? `<li class="toc-item"><a class="toc-link toc-link-video" href="#chapter-video">▶ Chapter Video (${escapeHtml(video.duration)})</a></li>\n`
+    : '';
+
+  const tocItems =
+    tocVideoItem +
+    ch.sections
+      .map(
+        (s) => `<li class="${s.level === 3 ? 'toc-item-sub' : 'toc-item'}">
         <a class="toc-link" href="#${s.id}">${s.num ? `${escapeHtml(s.num)} ` : ''}${escapeHtml(s.title)}</a>
       </li>`
-    )
-    .join('\n');
+      )
+      .join('\n');
 
   const tocHtml = `<aside class="toc-rail" aria-label="On this page">
   <h2 class="toc-heading">On This Page</h2>
@@ -554,6 +621,8 @@ function buildChapterPage(ch, idx, chapters) {
   }
 </nav>`;
 
+  const videoCardHtml = buildChapterVideoCard(ch, video);
+
   const mainHtml = `<article class="reader-article">
   <header class="chapter-header">
     <div class="chapter-eyebrow">
@@ -572,6 +641,8 @@ function buildChapterPage(ch, idx, chapters) {
       <button type="button" class="icon-btn" data-bookmark-current>☆ Bookmark chapter</button>
     </div>
   </header>
+
+  ${videoCardHtml}
 
   <div class="reader-body">
     ${ch.html}
@@ -684,6 +755,10 @@ function main() {
   const pdfSrc = path.join(ROOT, 'src', 'assets', PDF_FILENAME);
   if (fs.existsSync(pdfSrc)) {
     fs.copyFileSync(pdfSrc, path.join(DIST, 'assets', PDF_FILENAME));
+  }
+  const coverSrc = path.join(ROOT, 'src', 'assets', VIDEO_COVER_FILENAME);
+  if (fs.existsSync(coverSrc)) {
+    fs.copyFileSync(coverSrc, path.join(DIST, 'assets', VIDEO_COVER_FILENAME));
   }
   const searchJson = JSON.stringify(searchIndex);
   fs.writeFileSync(path.join(DIST, 'assets', 'search-index.json'), searchJson);

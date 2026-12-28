@@ -228,6 +228,44 @@
     });
   });
 
+  /* ---------- Chapter Video Overview Embed & Collapse ---------- */
+  document.querySelectorAll('.chapter-video-card').forEach((card) => {
+    const stage = card.querySelector('[data-video-embed]');
+    const posterBtn = stage?.querySelector('[data-video-play]');
+    const toggleBtn = card.querySelector('[data-video-toggle]');
+
+    if (posterBtn && stage) {
+      posterBtn.addEventListener('click', () => {
+        const videoId = stage.dataset.videoId;
+        const videoTitle = stage.dataset.videoTitle || 'SEAS 6505 Chapter Video';
+        if (!videoId || stage.querySelector('iframe')) return;
+        const params = new URLSearchParams({ autoplay: '1', rel: '0', modestbranding: '1' });
+        const iframe = document.createElement('iframe');
+        iframe.className = 'chapter-video-iframe';
+        iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+        iframe.title = videoTitle;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.allowFullscreen = true;
+        posterBtn.hidden = true;
+        stage.appendChild(iframe);
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const collapsed = card.classList.toggle('is-collapsed');
+        toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        toggleBtn.textContent = collapsed ? 'Show' : 'Hide';
+        if (collapsed && stage) {
+          const activeIframe = stage.querySelector('iframe');
+          if (activeIframe) activeIframe.remove();
+          if (posterBtn) posterBtn.hidden = false;
+        }
+      });
+    }
+  });
+
   /* ---------- Copy LaTeX Button on Display Equations ---------- */
   document.querySelectorAll('.copy-latex-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {

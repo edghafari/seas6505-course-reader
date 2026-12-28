@@ -689,6 +689,241 @@ button {
   gap: 8px;
 }
 
+/* ---------- Chapter Video Overview Player ---------- */
+.chapter-video-card {
+  margin: 0 0 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.chapter-video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: var(--gw-navy-header);
+  color: #FFFFFF;
+  border-bottom: 2px solid var(--gw-gold);
+}
+
+.chapter-video-card.is-collapsed .chapter-video-header {
+  border-bottom-color: transparent;
+}
+
+.chapter-video-header-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.chapter-video-badge {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gw-gold);
+  color: #091823;
+  flex-shrink: 0;
+}
+
+.chapter-video-title {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.chapter-video-duration {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #DFCEA0;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chapter-video-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chapter-video-ext,
+.chapter-video-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF !important;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.chapter-video-ext:hover,
+.chapter-video-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.chapter-video-card.is-collapsed .chapter-video-body {
+  display: none;
+}
+
+.chapter-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #021B2B;
+  overflow: hidden;
+}
+
+.chapter-video-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: #021B2B;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chapter-video-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.chapter-video-poster:hover .chapter-video-cover,
+.chapter-video-poster:focus-visible .chapter-video-cover {
+  transform: scale(1.018);
+  filter: brightness(0.9);
+}
+
+.chapter-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(2, 27, 43, 0.26) 0%, rgba(2, 27, 43, 0.06) 55%, rgba(2, 27, 43, 0.22) 100%);
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.chapter-video-poster:hover .chapter-video-scrim,
+.chapter-video-poster:focus-visible .chapter-video-scrim {
+  background: radial-gradient(circle at 50% 50%, rgba(2, 27, 43, 0.44) 0%, rgba(2, 27, 43, 0.14) 58%, rgba(2, 27, 43, 0.3) 100%);
+}
+
+.chapter-video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 22px 11px 13px;
+  border-radius: 999px;
+  background: rgba(3, 42, 64, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(205, 187, 138, 0.88);
+  color: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.chapter-video-poster:hover .chapter-video-play-btn,
+.chapter-video-poster:focus-visible .chapter-video-play-btn {
+  transform: translate(-50%, -50%) scale(1.045);
+  background: rgba(3, 60, 90, 0.96);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.56);
+}
+
+.chapter-video-play-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--gw-gold);
+  color: #091823;
+  font-size: 0.92rem;
+  padding-left: 3px;
+  flex-shrink: 0;
+}
+
+.chapter-video-play-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.chapter-video-play-label {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.chapter-video-play-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #DFCEA0;
+  white-space: nowrap;
+}
+
+.chapter-video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.toc-link-video {
+  color: var(--gw-teal);
+  font-weight: 600;
+}
+
+.toc-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gw-teal);
+  text-decoration: none;
+}
+
+.toc-video-link:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Reader Prose Typography ---------- */
 .reader-body {
   font-family: var(--reader-font);
@@ -1348,12 +1583,12 @@ em {
 .home-stats-strip {
   margin: 22px 0 34px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
 }
 
 .stat-tile {
-  padding: 14px 16px;
+  padding: 13px 14px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border);
@@ -1887,6 +2122,27 @@ em {
   .chapter-pager {
     grid-template-columns: 1fr;
   }
+  .chapter-video-play-btn {
+    padding: 8px 16px 8px 10px;
+    gap: 8px;
+  }
+  .chapter-video-play-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+  .chapter-video-play-label {
+    font-size: 0.8rem;
+  }
+  .chapter-video-play-sub {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .chapter-video-play-btn {
+    left: 50%;
+  }
 }
 
 /* ---------- Print Stylesheet ---------- */
@@ -1899,7 +2155,8 @@ em {
   .copy-latex-btn,
   .callout-toggle,
   .figure-zoom-hint,
-  .chapter-header-bar {
+  .chapter-header-bar,
+  .chapter-video-card {
     display: none !important;
   }
   .app-shell {
