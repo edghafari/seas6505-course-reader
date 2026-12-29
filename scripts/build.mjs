@@ -72,7 +72,7 @@ const CHAPTER_TOPICS = {
   ch09: { session: 'Lecture 5', topics: 'Adjacency/Laplacian, GCN/GAT, Graph Transformers, GraphRAG/HippoRAG 2, AlphaFold 3, CausalDS' },
   ch10: { session: 'Lecture 6', topics: 'Big-O, Simplex vs. Interior-Point, NVIDIA cuOpt PDLP, duality, zero-sum games, LLM queueing' },
   ch11: { session: 'Lecture 7', topics: "Bayes' Theorem, do-calculus, paradoxes, Marchenko–Pastur, EigenTrack, AlphaEvolve, V-JEPA 2" },
-  ch12: { session: 'Lecture 7', topics: 'Propositional/FOL/probabilistic/fuzzy/temporal logic, DeepSeek-Prover-V2, IMO Gold, VITAMIN' },
+  ch12: { session: 'Lecture 7', topics: 'Propositional/FOL/probabilistic/fuzzy/temporal logic, DeepSeek-Prover-V2, IMO Gold-Level, VITAMIN' },
   ch13: { session: 'Lecture 8', topics: 'Heat/Navier–Stokes, FTCS scheme, FEM, FNO/DeepONet, Poseidon, Transolver-3, NeuralGCM, HJB' },
   ch14: { session: 'Lecture 8', topics: 'Trustworthy AI, EU AI Act, TEEs vs. FHE, FairSteer, UK AISI, Constitutional AI, NIST PQC' },
   appendices: { session: 'Reference', topics: 'Revision notes, supplementary sections with exercises, frontier-model reference, worked examples, bibliography' },
@@ -229,7 +229,7 @@ function buildHeader(rootPrefix, crumbLabel) {
     <button type="button" class="icon-btn" data-open-bookmarks title="Bookmarks" aria-label="Open bookmarks">★</button>
     <button type="button" class="icon-btn" data-open-settings title="Reading preferences" aria-label="Open reading settings">Aa</button>
     <button type="button" class="icon-btn" data-theme-toggle title="Toggle light/dark theme" aria-label="Toggle light or dark theme"><span class="theme-icon">☾</span></button>
-    <a class="icon-btn pdf-btn" href="${rootPrefix}assets/${PDF_FILENAME}" download title="Download Complete Rev. 14 PDF">
+    <a class="icon-btn pdf-btn" href="${rootPrefix}assets/${PDF_FILENAME}" download title="Download Complete Revision 14 PDF">
       <span aria-hidden="true">↓</span><span class="pdf-label">PDF</span>
     </a>
   </div>
@@ -443,14 +443,14 @@ function buildHomePage(chapters, totals, assetHashes) {
       <img class="hero-cover-img" src="./assets/${BOOK_COVER_FILENAME}" alt="The George Washington University — SEAS 6505: Quantitative Methods in Artificial Intelligence, Spring 2027, Edward Ghafari, GW School of Engineering &amp; Applied Science" width="1344" height="756" style="display:block;width:100%;max-width:100%;height:auto;">
     </h1>
     <div class="hero-cover-body">
-      <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (20 December 2026)</div>
+      <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (29 December 2026)</div>
       <p class="hero-subtitle">All fourteen chapters of Hala Nelson's <em>Essential Math for AI</em> and the SEAS 6505 Supplemental (Dec 2026), rebuilt with lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews.</p>
 
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
         <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
         <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
-        <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Rev. 14 PDF</a>
+        <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Revision 14 PDF</a>
       </div>
     </div>
   </section>
@@ -473,7 +473,7 @@ function buildHomePage(chapters, totals, assetHashes) {
       <div class="editorial-card">
         <h3>Expanded Edition (Revision 14)</h3>
         <p>This copy adds a shaded <strong>In Plain English</strong> box at the end of every section (and every supplementary section in Appendix B). Each box is written for readers without a mathematics background: it says what the section is about, walks through each formula, function, or method in everyday language (what it does and why practitioners need it), and ends with an example or analogy.</p>
-        <p>The original text, chapter-numbered equations, 44 <strong>December 2026 Update</strong> boxes, and Appendices A–E are preserved alongside the Plain-English guides.</p>
+        <p>The original text, chapter-numbered equations, <strong>December 2026 Update</strong> boxes, and Appendices A–E are preserved alongside the Plain-English guides.</p>
       </div>
       <div class="editorial-card">
         <h3>Interactive Plain-English Layer</h3>
@@ -515,7 +515,7 @@ function buildHomePage(chapters, totals, assetHashes) {
 </div>`;
 
   return buildHtmlShell({
-    title: 'SEAS 6505: Quantitative Methods in AI — Complete Course Reader (Expanded Edition, Rev. 14)',
+    title: 'SEAS 6505: Quantitative Methods in AI — Complete Course Reader (Expanded Edition, Revision 14)',
     description: 'GW Engineering SEAS 6505 Complete Course Reader (December 2026 Expanded Edition, Revision 14) by Edward Ghafari — 14 chapters + Appendices A–E with 162 In Plain English companion boxes, inline teal guides, and typeset LaTeX math.',
     rootPrefix: './',
     bodyAttrs: 'data-chapter="home" data-chapter-title="Course Overview"',

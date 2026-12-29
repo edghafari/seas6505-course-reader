@@ -4,14 +4,14 @@ Static web edition of **SEAS 6505: Quantitative Methods in AI — Complete Cours
 
 Compiled directly from the single-file Expanded Edition LaTeX source (`src/latex/SEAS6505_Reader_Rev14_EXPANDED.tex`), producing a self-contained static website with:
 
-- **14 Chapters + Appendices A–E** (16 HTML pages, 182 numbered sections, 72,749 words)
+- **14 Chapters + Appendices A–E** (16 HTML pages, 183 numbered sections, ~73,600 words)
 - **162 shaded "In Plain English" companion boxes** (`\begin{plainbox}...\end{plainbox}`) at the end of every section and Appendix B supplementary section, with structured `\pbhead` subheadings and collapse toggles
 - **342 inline Plain-English explanations** (`\pe{...}`) paired with an interactive header mode switcher (**Standard** / **Highlight** / **Plain-English**)
-- **1,477 pre-rendered KaTeX math expressions** (85 numbered display equations with one-click LaTeX copy, bundled KaTeX CSS & fonts for offline support)
+- **1,485 pre-rendered KaTeX math expressions** (85 numbered display equations with one-click LaTeX copy, bundled KaTeX CSS & fonts for offline support)
 - **48 zoomable figures** with interactive lightbox viewer & keyboard navigation (`←` / `→` / `Esc`)
-- **44 collapsible December 2026 Update** callout boxes & **10 Exercise** boxes
+- **Collapsible December 2026 Update** callout boxes & **10 Exercise** boxes
 - **Instant full-text search** (`⌘K` or `/`) across all chapters, sections, Plain-English boxes, updates, and figures
-- **Dual navigation** by **Chapter (1–14 + App.)** or **8 Lectures**, plus local reading progress, bookmarks, Warm Paper Light / Midnight Dark themes, typography controls, and downloadable Rev. 14 PDF
+- **Dual navigation** by **Chapter (1–14 + App.)** or **8 Lectures**, plus local reading progress, bookmarks, Warm Paper Light / Midnight Dark themes, typography controls, and downloadable Revision 14 PDF
 
 ---
 
