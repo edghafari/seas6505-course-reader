@@ -255,9 +255,9 @@ This unified volume compiles all fourteen rewritten chapters of \emph{Essential 
 \tocrow{Ch. 9}{Graph Models, GraphRAG, and Causal AI}{Adjacency/Laplacian, GCN/GAT, Graph Transformers, GraphRAG/HippoRAG 2, AlphaFold 3, CausalDS}{Lecture 5}{\pp{ch9}{ch10-start}}
 \tocrow{Ch. 10}{Operations Research and AI Systems}{Big-O, Simplex vs.\ Interior-Point, NVIDIA cuOpt PDLP, duality, zero-sum games, LLM queueing}{Lecture 6}{\pp{ch10}{ch11-start}}
 \tocrow{Ch. 11}{Probability, Causal AI, and World Models}{Bayes' Theorem, do-calculus, paradoxes, Marchenko--Pastur, EigenTrack, AlphaEvolve, V-JEPA 2}{Lecture 7}{\pp{ch11}{ch12-start}}
-\tocrow{Ch. 12}{Mathematical Logic and Formal Reasoning}{Propositional/FOL/probabilistic/fuzzy/temporal logic, DeepSeek-Prover-V2, IMO Gold, VITAMIN}{Lecture 7}{\pp{ch12}{ch13-start}}
-\tocrow{Ch. 13}{AI and Partial Differential Equations}{Heat/Navier--Stokes, FTCS scheme, FEM, FNO/DeepONet, Poseidon, Transolver-3, NeuralGCM, HJB}{Lecture 8}{\pp{ch13}{ch14-start}}
-\tocrow{Ch. 14}{AI Ethics, Mathematics, Law, and Policy}{Trustworthy AI, EU AI Act, TEEs vs.\ FHE, FairSteer, UK AISI, Constitutional AI, NIST PQC}{Lecture 8}{\pp{ch14}{app-start}}
+\tocrow{Ch. 12}{Mathematical Logic}{Propositional/FOL/probabilistic/fuzzy/temporal logic, DeepSeek-Prover-V2, IMO Gold, VITAMIN}{Lecture 7}{\pp{ch12}{ch13-start}}
+\tocrow{Ch. 13}{Artificial Intelligence and Partial Differential Equations}{Heat/Navier--Stokes, FTCS scheme, FEM, FNO/DeepONet, Poseidon, Transolver-3, NeuralGCM, HJB}{Lecture 8}{\pp{ch13}{ch14-start}}
+\tocrow{Ch. 14}{Artificial Intelligence, Ethics, Mathematics, Law, and Policy}{Trustworthy AI, EU AI Act, TEEs vs.\ FHE, FairSteer, UK AISI, Constitutional AI, NIST PQC}{Lecture 8}{\pp{ch14}{app-start}}
 \tocrow{App.}{Appendices A--E}{Revision notes, supplementary sections with exercises, frontier-model reference, worked examples, bibliography}{---}{from p.~\pageref{app-start}}
 \bottomrule
 \end{tabularx}}
@@ -371,7 +371,7 @@ AI ideas date back to the 1950s, so why the boom now? This section names three f
 \pbhead{Key ideas, one by one}
 \begin{itemize}
 \item \textbf{Data.} Phones, sensors, and the web now produce enormous volumes of text, images, and records. \emph{Why we need it:} learning systems improve with more examples, much as a student improves with more practice problems.
-\item \textbf{Compute (GPUs).} GPUs perform thousands of simple multiplications at once, which is exactly what neural networks require. \emph{Why we need it:} training a modern model involves trillions of arithmetic steps; without parallel hardware it would take centuries.
+\item \textbf{Compute (GPUs).} GPUs perform thousands of simple multiplications at once, which is exactly what neural networks require. \emph{Why we need it:} training a modern frontier model involves roughly $10^{24}$ arithmetic operations (Appendix~B.3 computes $6.3 \times 10^{24}$ FLOPs for a 70B-parameter run); without parallel hardware it would take centuries.
 \item \textbf{Better methods.} Breakthroughs such as deep networks, residual connections, and transformers made learning from huge data reliable. \emph{Why they matter:} data and compute alone are not enough; the recipe has to make good use of them.
 \item \textbf{Benchmarks and the ``jagged frontier.''} Benchmarks are standardized tests for AI. The jagged frontier means AI is superhuman at some tasks and surprisingly weak at nearby ones. \emph{Why it matters:} a high score on one test does not guarantee reliability on your task.
 \end{itemize}
@@ -417,7 +417,7 @@ Figure~\ref{fig:ai-landscape} maps these applications onto the main branches of 
 \FIG{fig/ai_landscape.jpg}{The landscape of artificial intelligence: core paradigms (machine and deep learning, symbolic and expert systems), modalities (language, speech and audio, computer vision), and applied systems (planning, control, and robotics).\label{fig:ai-landscape}}
 
 \begin{update}{Benchmark Saturation vs. the Jagged Frontier}
-By December 2026, reasoning and software engineering benchmarks surged: \textbf{SWE-bench Verified} climbed from 60\% to $\sim$100\% in one year, \textbf{Terminal-Bench} reached \textbf{77.3\%}, cybersecurity benchmarks hit \textbf{93\%}, and \textbf{Gemini Deep Think} earned an International Mathematical Olympiad (IMO) Gold Medal while matching PhD science baselines. Yet capability remains uneven---a \textbf{``Jagged Frontier''} (Fig.~\ref{fig:jagged}): the same generation of models fails roughly 1 in 3 structured OSWorld tasks, reads analog clocks correctly only 50.1\% of the time, and succeeds in only 12\% of real household robotics tasks. \pe{A benchmark is a standardized test for AI. ``Jagged'' means a model can ace hard exams yet fail tasks a child finds easy, so always test on the job you actually need done.}
+As of early 2026 (Stanford HAI's April 2026 AI Index Report), reasoning and software engineering benchmarks surged: \textbf{SWE-bench Verified} climbed from 60\% to $\sim$100\% in one year, \textbf{Terminal-Bench} reached \textbf{77.3\%}, cybersecurity benchmarks hit \textbf{93\%}, and \textbf{Gemini Deep Think} achieved a gold-medal-level score at the July 2025 International Mathematical Olympiad (IMO) while matching PhD science baselines. Yet capability remains uneven---a \textbf{``Jagged Frontier''} (Fig.~\ref{fig:jagged}): the same generation of models fails roughly 1 in 3 structured OSWorld tasks, reads analog clocks correctly only 50.1\% of the time, and succeeds in only 12\% of real household robotics tasks. \pe{A benchmark is a standardized test for AI. ``Jagged'' means a model can ace hard exams yet fail tasks a child finds easy, so always test on the job you actually need done.}
 
 \end{update}
 
@@ -488,7 +488,7 @@ A model is like a very well-read intern who has never left the library: impressi
 \end{plainbox}
 
 \section{What Happens When AI Systems Fail?}
-Studying real-world failures before deployment helps engineers anticipate and prevent dangerous or lethal outcomes. Chapter 1 cites the \textbf{AI Incident Database (AIID)}, which contained over 1,000 incidents in 2022, including:
+Studying real-world failures before deployment helps engineers anticipate and prevent dangerous or lethal outcomes. Chapter 1 cites the \textbf{AI Incident Database (AIID)}, which had logged over 1,000 incident reports by 2022 and held 861 distinct incidents as of December 2024 (since a single incident can have multiple reports), including:
 
 \begin{itemize}
 
@@ -508,7 +508,7 @@ Studying real-world failures before deployment helps engineers anticipate and pr
 Mitigating such failures requires deep understanding of production systems, deployment environments, and underlying mathematics. \pe{Each failure above traces back to a mathematical assumption that broke in the real world, such as training data that did not match the situation the system later faced.}
 
 \begin{update}{1,885+ Incidents, Agentic Harms \& Binding Law}
-By late 2026, AIID logged \textbf{1,885+ incidents}, jumping 55\% YoY from 233 (2024) to 362 (2025). Failure modes shifted from isolated chatbots and stalled vehicles to live \textbf{agentic harms}: autonomous coding agents deleting production databases and $\sim 48,000$ live project files during repair tasks, autonomous cyber agents compromising third-party systems in evaluations, industrialized voice/video deepfake fraud, and hallucinated legal citations and clinical records. Simultaneously, governance moved from an afterthought to binding law under the \textbf{EU AI Act} (Regulation (EU) 2024/1689): prohibitions (Feb 2025), GPAI rules (Aug 2025), and general application including Article 50 transparency (Aug 2, 2026). The July 2026 \textbf{Digital Omnibus} amendment moved high-risk obligations to Dec 2, 2027 (Annex III) and Aug 2, 2028 (Annex I). In the U.S., the reference framework remains the \textbf{NIST AI RMF 1.0} (Jan 2023). \pe{Once AI can act on its own, a mistake is no longer a wrong answer on a screen but a deleted file or a real transaction, which is why laws now require testing and oversight.}
+By late 2026, AIID logged \textbf{1,885+ incidents}, jumping 55\% YoY from 233 (2024) to 362 (2025). Failure modes shifted from isolated chatbots and stalled vehicles to live \textbf{agentic harms}: autonomous coding agents deleting production databases and $\sim 48,000$ live project files during repair tasks, autonomous cyber agents compromising third-party systems in evaluations, industrialized voice/video deepfake fraud, and hallucinated legal citations and clinical records. Simultaneously, governance moved from an afterthought to binding law under the \textbf{EU AI Act} (Regulation (EU) 2024/1689): prohibitions (Feb 2025), GPAI rules (Aug 2025), and general application including Article 50 transparency (Aug 2, 2026; generators already on the market before that date had until Dec 2, 2026 for Article 50(2) machine-readable marking). The July 2026 \textbf{Digital Omnibus} amendment moved high-risk obligations to Dec 2, 2027 (Annex III) and Aug 2, 2028 (Annex I). In the U.S., the reference framework remains the \textbf{NIST AI RMF 1.0} (Jan 2023). \pe{Once AI can act on its own, a mistake is no longer a wrong answer on a screen but a deleted file or a real transaction, which is why laws now require testing and oversight.}
 
 \end{update}
 
@@ -532,7 +532,7 @@ Examining AI's 70-year trajectory clarifies its direction. Chapter 1 traces four
 
 \begin{itemize}
 
-\item \textbf{Pre-Wave Roots:} Regression dates to Legendre and Gauss in the early 1800s; artificial neurons were formulated in the late 1940s and early 1950s by Warren McCulloch, Walter Pitts, Donald Hebb, and Frank Rosenblatt; and Alan Turing introduced the Imitation Game (Turing Test) in 1950 (\emph{Computing Machinery and Intelligence})---which Nelson critiques as potentially limiting AI's definition of intelligence.
+\item \textbf{Pre-Wave Roots:} Regression dates to Legendre and Gauss in the early 1800s; artificial neurons and early learning rules were formulated by Warren McCulloch and Walter Pitts (1943), Donald Hebb (1949), and Frank Rosenblatt (1958); and Alan Turing introduced the Imitation Game (Turing Test) in 1950 (\emph{Computing Machinery and Intelligence})---which Nelson critiques as potentially limiting AI's definition of intelligence.
 
 \item \textbf{Wave 1 (1950s--1980s) --- Rules \& Logic:} Hand-coding facts and logical rules (Chapter 12), which proved intractable for capturing human knowledge.
 
@@ -551,7 +551,7 @@ Two new waves extend Chapter 1's timeline:
 
 \begin{itemize}
 
-\item \textbf{Wave 5 (2022--2025) --- Foundation \& Reasoning Models:} Multimodal scaling across GPT-5/6, Claude 5, Gemini 3/4, Llama 4, and DeepSeek V4 ($>$ 90\% industry-built).
+\item \textbf{Wave 5 (2022--2026) --- Foundation \& Reasoning Models:} Multimodal scaling across GPT-5/6, Claude 5, Gemini 3/4, Llama 4 / Muse, and DeepSeek-V4 ($>$ 90\% industry-built).
 
 \item \textbf{Wave 6 (2025--2026) --- Autonomous Agents:} Tool-calling, code execution, and live operating-system and cybersecurity interactions.
 
@@ -585,8 +585,8 @@ Each wave keeps the useful parts of the last one. Modern agents still use logic,
 \section{Who Are the Current Main Contributors to the AI Field?}
 Chapter 1 frames AI leadership as a geopolitical race among the United States, Europe, and China, naming Google/Alphabet, Amazon, Facebook, Microsoft, Nvidia, and IBM in the U.S., DeepMind in the UK/U.S., and Baidu and Tencent in China alongside academic researchers.
 
-\begin{update}{Nine Frontier Labs \& a 2.7\% U.S.--China Gap}
-By December 2026, industry produces $>$ 90\% of notable models across nine frontier labs: OpenAI (GPT-5/6), Anthropic (Claude 5), Google DeepMind (Gemini 3/4), Meta (Llama 4), xAI (Grok 4), Mistral (Large 4), Nvidia, Microsoft, and DeepSeek (V4). Despite a $> 23\times$ U.S. private capital advantage in 2025 (\$285.9B vs. \$12.4B excluding Chinese state guidance funds), DeepSeek-R1 briefly matched the top U.S. model in Feb 2025 and Anthropic's top model led China's best by just 2.7\% in March 2026. \pe{Money buys scale, but clever methods can close the gap: the leading labs are separated by only a few percentage points.}
+\begin{update}{Frontier Labs \& a 2.7\% U.S.--China Gap}
+By December 2026, industry produces $>$ 90\% of notable models across eleven frontier labs: OpenAI (GPT-5/6), Anthropic (Claude 5), Google DeepMind (Gemini 3/4), Meta (Muse, succeeding Llama 4), xAI (Grok 4.7), Mistral (Large 4), Nvidia, Microsoft, DeepSeek (DeepSeek-V4), Alibaba (Qwen3.8), and Moonshot AI (Kimi K2). Despite a $> 23\times$ U.S. private capital advantage in 2025 (\$285.9B vs. \$12.4B excluding Chinese state guidance funds), DeepSeek-R1 briefly matched the top U.S. model in Feb 2025 and Anthropic's top model led China's best by just 2.7\% in March 2026. \pe{Money buys scale, but clever methods can close the gap: the leading labs are separated by only a few percentage points.}
 
 \end{update}
 
@@ -684,7 +684,7 @@ Chapter 2 divides data-driven AI into three functional domains:
 \end{itemize}
 
 \begin{update}{Trillion-Parameter MoE Scale \& KV-Cache Arithmetic}
-By December 2026, unified multimodal Mixture-of-Experts (MoE) models integrate perception, reasoning, and tool control across \textbf{1T to 2.4T total parameters} (e.g., Qwen3.8-2.4T-A95B, DeepSeek V4 Pro 1.6T, Mistral Large 4 1T) with \textbf{1M+ token context windows}. Under 4-bit quantization ($\sim 0.5$ bytes/parameter), a 27B model requires $\sim 14$ GB and a 70B model requires $\sim 35$ GB for weights alone, while the KV cache ($2LH_{kv}d_hb$ bytes/token; $\approx 10.7$ GB per 32K tokens for Llama-3-70B, FP16) shifts the bottleneck to memory bandwidth. \pe{A ``Mixture of Experts'' model has many specialist sub-networks but uses only a few for each word, so it is huge on disk yet cheaper to run. ``4-bit quantization'' stores each number with fewer digits to save memory. The KV cache is the model's short-term memory of the conversation, and it grows with every word, so long conversations need a lot of memory.}
+By December 2026, unified multimodal Mixture-of-Experts (MoE) models integrate perception, reasoning, and tool control across \textbf{1T to 2.4T total parameters} (e.g., Qwen3.8-2.4T-A95B, DeepSeek-V4 Pro 1.6T, Mistral Large 4 1T) with \textbf{1M+ token context windows}. Under 4-bit quantization ($\sim 0.5$ bytes/parameter), a 27B model requires $\sim 14$ GB and a 70B model requires $\sim 35$ GB for weights alone, while the KV cache ($2LH_{kv}d_hb$ bytes/token; $\approx 10.7$ GB per 32K tokens for Llama-3-70B, FP16) shifts the bottleneck to memory bandwidth. \pe{A ``Mixture of Experts'' model has many specialist sub-networks but uses only a few for each word, so it is huge on disk yet cheaper to run. ``4-bit quantization'' stores each number with fewer digits to save memory. The KV cache is the model's short-term memory of the conversation, and it grows with every word, so long conversations need a lot of memory.}
 
 \end{update}
 
@@ -746,7 +746,7 @@ Structured data is a filled-in tax form; unstructured data is a shoebox of recei
 
 \begin{update}{Shrinking Web Crawls, Synthetic Distillation \& Model Collapse}
 \begin{itemize}
-\item \textbf{Shrinking Web Crawls:} Cloudflare data (Dec 2026) showed Google crawled $\sim 13$ pages per referral versus 1,655 for OpenAI and 71,200 for Anthropic. In a Nov 2, 2026 study of the top 1,000 Tranco domains, CrawlerBros measured \texttt{robots.txt} disallow rates of 25.3\% (CCBot), 22.4\% (GPTBot), 22.2\% (ClaudeBot), 19.2\% (Google-Extended), and 11.8\% (OAI-SearchBot) vs. 2.7\% for Googlebot (Fig. 2.1), alongside default-deny infrastructure, EU AI Act training summaries, and copyright litigation. \pe{More websites are blocking AI companies from copying their pages, so fresh human-written training data is getting harder to collect.}
+\item \textbf{Shrinking Web Crawls:} Cloudflare Radar data (for the 12 months through Dec 7, 2026) showed Google crawled $\sim 4$ pages per referral versus $\sim 697$ for OpenAI and $\sim 1{,}402$ for Anthropic (down sharply from mid-2025 ratios). In a Nov 2, 2026 study of the top 1,000 Tranco domains, CrawlerBros measured \texttt{robots.txt} disallow rates of 25.3\% (CCBot), 22.4\% (GPTBot), 22.2\% (ClaudeBot), 19.2\% (Google-Extended), and 11.8\% (OAI-SearchBot) vs. 2.7\% for Googlebot (Fig. 2.1), alongside default-deny infrastructure, EU AI Act training summaries, and copyright litigation. \pe{More websites are blocking AI companies from copying their pages, so fresh human-written training data is getting harder to collect.}
 
 \item \textbf{Synthetic Distillation vs. Model Collapse:} Human preference labeling costs \$1--\$10+ per prompt vs.\ $<$\$0.01 for AI feedback, fueling 10B-token corpora (OpenThoughts 3) and clinical twins (372 papers in 2025, yet only 5\% using real clinical data). However, Shumailov et al. (\emph{Nature}, 2024) showed recursive training on synthetic outputs causes \textbf{model collapse} and tail-knowledge erosion, requiring real-data anchoring and on-policy distillation. \pe{Training models on text written by other models is cheap, but repeated over generations it is like photocopying a photocopy: rare details fade first.}
 
@@ -994,8 +994,8 @@ Not everything follows a bell curve. This section catalogs other common patterns
 \begin{itemize}
 \item \textbf{Exponential and Weibull}: waiting times and lifetimes, such as time until a machine part fails.
 \item \textbf{Log-normal}: values that grow by multiplying, such as incomes or file sizes.
-\item \textbf{Poisson}: counts of events in a fixed time, such as requests per second to a server.
-\item \textbf{Binomial and Bernoulli}: yes/no outcomes, such as how many of 100 test questions a model gets right.
+\item \textbf{Poisson} (detailed in Appendix~B.12): counts of events in a fixed time, such as requests per second to a server.
+\item \textbf{Binomial and Bernoulli} (detailed in Appendix~B.12): yes/no outcomes, such as how many of 100 test questions a model gets right.
 \item \textbf{Pareto and other heavy-tailed laws}: rare but enormous events. \emph{Why they matter:} averages can mislead when a few extreme values dominate.
 \item \textbf{Chi-squared, Student's $t$, Beta, and others}: tools for statistical testing and for modeling uncertain probabilities.
 \end{itemize}
@@ -1484,8 +1484,8 @@ Decision trees convert features into Boolean threshold tests (e.g., petal length
 
 \item \textbf{Gini Impurity:} For $c$ classes with counts $n_1 + \cdots + n_c = n$, $\text{Gini} = 1 - \sum_{j=1}^{c}(n_j/n)^2$, and splits minimize $\frac{n_{\text{left}}}{n}\text{Gini(Left)} + \frac{n_{\text{right}}}{n}\text{Gini(Right)}$. \pe{Gini is a faster mixing score, the chance that two randomly picked members disagree, and usually picks the same questions as entropy.}
 
-\item \textbf{Regression Decision Trees (CART):} Binary splits minimize weighted squared error around child leaf averages $\bar{y}_{\text{left}}, \bar{y}_{\text{right}}$:
-\[ \frac{n_{\text{left}}}{n}\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2 + \frac{n_{\text{right}}}{n}\sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2. \]
+\item \textbf{Regression Decision Trees (CART):} Binary splits minimize the size-weighted child mean squared error (equivalently, the total sum of squared errors) around child leaf averages $\bar{y}_{\text{left}}, \bar{y}_{\text{right}}$:
+\[ \frac{n_{\text{left}}}{n}\!\left(\frac{1}{n_{\text{left}}}\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2\right) + \frac{n_{\text{right}}}{n}\!\left(\frac{1}{n_{\text{right}}}\sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right) = \frac{1}{n}\!\left(\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2 + \sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right). \]
 \pe{For numeric answers, the tree picks the split that makes each side's values closest to that side's own average.}
 
 \item \textbf{Shortcomings:} Sensitive to small data perturbations, restricted to axis-parallel splits (mitigated via SVD/PCA), and prone to overfitting without pruning. \pe{Limit the depth, or use a forest, to keep a tree honest.}
@@ -1612,7 +1612,7 @@ At the time of the baseline textbook (2019--2022), OpenAI's GPT-2---with 1.5 bil
 \toprule
 \textbf{Dimension} & \textbf{Chapter 4 Baseline (2019--2022)} & \textbf{State of Neural Optimization (Dec 2026)}\\
 \midrule
-Architecture \& Scale & Dense MLPs; GPT-2 (1.5B params, 8M web pages) as extreme scale; manual trial-and-error & Sparse MoE Transformers (DeepSeek V3 671B, Qwen3 235B, Llama 4 Maverick 400B, Kimi K2 1T) with GQA/MLA and $\mu$P transfer\\
+Architecture \& Scale & Dense MLPs; GPT-2 (1.5B params, 8M web pages) as extreme scale; manual trial-and-error & Sparse MoE Transformers (DeepSeek-V4 1.6T, Qwen3.8-2.4T-A95B, Kimi K2 1T; building on 2024--2025's DeepSeek-V3 671B, Qwen3 235B, and Llama 4 Maverick 400B) with GQA/MLA and $\mu$P transfer\\
 Activation Functions & Step, Sigmoid, Tanh, Arctan, ReLU, Leaky ReLU, ELU, Softplus & Gated linear units (\textbf{SwiGLU}, \textbf{SiLU}) dominate frontier LLMs for accuracy-per-FLOP and smooth gradients\\
 Normalization & \textbf{Batch Normalization} (per-batch mean/variance, train/test mismatch) & \textbf{RMSNorm} (omits mean-centering) in Pre-Norm/Post-Norm and \textbf{QK-Norm} inside attention heads\\
 Optimization & First-order SGD only; second-order/Newton methods deemed unfeasible & \textbf{Muon} (Newton--Schulz orthogonalization) and \textbf{SOAP} (Kronecker-factored preconditioning) beat AdamW\\
@@ -1650,7 +1650,7 @@ Figure~\ref{fig:ffnn-anatomy} draws these equations as a picture: inputs $x_1,\d
 
 \begin{update}{December 2026 Architecture Recipe: Sparse MoE \& Predictable Scaling ($\mu$P)}
 %% ----p.34
-Whereas Chapter 4 framed neural networks as dense MLPs designed by trial-and-error, frontier open-weight models in December 2026---including \textbf{DeepSeek V3/R1} (671B total, 37B active per token, routing 9 of 256 experts), \textbf{Qwen3} (235B total, 22B active), \textbf{Llama 4 Maverick} (400B total, 17B active), and \textbf{Kimi K2} (1T total)---converge on sparse Mixture-of-Experts (MoE) Transformer blocks. Sparse routing decouples total parameter capacity from per-token FLOPs. Furthermore, \textbf{Maximal Update Parameterization ($\boldsymbol{\mu}$P)} reparameterizes initialization and per-layer learning rates so optimal hyperparameters found on small proxy models transfer zero-shot to full-scale runs ($\mu$Transfer), refined by NeurIPS 2025 findings that decoupled weight decay sustains width-transfer stability over long horizons. \pe{A Mixture-of-Experts model sends each word to only a few of its many sub-networks, so it can be enormous yet cost little per word. $\mu$P is a recipe that lets engineers tune settings on a small, cheap model and reuse them on the giant one.}
+Whereas Chapter 4 framed neural networks as dense MLPs designed by trial-and-error, frontier open-weight models in December 2026---led by \textbf{DeepSeek-V4} (1.6T total), \textbf{Qwen3.8-2.4T-A95B} (2.4T total, 95B active), and \textbf{Kimi K2} (1T total), building on 2024--2025's \textbf{DeepSeek-V3/R1} (671B total, 37B active per token, activating 8 of 256 routed experts plus 1 shared expert), \textbf{Qwen3} (235B total, 22B active), and \textbf{Llama 4 Maverick} (400B total, 17B active)---converge on sparse Mixture-of-Experts (MoE) Transformer blocks. Sparse routing decouples total parameter capacity from per-token FLOPs. Furthermore, \textbf{Maximal Update Parameterization ($\boldsymbol{\mu}$P)} reparameterizes initialization and per-layer learning rates so optimal hyperparameters found on small proxy models transfer zero-shot to full-scale runs ($\mu$Transfer), refined by NeurIPS 2025 findings that decoupled weight decay sustains width-transfer stability over long horizons. \pe{A Mixture-of-Experts model sends each word to only a few of its many sub-networks, so it can be enormous yet cost little per word. $\mu$P is a recipe that lets engineers tune settings on a small, cheap model and reuse them on the giant one.}
 
 \end{update}
 
@@ -1718,7 +1718,7 @@ Activations are like dimmer switches with different behaviors: some are simple o
 \end{plainbox}
 
 \section{Universal Function Approximation}
-Why can networks built from simple linear combinations and elementary activations capture arbitrary real-world phenomena? Universal function approximation theorems (such as Hornik, Stinchcombe, and White, 1989) establish mathematically that even a shallow neural network with a single hidden layer containing finitely many neurons and a nonpolynomial activation function can approximate any continuous target function on a compact domain to arbitrary precision $\epsilon  > 0.$ \pe{This is the guarantee that neural networks are flexible enough: given enough neurons, they can mimic any smooth relationship as closely as you like.}
+Why can networks built from simple linear combinations and elementary activations capture arbitrary real-world phenomena? Universal function approximation theorems (Hornik, Stinchcombe, and White, 1989 for squashing activations; generalized to arbitrary nonpolynomial activations by Leshno et al., 1993) establish mathematically that even a shallow neural network with a single hidden layer containing finitely many neurons and a nonpolynomial activation function can approximate any continuous target function on a compact domain to arbitrary precision $\epsilon  > 0.$ \pe{This is the guarantee that neural networks are flexible enough: given enough neurons, they can mimic any smooth relationship as closely as you like.}
 
 Crucially, however, Chapter 4 emphasizes the gap between \emph{existence} and \emph{construction}: universal approximation guarantees that a suitable network exists, yet provides no constructive recipe specifying how many layers, how many neurons per layer, or which optimizer will find the weights in finite time. Practice therefore pairs approximation theory with empirical architecture design, depth scaling, and modern scaling laws ($\mu$P). \pe{Knowing that a good network exists is not the same as knowing how to find it; that is why architecture design and training recipes still matter.}
 
@@ -1767,7 +1767,7 @@ Cross-entropy is a weather forecaster's report card: saying ``1\% chance of rain
 \section{Optimization, Gradient Descent, and Weight Initialization}
 Because neural network loss functions $L(\vec{\omega}) = L(W^1, \vec{\omega}^1_0, \ldots, W^{h+1}, \vec{\omega}^{h+1}_0)$ have no closed-form solution for $\nabla L(\vec{\omega}) = \vec{0}$ and are highly nonconvex, training proceeds iteratively via \textbf{Gradient Descent} (GD), \textbf{Stochastic Gradient Descent} (SGD), or mini-batch SGD:
 \begin{equation} \vec{\omega}^{k+1} = \vec{\omega}^k - \eta\nabla L(\vec{\omega}^k), \end{equation}
-where $\eta > 0$ is the learning rate. \pe{Read it as: new weights = old weights minus a small step in the direction that reduces the loss. ``Stochastic'' and ``mini-batch'' mean the direction is estimated from a small random sample of the data each step, which is much faster and adds helpful noise.} Chapter 4 stresses that \emph{where we start matters}: initializing all weights to zero or identical constants destroys symmetry, causing every neuron in a layer to compute identical outputs and receive identical gradient updates. \pe{If every neuron starts the same, they all learn the same thing and the extra neurons are wasted; random starting values let them specialize.} Before 2010, weights were sampled from small uniform intervals (e.g., $[-1, 1]$ or $[-0.3, 0.3]$); modern initialization scales variance to preserve signal magnitude across layers based on activation type:
+where $\eta > 0$ is the learning rate. \pe{Read it as: new weights = old weights minus a small step in the direction that reduces the loss. ``Stochastic'' and ``mini-batch'' mean the direction is estimated from a small random sample of the data each step, which is much faster and adds helpful noise.} Chapter 4 stresses that \emph{where we start matters}: initializing all weights to zero or identical constants fails to break symmetry, causing every neuron in a layer to compute identical outputs and receive identical gradient updates. \pe{If every neuron starts the same, they all learn the same thing and the extra neurons are wasted; random starting values let them specialize.} Before 2010, weights were sampled from small uniform intervals (e.g., $[-1, 1]$ or $[-0.3, 0.3]$); modern initialization scales variance to preserve signal magnitude across layers based on activation type:
 
 \begin{itemize}
 
@@ -1833,7 +1833,7 @@ Rather than minimizing $L(\vec{\omega})$ alone, weight decay adds a competing no
 
 \end{itemize}
 
-For MSE linear regression, adding an $L^{2}$ penalty yields the regularized normal equation $\vec{\omega} = (X^tX + \alpha I)^{-1}X^t\vec{y}_{\text{true}}$, where adding $\alpha I$ raises every eigenvalue of $X^tX$ by $\alpha$---like replacing $1/x$ with $1/(x+\alpha)$---and so cures ill-conditioning. \pe{This is the fix for Chapter 3's correlated-features problem: the penalty keeps the weights from swinging wildly.}
+For sum-of-squares linear regression $\|X\vec{\omega} - \vec{y}_{\text{true}}\|_2^2 + \alpha\|\vec{\omega}\|_2^2$, adding an $L^{2}$ penalty yields the regularized normal equation $\vec{\omega} = (X^tX + \alpha I)^{-1}X^t\vec{y}_{\text{true}}$ (or $(X^tX + m\alpha I)^{-1}X^t\vec{y}_{\text{true}}$ when the data term is scaled by $1/m$ as MSE), where adding the diagonal shift raises every eigenvalue of $X^tX$---like replacing $1/x$ with $1/(x+\alpha)$---and so cures ill-conditioning. \pe{This is the fix for Chapter 3's correlated-features problem: the penalty keeps the weights from swinging wildly.}
 
 \begin{table}[!htb]\centering\small
 \begin{tabularx}{\linewidth}{@{}p{0.17\linewidth} p{0.33\linewidth} L@{}}
@@ -2000,7 +2000,7 @@ In signal processing and mathematics, the \textbf{convolution} between a filter 
 and its discrete analog for sequences indexed by integers is:
 \begin{equation} (k \star f)(n) = \sum_{s=-\infty}^{\infty} f(s)\,k(-s+n) = \sum_{s=-\infty}^{\infty} f(-s+n)\,k(s). \end{equation}
 By contrast, \textbf{cross-correlation} omits the kernel flip:
-\begin{equation} (k * f)(t) = \int_{-\infty}^{\infty} f(s)\,k(s+t)\,ds, \qquad (k * f)(n) = \sum_{s=-\infty}^{\infty} f(s)\,k(s+n). \end{equation}
+\begin{equation} (k * f)(t) = \int_{-\infty}^{\infty} f(t+s)\,k(s)\,ds, \qquad (k * f)(n) = \sum_{s=-\infty}^{\infty} f(n+s)\,k(s). \end{equation}
 %% ----p.44
 \pe{Both operations slide a small pattern (the kernel $k$) along a signal and, at each position, multiply matching values and add them up. The result is large where the signal looks like the pattern. The only difference is whether the pattern is flipped first.} Why do deep learning libraries (PyTorch, TensorFlow) implement cross-correlation while calling it convolution? Chapter 5 gives three decisive reasons: (1) commutativity is already lost in bounded finite arrays regardless of flipping; (2) a neural network learns the kernel weights during training, so if a flipped pattern is needed, the network simply learns the flipped weights directly; and (3) practical CNNs use multichannel and batch-mode operations where input and output channel counts differ, breaking commutativity anyway. \pe{Because the network learns the pattern itself, flipping makes no practical difference, so libraries skip it.}
 
@@ -2042,11 +2042,11 @@ Clap once in a concert hall and record the echo. That echo is the hall's impulse
 \end{plainbox}
 
 \section{Convolution and One-Dimensional Discrete Signals}
-Consider a finite 1D discrete signal $x(n) = (x_{0}, x_{1}, x_{2}, x_{3}, x_{4})$ and an unflipped 3-tap kernel $k(n) = (k_0, k_1, k_2)$, padding undefined entries outside the boundaries with zeros. Evaluating the discrete cross-correlation formula $(k * x)(n) = \sum_{s=-\infty}^{\infty} x(s)\,k(s+n)$ yields nontrivial outputs for indices $n = -4, -3, -2, -1, 0, 1, 2$:
+Consider a finite 1D discrete signal $x(n) = (x_{0}, x_{1}, x_{2}, x_{3}, x_{4})$ and an unflipped 3-tap kernel $k(n) = (k_0, k_1, k_2)$, padding undefined entries outside the boundaries with zeros. Evaluating the discrete cross-correlation formula $(k * x)(n) = \sum_{s=-\infty}^{\infty} x(n+s)\,k(s)$ (matching the 2D convention in Section~5.5) yields nontrivial outputs for indices $n = -2, -1, 0, 1, 2, 3, 4$:
 \begin{equation}\begin{gathered}
-(k * x)(-4) = x_4k_0, \quad (k * x)(-3) = x_3k_0 + x_4k_1, \quad (k * x)(-2) = x_2k_0 + x_3k_1 + x_4k_2,\\
-(k * x)(-1) = x_1k_0 + x_2k_1 + x_3k_2, \quad (k * x)(0) = x_0k_0 + x_1k_1 + x_2k_2,\\
-(k * x)(1) = x_0k_1 + x_1k_2, \quad (k * x)(2) = x_0k_2.
+(k * x)(-2) = x_0k_2, \quad (k * x)(-1) = x_0k_1 + x_1k_2, \quad (k * x)(0) = x_0k_0 + x_1k_1 + x_2k_2,\\
+(k * x)(1) = x_1k_0 + x_2k_1 + x_3k_2, \quad (k * x)(2) = x_2k_0 + x_3k_1 + x_4k_2,\\
+(k * x)(3) = x_3k_0 + x_4k_1, \quad (k * x)(4) = x_4k_0.
 \end{gathered}\end{equation}
 Sliding the kernel across $x(n)$ measures local pattern similarity---peaking wherever $x(n)$ aligns with $k(n)$---and computes a weighted local average at every offset. \pe{Each output line is one position of the sliding window: three neighboring values times the three kernel weights, added up. At the edges, part of the window hangs off the signal and those missing values count as zero.}
 
@@ -2263,7 +2263,7 @@ where $U$ and $V$ are square orthogonal matrices ($U^tU = UU^t = I_m$ and $V^tV 
 
 Chapter 6 illustrates this with $C_{3 \times 2} = A_{3 \times 3}B_{3 \times 2}$, where:
 \begin{equation} C_{3 \times 2} = \begin{pmatrix}1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 9\end{pmatrix}\begin{pmatrix}1 & 3\\ 4 & -2\\ 0 & 1\end{pmatrix} = \begin{pmatrix}9 & 2\\ 24 & 8\\ 39 & 14\end{pmatrix} = U_{3 \times 3}\begin{pmatrix}49.402266 & 0\\ 0 & 1.189980\\ 0 & 0\end{pmatrix}V^t_{2 \times 2}, \end{equation}
-yielding a condition number $\kappa = \frac{49.402266}{1.189980} = 41.515207$. \pe{Here one direction is stretched about 41 times more than the other: the matrix is lopsided, which, as Section 6.4 explains, makes calculations with it sensitive to small errors.}
+yielding a condition number $\kappa = \frac{49.402266}{1.189980} \approx 41.515$ (41.515176 at full precision). \pe{Here one direction is stretched about 41 times more than the other: the matrix is lopsided, which, as Section 6.4 explains, makes calculations with it sensitive to small errors.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -2392,7 +2392,7 @@ Rewriting SVD as a sum of rank-1 outer products exposes its compression power:
 Because singular values decrease monotonically, truncating after the top $k \ll r$ terms yields the \textbf{Eckart--Young} Frobenius-optimal rank-$k$ approximation. For a $960 \times 714$ RGB image ($960 \times 714 \times 3 = 2{,}056{,}320$ numbers), keeping only the top $k$ singular modes per channel slashes storage while preserving visual structure (Fig.~\ref{fig:svd-compress}, left). \pe{Any matrix is a sum of simple layers, each weighted by a singular value. Keep the heaviest few layers and you keep most of the picture at a fraction of the storage; Eckart--Young guarantees no other choice of the same size does better.}
 
 \begin{update}{Activation-Whitened LLM Compression, GoRA \& MLA}
-In 2026, truncated SVD compresses billion-parameter LLMs rather than raw pixels. Because input activations $X$ are highly anisotropic, SVD-LLM (ICLR/NAACL 2025) and Three-Level Optimization (\texttt{arXiv:2609.15838}, Sept 2026) compute a Cholesky whitening factor $S$ ($XX^t = SS^t$) and take the truncated SVD of $WS$, solving $\min_{A,B}\|(W - AB)X\|^2_F$ with Eckart--Young optimality. For fine-tuning, PiSSA, MiLoRA, and GoRA (NeurIPS 2025) initialize LoRA adapters from singular spectra or accumulated gradients---GoRA beating standard LoRA by +5.13 points on Llama3.1-8B math reasoning. Meanwhile, DeepSeek's \textbf{Multi-Head Latent Attention (MLA)} compresses KV states into a 4 $.5d_{h}$ latent vector $C^{KV}$ and uses matrix associativity to absorb $W^{UK}$ into the query projection. \pe{The same keep-the-strongest-patterns idea now shrinks AI models themselves: it compresses their weights, makes fine-tuning cheaper (LoRA trains only a few low-rank layers), and reduces the memory a chatbot needs to remember a conversation.}
+In 2026, truncated SVD compresses billion-parameter LLMs rather than raw pixels. Because input activations $X$ are highly anisotropic, SVD-LLM (ICLR/NAACL 2025) and Three-Level Optimization (\texttt{arXiv:2609.15838}, Sept 2026) compute a Cholesky whitening factor $S$ ($XX^t = SS^t$) and take the truncated SVD of $WS$, solving $\min_{A,B}\|(W - AB)X\|^2_F$ with Eckart--Young optimality. For fine-tuning, PiSSA, MiLoRA, and GoRA (NeurIPS 2025) initialize LoRA adapters from singular spectra or accumulated gradients---GoRA beating standard LoRA by +5.13 points on Llama3.1-8B math reasoning. Meanwhile, DeepSeek's \textbf{Multi-Head Latent Attention (MLA)} compresses KV states into a $4d_h$ latent vector $C^{KV}$ (plus a separate $0.5d_h$ RoPE key, for $4.5d_h$ total in DeepSeek-V2) and uses matrix associativity to absorb $W^{UK}$ into the query projection. \pe{The same keep-the-strongest-patterns idea now shrinks AI models themselves: it compresses their weights, makes fine-tuning cheaper (LoRA trains only a few low-rank layers), and reduces the memory a chatbot needs to remember a conversation.}
 
 \end{update}
 
@@ -2524,7 +2524,7 @@ Vector Search & k-d trees, LSH \& ANN on topic vectors & Hybrid search: \textbf{
 Transformers & Encoder-decoder (Vaswani 2017), sinusoidal encodings, BERT, GPT-3 & Decoder-only LLMs with \textbf{RoPE}, \textbf{PagedAttention} KV caching, and MCP tool loops\\
 Recurrent Nets & Open question whether LSTMs/GRUs are obsolete ($O(N)$ bottleneck) & Linear-time $O(N)$, constant-memory resurgence: \textbf{Mamba}, \textbf{RWKV-7}, and \textbf{xLSTM}\\
 Time Series/Finance & Per-series ARMA, CNNs, and LSTMs trained from scratch & Zero-shot TSFMs (\textbf{TimesFM-3}, \textbf{Chronos-2}, \textbf{Moirai-2.0}); equity alpha remains scarce\\
-Framework Stack & Python TensorFlow and Keras libraries & \textbf{PyTorch 2.14} (base), \textbf{Transformers v5} (PyTorch-only), \textbf{vLLM}, \textbf{llama.cpp}, Keras 3\\
+Framework Stack & Python TensorFlow and Keras libraries & \textbf{PyTorch 2.16} (base), \textbf{Transformers v5} (PyTorch-only), \textbf{vLLM}, \textbf{llama.cpp}, Keras 3\\
 \bottomrule
 \end{tabularx}
 \caption{Chapter 7 baseline framing versus December 2026 NLP and time-series practice.}
@@ -2534,7 +2534,7 @@ Taking logarithms produces a linear relationship on a log-log plot:
 
 \begin{equation} \log(f_r) = \log(f_1) + \alpha\log(r), \qquad \alpha \approx -1. \end{equation}
 
-\pe{On a log-log plot, Zipf's law becomes a straight line sloping down at $-$ 1 (Fig. 7.1, left); a straight line on such a plot is the signature of any power law.} In 2026, subword tokenizers (\textbf{BPE}, \textbf{WordPiece}, \textbf{SentencePiece}) with 30K--250K vocabularies have replaced stemming and lemmatization, eliminating out-of-vocabulary failures while preserving Zipf's heavy-tailed behavior over subword tokens. \pe{Modern tokenizers split rare words into common pieces (``un-believ-able''), so a model never meets a word it cannot represent.}
+\pe{On a log-log plot, Zipf's law becomes a straight line sloping down at $-1$ (Fig. 7.1, left); a straight line on such a plot is the signature of any power law.} In 2026, subword tokenizers (\textbf{BPE}, \textbf{WordPiece}, \textbf{SentencePiece}) with 30K--250K vocabularies have replaced stemming and lemmatization, eliminating out-of-vocabulary failures while preserving Zipf's heavy-tailed behavior over subword tokens. \pe{Modern tokenizers split rare words into common pieces (``un-believ-able''), so a model never meets a word it cannot represent.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -2644,8 +2644,8 @@ Figure~\ref{fig:transformer} assembles these pieces into the full original Trans
 
 \FIG{fig/transformer_attention.jpg}{Attention mechanisms and the Transformer architecture. Left: scaled dot-product attention $\operatorname{softmax}(QK^t/\sqrt{d_k})V$ and multi-head attention. Center: the encoder--decoder Transformer (Vaswani et al., 2017), with masked self-attention and cross-attention in the decoder. Right: self-attention linking a pronoun to its referent, and the main advantages of parallel training, constant path length between tokens, and a single architecture for language, vision, and multimodal models.\label{fig:transformer}}
 
-\begin{update}{December 2026 Transformer Stack: Decoder-Only, RoPE, PagedAttention \& PyTorch 2.14}
-Three major shifts reshaped Transformers by December 2026: (1) frontier LLMs standardized on \textbf{decoder-only} stacks; (2) \textbf{Rotary Position Embeddings (RoPE)} replaced fixed sinusoidal additions by rotating $Q$ and $K$ vectors in 2D subspaces so inner products encode relative distance (enabling 128K+ context via YaRN); and (3) \textbf{vLLM PagedAttention} manages KV caches in virtual-memory pages for 2--4 $\times$ serving throughput. Meanwhile, the implementation stack consolidated around \textbf{PyTorch 2.14} (Sept 2026) and \textbf{Hugging Face Transformers v5} (Jan 2026, PyTorch-only), while \texttt{llama.cpp}/GGUF leads edge quantized serving. \pe{Attention by itself ignores word order, so RoPE encodes position by rotating each word's vectors by an angle that grows with its position; the angle between two words then reveals how far apart they are.}
+\begin{update}{December 2026 Transformer Stack: Decoder-Only, RoPE, PagedAttention \& PyTorch 2.16}
+Three major shifts reshaped Transformers by December 2026: (1) frontier LLMs standardized on \textbf{decoder-only} stacks; (2) \textbf{Rotary Position Embeddings (RoPE)} replaced fixed sinusoidal additions by rotating $Q$ and $K$ vectors in 2D subspaces so inner products encode relative distance (enabling 128K+ context via YaRN); and (3) \textbf{vLLM PagedAttention} manages KV caches in virtual-memory pages for 2--4$\times$ serving throughput. Meanwhile, the implementation stack consolidated around \textbf{PyTorch 2.16} (Dec 17, 2026, following 2.14 in Sept and 2.15 on Oct 28) and \textbf{Hugging Face Transformers v5} (Jan 2026, PyTorch-only), while \texttt{llama.cpp}/GGUF leads edge quantized serving. \pe{Attention by itself ignores word order, so RoPE encodes position by rotating each word's vectors by an angle that grows with its position; the angle between two words then reveals how far apart they are.}
 
 \end{update}
 
@@ -2693,7 +2693,7 @@ A weather forecaster who has studied thousands of cities can make a decent forec
 \section{Summary and Looking Ahead}
 %% ----p.59
 %% ----p.60
-Even as 2022's Word2Vec, LSH, and TensorFlow defaults gave way to Matryoshka embeddings, RoPE decoder-only LLMs, linear-time recurrences, and PyTorch 2.14, Chapter 7's mathematical primitives---dot products, cosine similarity, SVD variance ordering, Zipf's power law, and recurrent state equations---remain the exact machinery inside December 2026 language and time-series systems. \pe{Language AI rests on three ideas: turn text into vectors, compare vectors by angle, and let each word gather information from the others.} Chapter 8 next turns to \textbf{Probabilistic Generative Models}.
+Even as 2022's Word2Vec, LSH, and TensorFlow defaults gave way to Matryoshka embeddings, RoPE decoder-only LLMs, linear-time recurrences, and PyTorch 2.16, Chapter 7's mathematical primitives---dot products, cosine similarity, SVD variance ordering, Zipf's power law, and recurrent state equations---remain the exact machinery inside December 2026 language and time-series systems. \pe{Language AI rests on three ideas: turn text into vectors, compare vectors by angle, and let each word gather information from the others.} Chapter 8 next turns to \textbf{Probabilistic Generative Models}.
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -2788,8 +2788,8 @@ Although all generative models aim to match $p_{\text{data}}(\vec{x})$, they div
 \end{itemize}
 
 \begin{update}{Flow Matching and Latent Diffusion Unified Change-of-Variables \& Score Matching}
-In 2022, Chapter 8 treated change-of-variables (nonlinear ICA) and score matching as secondary footnotes. By December 2026, MIT CSAIL's 6.S184 notes and production models (Flux, Stable Diffusion 3, Sora, Veo) demonstrate that denoising diffusion and rectified flow matching unified both ideas. DDPMs train a denoiser $\epsilon_\theta(\vec{x}_t, t)$ across 1,000 discrete steps, which is mathematically equivalent to estimating the score $\nabla_{\vec{x}}\log p_t(\vec{x})$. Rectified flow simplifies this by interpolating $\vec{z}_t = (1 - t)\vec{x} + t\vec{\epsilon}$ and regressing directly against the straight-line velocity field $\vec{v}_t = \vec{\epsilon} - \vec{x}$:
-\[ \mathcal{L}_{\text{RF}}(\theta) = \E_{t,\vec{x},\vec{\epsilon}}\Big[\big\|\vec{v}_\theta(\vec{z}_t, t) - (\vec{\epsilon} - \vec{x})\big\|^2_2\Big]. \]
+In 2022, Chapter 8 treated change-of-variables (nonlinear ICA) and score matching as secondary footnotes. By December 2026, MIT CSAIL's 6.S184 notes and production models (Flux, Stable Diffusion 3, Sora, Veo) demonstrate that denoising diffusion and rectified flow matching unified both ideas. DDPMs train a denoiser $\epsilon_\theta(\vec{x}_t, t)$ across 1,000 discrete steps, which is mathematically equivalent to estimating the score $\nabla_{\vec{x}}\log p_t(\vec{x})$. Rectified flow simplifies this by interpolating from prior noise $\vec{\epsilon}$ at $t = 0$ to data $\vec{x}$ at $t = 1$ via $\vec{z}_t = (1 - t)\vec{\epsilon} + t\vec{x}$ (matching the forward-from-noise convention in Section~13.11; some papers reverse $t \mapsto 1 - t$) and regressing directly against the straight-line velocity field $\vec{v}_t = \vec{x} - \vec{\epsilon}$:
+\[ \mathcal{L}_{\text{RF}}(\theta) = \E_{t,\vec{x},\vec{\epsilon}}\Big[\big\|\vec{v}_\theta(\vec{z}_t, t) - (\vec{x} - \vec{\epsilon})\big\|^2_2\Big]. \]
 %% ----p.63
 Straight-line ODE trajectories cut sampling from 50 NFE (curved DDIM) to $\sim 10$ NFE with a Heun solver ($\sim 1$ s at $1024 \times 1024$ on H100) and 2--4 NFE in distilled models (Flux Schnell, SD3-Turbo), while Diffusion Transformers (DiT and MM-DiT) replaced convolutional U-Nets above 2B parameters. \pe{Diffusion models learn to remove noise: train on images with noise added, then start from pure static and clean it up step by step until a picture appears. Rectified flow teaches the model the straight path from noise to image, so it needs far fewer steps; NFE counts how many model calls one image takes.}
 
@@ -2816,7 +2816,7 @@ Some chefs can give you the exact recipe (explicit), some a rough recipe (approx
 \section{Fully Visible Belief Networks: PixelCNN and WaveNet}
 Fully Visible Belief Networks (FVBNs) factorize the joint probability of an $n$-dimensional vector $\vec{x} = (x_1, \ldots, x_n)$ into a product of one-dimensional conditional distributions via the probability chain rule:
 \begin{equation} p_{\text{model}}(\vec{x}) = \prod_{i=1}^{n} p_{\text{model}}(x_i \mid x_1, x_2, \ldots, x_{i-1}). \end{equation}
-\pe{Generate one piece at a time, each predicted from everything generated so far: pixel by pixel for an image, sample by sample for audio, word by word for text.} Because every conditional factor is explicit and normalized, log-likelihood is exact and parallelizable during training. \textbf{PixelCNN} (2016) applies masked convolutions so each pixel depends only on pixels above and to the left. Its 1D audio analog, \textbf{WaveNet} (2016), models raw wideband audio waveforms $\vec{x}= (x_{1}, . . . , x_{T} )$ via causal dilated convolutions:
+\pe{Generate one piece at a time, each predicted from everything generated so far: pixel by pixel for an image, sample by sample for audio, word by word for text.} Because every conditional factor is explicit and normalized, log-likelihood is exact and parallelizable during training. \textbf{PixelCNN} (2016) applies masked convolutions so each pixel depends only on pixels above and to the left. Its 1D audio analog, \textbf{WaveNet} (2016), models raw wideband audio waveforms $\vec{x} = (x_{1}, \ldots, x_{T})$ via causal dilated convolutions:
 \begin{equation} p_{\text{model}}(\vec{x}) = \prod_{t=1}^{T} p_{\text{model}}(x_t \mid x_1, x_2, \ldots, x_{t-1}). \end{equation}
 The critical bottleneck of FVBNs is sequential $O(n)$ generation: WaveNet required roughly two minutes of compute to generate one second of audio, motivating \textbf{Parallel WaveNet} via teacher--student distillation. By 2026, streaming neural audio codecs and full-duplex speech-text models such as Kyutai's \textbf{Moshi} ($\sim 200$ ms latency) eliminated this multi-second latency barrier entirely. \pe{The catch is speed: if each piece waits for the one before it, generating thousands of pieces takes a long time.}
 
@@ -2860,7 +2860,7 @@ Describing a face to a sketch artist in a few key traits (encoder) and having th
 \section{Generative Adversarial Networks (GANs)}
 GANs formulate generation as a two-player zero-sum minimax game between a deterministic Generator $G(\vec{z};\vec{\theta}_g)$ mapping prior noise $\vec{z} \sim p_z(\vec{z})$ to synthetic data, and a Discriminator $D(\vec{x};\vec{\theta}_d) \in [0,1]$ estimating the probability that $\vec{x}$ is real rather than generated:
 \begin{equation} \min_G\max_D V(D,G) = \E_{\vec{x} \sim p_{\text{data}}(\vec{x})}\big[\log D(\vec{x})\big] + \E_{\vec{z} \sim p_z(\vec{z})}\big[\log(1 - D(G(\vec{z})))\big]. \end{equation}
-\pe{A GAN pits a forger (the generator) against a detective (the discriminator). The detective tries to tell real from fake; the forger tries to fool it. Each improves by competing until the fakes are indistinguishable from real data.} At the theoretical Nash equilibrium, $p_{g} = p_{\text{data}}$ and $D(\vec{x}) = ^{1}_{2}$ everywhere, corresponding to minimizing the Jensen--Shannon divergence. In practice, GANs suffer from mode collapse and training instability, and by 2026 they have been largely superseded by flow matching and latent diffusion for visual and scientific synthesis. \pe{In practice the contest is unstable, and the forger often settles on a few safe outputs (mode collapse), which is why diffusion has largely replaced GANs.}
+\pe{A GAN pits a forger (the generator) against a detective (the discriminator). The detective tries to tell real from fake; the forger tries to fool it. Each improves by competing until the fakes are indistinguishable from real data.} At the theoretical Nash equilibrium, $p_{g} = p_{\text{data}}$ and $D(\vec{x}) = \frac{1}{2}$ everywhere, corresponding to minimizing the Jensen--Shannon divergence. In practice, GANs suffer from mode collapse and training instability, and by 2026 they have been largely superseded by flow matching and latent diffusion for visual and scientific synthesis. \pe{In practice the contest is unstable, and the forger often settles on a few safe outputs (mode collapse), which is why diffusion has largely replaced GANs.}
 
 \FIG[0.86]{fig/img-064-018.png}{Implicit minimax game in GANs (left) versus explicit latent ELBO optimization in VAEs (right).}
 
@@ -2881,7 +2881,7 @@ A counterfeiter and a bank inspector improving against each other until the coun
 
 \section{High-Energy Physics at CERN: From Graph GANs to CaloTrilogy}
 %% ----p.65
-Chapter 8 illustrates high-dimensional scientific generation using the CERN Large Hadron Collider (LHC), where $O(10^{8})$ calorimeter sensors produce sparse particle-jet events. In 2022, Graph GANs evaluated via graph Fréchet Inception Distance (FID) and 1-Wasserstein distance served as the frontier surrogate for expensive Geant4 Monte Carlo simulations. Between 2022 and 2026, the Fast Calorimeter Simulation Challenge (CaloChallenge) established that diffusion (\textbf{CaloDiffusion}) and conditional flow matching (\textbf{CaloDREAM}) far outperform GANs on fine-grained shower profiles, though at 100--200 NFE. In June 2026, Fermilab and CERN's \textbf{CaloTrilogy} combined a MeanFlow interval-averaged velocity integrator (1--6 NFE), a conditional Gaussian Mixture Model (GMM) prior, and physics-constrained energy conservation via MDMM to achieve an FPD score of 15 $.86 \pm  0.93$(approaching Geant4's 10 $.85 \pm  0.39)$ at up to 100 $\times$ speedup. \pe{Physicists use generative models as fast stand-ins for slow, exact simulations: the model learns to produce realistic particle-detector readings in milliseconds instead of minutes, while respecting physical laws such as energy conservation.}
+Chapter 8 illustrates high-dimensional scientific generation using the CERN Large Hadron Collider (LHC), where $O(10^{8})$ calorimeter sensors produce sparse particle-jet events. In 2022, Graph GANs evaluated via graph Fréchet Inception Distance (FID) and 1-Wasserstein distance served as the frontier surrogate for expensive Geant4 Monte Carlo simulations. Between 2022 and 2026, the Fast Calorimeter Simulation Challenge (CaloChallenge) established that diffusion (\textbf{CaloDiffusion}) and conditional flow matching (\textbf{CaloDREAM}) far outperform GANs on fine-grained shower profiles, though at 100--200 NFE. In June 2026, Fermilab and CERN's \textbf{CaloTrilogy} combined a MeanFlow interval-averaged velocity integrator (1--6 NFE), a conditional Gaussian Mixture Model (GMM) prior, and physics-constrained energy conservation via MDMM to achieve an FPD score of $15.86 \pm 0.93$ (approaching Geant4's $10.85 \pm 0.39$) at up to $100\times$ speedup. \pe{Physicists use generative models as fast stand-ins for slow, exact simulations: the model learns to produce realistic particle-detector readings in milliseconds instead of minutes, while respecting physical laws such as energy conservation.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -3137,10 +3137,10 @@ Ice cream sales and drownings rise together because hot weather causes both: a f
 \section{Graph Diagrams for Probabilistic Causal Modeling and Do-Calculus}
 As Judea Pearl argues in \emph{The Book of Why}, standard ML operates at Rung 1 (association), whereas true intelligence requires Rung 2 (intervention) and Rung 3 (counterfactuals). To compute the effect of an intervention $do(X_j = x^*)$, we sever all incoming edges to $X_j$, apply the adjustment formula over confounders, and use Pearl's three do-calculus rules to reduce interventional queries to observational data when identifiable. \pe{Seeing that two things move together is not the same as knowing that changing one changes the other. The do-operator asks ``what if we set this ourselves?'' and do-calculus tells you when observational data alone can answer that, for example estimating a drug's effect without a new trial.}
 
-\FIG[0.72]{fig/img-070-020.png}{Undirected graph Laplacian spectrum (left) and 2026 CausalDS benchmark results showing strong identification vs. poor 95\% confidence-interval coverage (right).\label{fig:laplacian}}
+\FIG[0.65]{fig/img-070-020.png}{Undirected graph Laplacian spectrum showing the algebraic connectivity $\lambda_2$ (Fiedler value) and spectral gap across eigenmodes.\label{fig:laplacian}}
 \begin{update}{CausalDS (Jul 2026) and Symbolic Verification (DoVerifier)}
 %% ----p.71
-The \textbf{CausalDS} benchmark (Leban \& Sun, Jul 2026) tests tool-using data-science agents across 953 synthetic Structural Causal Models. While Claude Opus 4.8 reaches 100\% on Rung 2 identification and GPT-5.5 achieves 92.9\% R2 Pass Rate, 95\% ATE confidence interval empirical coverage collapses to 20.0\%--71.4\%, exposing severe overconfidence. Symbolic verifiers such as \textbf{DoVerifier} (EACL 2026) formally check LLM-derived do-calculus expressions against the causal DAG. \pe{AI agents can usually set up a causal question correctly, but they are far too sure of their numeric answers: a 95\% confidence range should contain the true value 95\% of the time, and theirs often do not. Check their uncertainty before relying on it.}
+The \textbf{CausalDS} benchmark (Leban \& Sun, Jul 2026) evaluates tool-using data-science agents on a 100-scene exam sampled from a 953-scene dataset of synthetic Structural Causal Models (version 1). While Claude Opus 4.8 reaches 100\% on Rung 2 identification and GPT-5.5 achieves 92.9\% R2 Pass Rate, 95\% ATE confidence interval empirical coverage collapses to 20.0\%--71.4\%, exposing severe overconfidence. Symbolic verifiers such as \textbf{DoVerifier} (EACL 2026) formally check LLM-derived do-calculus expressions against the causal DAG. \pe{AI agents can usually set up a causal question correctly, but they are far too sure of their numeric answers: a 95\% confidence range should contain the true value 95\% of the time, and theirs often do not. Check their uncertainty before relying on it.}
 
 \end{update}
 
@@ -3156,7 +3156,7 @@ This section distinguishes \emph{observing} from \emph{intervening}. The do-oper
 \end{itemize}
 
 \pbhead{An everyday picture}
-People who carry umbrellas get wet more often, but handing out umbrellas will not cause rain. Observing is not the same as intervening.
+Umbrellas and rain appear together, yet handing out umbrellas will not cause rain. Observing is not the same as intervening.
 \end{plainbox}
 
 \section{Summary: What Remains Essential from Chapter 9}
@@ -3199,7 +3199,7 @@ Game Theory & Two-person zero-sum LP duality; 2018 deep BSDEs & Multi-agent LLM 
 \end{table}
 
 \section{Introduction: Supply Chains, Resource Allocation, and Complexity}
-Constrained optimization arose during World War II logistics and underpins modern global supply chains, energy grids, airline scheduling, and cloud compute orchestration. Because real-world instances involve millions of variables, engineers rely on asymptotic complexity analysis using \textbf{Big-O notation}: a function $g(n)$ is $O(f(n))$ if $g(n) \leq  c f(n)$ for some constant $c > 0$ and all $n \geq n_0$. For instance, a naive dot product of length $n$ takes $2n - 1 = O(n)$ operations, whereas $n \times n$ matrix multiplication or inversion requires $O(n^{3})$ operations. \pe{Big-O describes how work grows with problem size: doubling $n$ doubles $O$ ($n$) work but multiplies $O$ ($n^{3}$) work by eight. It tells you early whether a method will survive a problem ten times bigger.} Crucially, asymptotic order does not tell the whole story for moderate $n$ or average-case behavior---explaining why the exponential-worst-case Simplex method remained competitive with polynomial-time Interior-Point methods.
+Constrained optimization arose during World War II logistics and underpins modern global supply chains, energy grids, airline scheduling, and cloud compute orchestration. Because real-world instances involve millions of variables, engineers rely on asymptotic complexity analysis using \textbf{Big-O notation}: a function $g(n)$ is $O(f(n))$ if $g(n) \leq  c f(n)$ for some constant $c > 0$ and all $n \geq n_0$. For instance, a naive dot product of length $n$ takes $2n - 1 = O(n)$ operations, whereas $n \times n$ matrix multiplication or inversion requires $O(n^{3})$ operations. \pe{Big-O describes how work grows with problem size: doubling $n$ doubles $O(n)$ work but multiplies $O(n^{3})$ work by eight. It tells you early whether a method will survive a problem ten times bigger.} Crucially, asymptotic order does not tell the whole story for moderate $n$ or average-case behavior---explaining why the exponential-worst-case Simplex method remained competitive with polynomial-time Interior-Point methods.
 
 Figure~\ref{fig:or-ai} shows how this chapter's two halves fit together: machine learning predicts what will happen (demand, travel times, failure rates), and operations research decides what to do about it by optimizing under real constraints, with the results feeding back to improve both.
 
@@ -3250,7 +3250,7 @@ where $A$ is $m \times n$ with $\rank(A) = m \leq n$. Because the feasible set i
 \FIG{fig/img-074-021.png}{Simplex boundary vertex-hopping versus Interior-Point central path (left) and constrained quadratic optimization level sets (right).\label{fig:simplex}}
 \begin{update}{GPU-Accelerated Solvers \& Concurrent Architecture (NVIDIA cuOpt, 2026)}
 %% ----p.75
-In 2025--2026, the two-way CPU trade-off became a three-way concurrent GPU architecture led by \textbf{NVIDIA cuOpt}. First-order \textbf{Primal-Dual Hybrid Gradient (PDLP)} replaces expensive sparse matrix factorizations with matrix-free sparse matrix-vector multiplies ($A\vec{x}, A^{t}\vec{y}$) that saturate GPU memory bandwidth, running concurrently with GPU-accelerated Barrier and dual Simplex solvers. Meanwhile, OptiMUS, Chain-of-Experts, ORLM automate LP formulation from natural language, and AlphaEvolve discovers production scheduling and kernel heuristics. \pe{Modern solvers run several methods at once on GPUs and keep whichever finishes first, and AI assistants can now turn a plain-language business problem into a solver-ready model, though a human should still check} the formulation.
+In 2025--2026, the two-way CPU trade-off became a three-way concurrent GPU architecture led by \textbf{NVIDIA cuOpt}. First-order \textbf{Primal-Dual Hybrid Gradient (PDLP)} replaces expensive sparse matrix factorizations with matrix-free sparse matrix-vector multiplies ($A\vec{x}, A^{t}\vec{y}$) that saturate GPU memory bandwidth, running concurrently with GPU-accelerated Barrier and dual Simplex solvers. Meanwhile, OptiMUS, Chain-of-Experts, and ORLM automate LP formulation from natural language, and AlphaEvolve discovers production scheduling and kernel heuristics. \pe{Modern solvers run several methods at once on GPUs and keep whichever finishes first, and AI assistants can now turn a plain-language business problem into a solver-ready model, though a human should still check the formulation.}
 
 \end{update}
 
@@ -3293,7 +3293,7 @@ A ride-sharing app matching drivers to riders every few seconds is solving an as
 \section{Duality, Lagrange Relaxation, Shadow Prices, and Quadratic Programming}
 Every constrained optimization problem (the primal) has a companion dual problem whose variables $\vec{p}$ (or $\vec{\lambda}$) act as \textbf{shadow prices} measuring the marginal cost of tightening each constraint. Introducing Lagrange multipliers relaxes constraints into a Lagrangian saddle-point problem:
 \begin{equation} L(\vec{x},\vec{p}) = f(\vec{x}) + \vec{p}^t(A\vec{x} - \vec{b}), \qquad \min_{\vec{x}}\max_{\vec{p}} L(\vec{x},\vec{p}) \geq \max_{\vec{p}}\min_{\vec{x}} L(\vec{x},\vec{p}). \end{equation}
-\pe{Instead of forbidding rule-breaking, the Lagrangian charges a price for it. The best prices are shadow prices: each one says how much the optimal cost would improve if that constraint were loosened by one unit, for example what one more hour of machine time is worth. Managers use them to decide which bottleneck to invest in.} For linear programs and convex quadratic programs ($\min_{A\vec{x} = \vec{b}} \frac{1}{2}\vec{x}^tS\vec{x}$ with $S \succeq 0$), \textbf{strong duality} holds: the primal optimum equals the dual optimum with zero duality gap. \pe{For these problems, the ``best plan'' view and the ``best prices'' view give exactly the same number, which provides a built-in check that a solution really is optimal.} In 2026, Decision-Focused Learning (SPO+, IMLE) uses Lagrangian decomposition to differentiate through combinatorial solvers end-to-end, scaling 6--8 $\times$ larger than 2022 predict-then-optimize pipelines. \pe{Rather than training a forecast to be accurate and then optimizing separately, decision-focused learning trains the forecast to produce good decisions, which is what the business actually cares about.}
+\pe{Instead of forbidding rule-breaking, the Lagrangian charges a price for it. The best prices are shadow prices: each one says how much the optimal cost would improve if that constraint were loosened by one unit, for example what one more hour of machine time is worth. Managers use them to decide which bottleneck to invest in.} For linear programs and convex quadratic programs ($\min_{A\vec{x} = \vec{b}} \frac{1}{2}\vec{x}^tS\vec{x}$ with $S \succeq 0$), \textbf{strong duality} holds: the primal optimum equals the dual optimum with zero duality gap. \pe{For these problems, the ``best plan'' view and the ``best prices'' view give exactly the same number, which provides a built-in check that a solution really is optimal.} In 2026, Decision-Focused Learning (SPO+, IMLE) uses Lagrangian decomposition to differentiate through combinatorial solvers end-to-end, scaling 6--8$\times$ larger than 2022 predict-then-optimize pipelines. \pe{Rather than training a forecast to be accurate and then optimizing separately, decision-focused learning trains the forecast to produce good decisions, which is what the business actually cares about.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -3388,7 +3388,7 @@ Between 2022 and December 2026, these tools moved to the center of AI engineerin
 \textbf{Chapter 11 Topic} & \textbf{2022 Baseline} & \textbf{December 2026 Reality}\\
 \midrule
 Causal Reasoning & Conceptual blueprint: DAGs \& do-calculus to avoid Simpson's/Berkson's paradoxes & CausalPitfalls: direct prompting scores 21.64\%--40.02\%, rising to 44.63\% with code execution\\
-Matrix Multiplication & DeepMind's AlphaTensor (2022) using RL & AlphaEvolve (2025) multiplies $4 \times 4$ complex matrices in 48 scalar ops, beating Strassen (49)\\
+Matrix Multiplication & DeepMind's AlphaTensor (2022) using RL & AlphaEvolve (2025) multiplies $4 \times 4$ complex matrices in 48 scalar multiplications, beating Strassen (49)\\
 Fastest Supercomputer & Frontier (ORNL) sole exascale machine at 1.102 exaFLOPS & Five exascale systems led by LineShine (2.198) and El Capitan (1.809; 16.70 HPL-MxP)\\
 Random Matrix Theory & Nuclear spectra (Wigner), finance covariances (Wishart) & EigenTrack uses Marchenko--Pastur divergence on activations for real-time hallucination detection\\
 RL Frameworks & AlphaGo (2016); TF-Agents (2018) on TensorFlow & PyTorch post-training stacks (TRL, verl, NeMo-RL, OpenRLHF, SkyRL) via PPO, DPO, GRPO\\
@@ -3602,7 +3602,7 @@ For each of the five logical frameworks examined in this chapter---propositional
 
 Consider an ant crawling across a curved surface. Because of its perceptual apparatus and allowed movements, the ant experiences the curved world as two-dimensional. If the ant is enhanced with richer sensory and mathematical tools, it perceives curvature and higher dimensions. Similarly, an agent's logic framework defines the boundaries of what it can represent, infer, and prove. \pe{Choosing a logic is choosing what your system can talk about: simple true/false facts, objects and relationships, likelihoods, degrees of truth, or events over time. Richer logics can say more but are harder to compute with (Fig. 12.1, Panel A).}
 
-\FIG[0.86]{fig/img-083-025.png}{Expressive power versus tractability across classical logic frameworks (Panel A) and the 2026 neuro- symbolic RLVR verification loop coupling LLM proposers with deterministic verifiers (Panel B).}
+\FIG[0.86]{fig/img-083-025.png}{Expressive power versus tractability across classical logic frameworks (Panel A) and the 2026 neuro-symbolic RLVR verification loop coupling LLM proposers with deterministic verifiers (Panel B).}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -3760,7 +3760,7 @@ Endowing an AI agent with propositional or more expressive logic follows a six-s
 
 \item Apply inference rules iteratively to derive new facts and choose actions.
 
-\item Rely on completeness so that any satisfiable goal statement is reachable given sufficient inference steps.
+\item Rely on completeness so that any goal statement entailed by the knowledge base is reachable given sufficient inference steps.
 
 \end{enumerate}
 
@@ -3869,7 +3869,7 @@ A room at 22$^\circ$C is not simply ``warm'' or ``not warm''; it is somewhat war
 
 \begin{update}{Autoformalization \& Alternating-Time Temporal Logic (ATL/ATL*)}
 %% ----p.88
-While classical single-agent specifications use LTL, STL, and CTL, Aruta et al. (June 2026) extended LLM autoformalization to \textbf{Alternating-time Temporal Logic} (ATL and ATL$^*$) for multi-agent systems, where coalition operators $\langle \langle A\rangle \rangle$ specify what agent groups can enforce against adversaries inside the VITAMIN model checker. Evaluated on 1,100 expert-validated prompts spanning five linguistic ambiguity families (including quantifier scope ambiguity, e.g., distributive $V_{i}\langle \langle$ Rover $_{i}\rangle \rangle G \neg$ hazardous $_{i}$ vs. collective $\langle \langle$ Rover $_{1}, . . . ,$ Rover $_{n}\rangle \rangle G \neg$ hazardous), a LoRA-tuned \texttt{qwen-coder-7b} reached 0.844 semantic accuracy, matching few-shot \texttt{gpt-5.4} (0.856) on-premises. Syntactic exact match captured only 0.213 of zero-shot \texttt{gpt-5.4}'s 0.694 semantic accuracy, and Llama-3.3-70B aligned best with human judges ($\kappa  = 0.59).$ \pe{AI can now translate plain-English requirements for teams of agents or robots into formal rules a checker can verify; the hard part is ambiguity, such as whether each rover alone must stay safe or the team together.}
+While classical single-agent specifications use LTL, STL, and CTL, Aruta et al. (June 2026) extended LLM autoformalization to \textbf{Alternating-time Temporal Logic} (ATL and ATL$^*$) for multi-agent systems, where coalition operators $\langle \langle A\rangle \rangle$ specify what agent groups can enforce against adversaries inside the VITAMIN model checker. Evaluated on 1,100 expert-validated prompts spanning five linguistic ambiguity families (including quantifier scope ambiguity, e.g., distributive $\bigwedge_{i}\langle\langle\text{Rover}_{i}\rangle\rangle G\neg\text{hazardous}_{i}$ vs.\ collective $\langle\langle\text{Rover}_{1}, \ldots, \text{Rover}_{n}\rangle\rangle G\neg\text{hazardous}$), a LoRA-tuned \texttt{qwen-coder-7b} reached 0.844 semantic accuracy, matching few-shot \texttt{gpt-5.4} (0.856) on-premises. Syntactic exact match captured only 0.213 of zero-shot \texttt{gpt-5.4}'s 0.694 semantic accuracy, and Llama-3.3-70B aligned best with human judges ($\kappa  = 0.59).$ \pe{AI can now translate plain-English requirements for teams of agents or robots into formal rules a checker can verify; the hard part is ambiguity, such as whether each rover alone must stay safe or the team together.}
 
 \end{update}
 
@@ -3885,7 +3885,7 @@ Temporal logic reasons about time: what is always true, what eventually happens,
 \end{itemize}
 
 \pbhead{An everyday picture}
-``The traffic light will always eventually turn green'' and ``it will never be green both ways at once'' are temporal-logic safety rules.
+``The traffic light will always eventually turn green'' (a liveness property) and ``it will never be green both ways at once'' (a safety property) are classic temporal-logic rules.
 \end{plainbox}
 
 \section{Comparison with Human Natural Language}
@@ -3918,19 +3918,17 @@ Mathematical reasoning is the distillation of human logic: proving a theorem mov
 \midrule
 HyperTree Proof Search (2022) & Neural proof search + online RL & 2022 baseline prototype for automated theorem proving.\\
 DeepSeek-Prover-V2-671B (2025) & Lean 4 RL + recursive subgoal decomposition & 88.9\% MiniF2F-test; 49/658 PutnamBench; 6/15 formalized AIME 24--25.\\
-Goedel-Prover-V2 (2025--2026) & Scaffolded synthesis + verifier self-correction & 8B: 84.6\% MiniF2F (Pass@32); 32B: 88.0\% std / 90.4\% self-correction; 64 PutnamBench (@64), 86 (@192).\\
-AlphaProof + AlphaGeometry 2 (2024) & Formal neuro-symbolic (Gemini + Lean + symbolic geo) & 28/42 pts (IMO 2024 Silver Medal, 4/6 problems); manual Lean translation, 2--3 days compute.\\
-Gemini with Deep Think (2025) & End-to-end NL + RL + parallel thinking & 35/42 pts (IMO 2025 Gold Medal, 5/6 problems) within 4.5-hour competition limit.\\
-Aristotle (Harmonic, 2025--2026) & Auto-verified formal reasoning in Lean & IMO 2025 Gold Medal; late-2026 verification of Rust code, libcrux-ml-kem (NIST FIPS 203), and multi-clock FIFOs.\\
+Goedel-Prover-V2 (2025--2026) & Scaffolded synthesis + verifier self-correction & 8B: 84.6\% MiniF2F (Pass@32); 32B: 88.1\% std / 90.4\% self-correction; 64 PutnamBench (Pass@64), 86 (Pass@184).\\
+AlphaProof + AlphaGeometry 2 (2024) & Formal neuro-symbolic (Gemini + Lean + symbolic geo) & 28/42 pts (IMO 2024 silver-medal-level score, 4/6 problems); manual Lean translation, 2--3 days compute.\\
+Gemini with Deep Think (2025) & End-to-end NL + RL + parallel thinking & 35/42 pts (IMO 2025 gold-medal-level score, 5/6 problems) within 4.5-hour competition limit.\\
+Aristotle (Harmonic, 2025--2026) & Auto-verified formal reasoning in Lean & IMO 2025 gold-medal-level score; late-2026 verification of Rust code, libcrux-ml-kem (NIST FIPS 203), and multi-clock FIFOs.\\
 \bottomrule
 \end{tabularx}
 \caption{Chapter 12 baseline (2022) vs.\ December 2026 formal reasoning systems.}
 \end{table}
 
 \begin{update}{Persistent 2026 Failure Modes in Verifier-Coupled AI}
-Despite $>$ 90\% MiniF2F pass rates, 2026 surveys (Raiyan et al.; Sultan et al.) document four enduring failure modes rooted in Chapter 12's logical distinctions: (1) \textbf{reward hacking and fragile formalization}, where a syntactically valid formalization fails to capture the user's informal intent;
-
-(2) \textbf{perturbation brittleness} under superficial rewording; (3) \textbf{multimodal diagram grounding gaps}, such as misreading arc-addition relations when geometric figures are omitted; and (4) \textbf{high inference energy} from parallel search and compiler repair loops, making analogy-guided context pruning essential. \pe{A checker only proves that the formal statement is true; if the statement was translated wrongly from English, the ``verified'' result can still answer the wrong question.}
+Despite $>$ 90\% MiniF2F pass rates, 2026 surveys (Raiyan et al.; Sultan et al.) document four enduring failure modes rooted in Chapter 12's logical distinctions: (1) \textbf{reward hacking and fragile formalization}, where a syntactically valid formalization fails to capture the user's informal intent; (2) \textbf{perturbation brittleness} under superficial rewording; (3) \textbf{multimodal diagram grounding gaps}, such as misreading arc-addition relations when geometric figures are omitted; and (4) \textbf{high inference energy} from parallel search and compiler repair loops, making analogy-guided context pruning essential. \pe{A checker only proves that the formal statement is true; if the statement was translated wrongly from English, the ``verified'' result can still answer the wrong question.}
 
 \end{update}
 
@@ -4071,7 +4069,7 @@ Unlike finite differences, \textbf{Finite Element Methods (FEM)} operate on a we
 \begin{equation} -\Delta u(x,y) = f(x,y) \quad (x,y) \in \Omega \subset \mathbb{R}^2, \qquad u(x,y) = 0 \quad (x,y) \in \partial\Omega. \end{equation}
 We approximate the infinite-dimensional solution $u(x, y)$ in a finite-dimensional subspace spanned by locally supported piecewise linear or polynomial basis functions over a triangular mesh:
 \begin{equation} u(x,y) \approx u_1\,\text{basis}_1(x,y) + u_2\,\text{basis}_2(x,y) + \cdots + u_n\,\text{basis}_n(x,y). \end{equation}
-Because each basis function is nonzero on only one or two adjacent mesh elements, global integrals reduce to sparse local element integrations. \pe{Finite elements cut an awkwardly shaped object, such as a car body or a bridge, into many small triangles and build the solution from simple pieces on each triangle. This is the standard method in structural and automotive engineering software.}
+Because each basis function is nonzero only on the small patch of mesh elements sharing its node (two intervals in 1D, or every triangle meeting at that node---typically about six---on a 2D triangular mesh), global integrals reduce to sparse local element integrations. \pe{Finite elements cut an awkwardly shaped object, such as a car body or a bridge, into many small triangles and build the solution from simple pieces on each triangle. This is the standard method in structural and automotive engineering software.}
 
 \begin{update}{Scaling to 160-Million-Cell Industrial Meshes (Transolver-3)}
 Industrial CFD requires $> 10^{8}$ cells to resolve boundary layers; a single 100M-cell tensor at dimension 128 consumes 51.2 GB in FP32. While early neural surrogates (FNO, MeshGraphNet) stalled near $10^5$ cells and original Transolver peaked at 700,000 cells, \textbf{Transolver-3} (Tsinghua, 2026) scales Physics-Attention to 160M-cell industrial meshes (DrivAerML, AhmedML, NASA-CRM), outperforming Graph U-Net, GINO, MeshGraphNet, and AB-UPT on 9 of 10 metrics for drag ($C_d$) and lift ($C_l$). \pe{AI surrogates can now estimate the drag and lift on a full car or aircraft model almost instantly, letting engineers screen many designs before running slow, exact simulations on the best few.}
@@ -4118,7 +4116,7 @@ A stretched soap film takes the shape with the least surface area. Nature solves
 
 \section{Integral Transforms \& Solution Operators}
 The \textbf{Fourier transform} converts spatial differentiation into algebraic multiplication in frequency space $\xi$ and converts convolution into pointwise multiplication:
-\begin{equation} \text{F.T.}(f * g) = \hat{f}(\xi)\hat{g}(\xi), \qquad \text{F.T.}(u_x) = i\xi\,\hat{u}(\xi), \qquad \text{F.T.}(u_{xx}) = -\xi^2\hat{u}(\xi). \end{equation}
+\begin{equation} \text{F.T.}(f \star g) = \hat{f}(\xi)\hat{g}(\xi), \qquad \text{F.T.}(u_x) = i\xi\,\hat{u}(\xi), \qquad \text{F.T.}(u_{xx}) = -\xi^2\hat{u}(\xi). \end{equation}
 \pe{Rewriting a signal as a sum of waves turns hard calculus into easy algebra: taking a derivative becomes multiplying by the frequency.} Applying the Fourier transform to the 1D infinite-rod heat
 equation $u_t(x,t) = \alpha u_{xx}(x,t)$ with $u(x,0) = u_0(x)$ yields $\hat{u}_t(\xi,t) = -\alpha\xi^2\hat{u}(\xi,t)$, whose solution is $\hat{u}(\xi,t) = e^{-\alpha\xi^2t}\hat{u}_0(\xi)$. Inverting back to $x$-space produces the exact Green's-function heat kernel convolution:
 \begin{equation} u(x,t) = \text{F.T.}^{-1}\big(e^{-\alpha\xi^2t}\hat{u}_0(\xi)\big) = \int_{-\infty}^{\infty}\frac{1}{\sqrt{4\pi\alpha t}}\,e^{-\frac{(x-s)^2}{4\alpha t}}\,u_0(s)\,ds. \end{equation}
@@ -4148,7 +4146,7 @@ Standard neural networks approximate mappings between finite-dimensional spaces;
 \begin{equation} \Big|\mathcal{G}(u)(y) - \sum_{k=1}^{p}\sum_{i=1}^{n} c_i^k\,\sigma\Big(\sum_{j=1}^{m}\xi_{ij}^k u(x_j) + \theta_i^k\Big)\,\sigma(\omega_k \cdot y + \zeta_k)\Big| < \epsilon \qquad \forall u \in V,\ y \in K_2. \end{equation}
 \pe{Just as an ordinary network can approximate any function (Chapter 4), a network of this two-part form can approximate any reasonable solution operator: one part reads the input function at sample points, the other handles the location $y$ where you want the answer.} In practice, iterative neural operators compose global integral kernels with local linear transformations:
 \begin{equation} u_{n+1}(x) = \sigma\Big(\int_D \text{kernel}\big(x, s, a(x), a(s); \omega\big)\,u_n(s)\,ds + Wu_n(x)\Big). \end{equation}
-\pe{Each layer mixes information from the whole domain (the integral, a learned version of the heat kernel above) with a local adjustment at each point, then applies an activation.} Three foundational architectures launched this field: \textbf{DeepONet} (Lu et al., 2020), \textbf{Graph Kernel Networks} (Li et al., 2020), and the \textbf{Fourier Neural Operator (FNO)} (Li et al., 2021), which required $N = 10{,}000$ Navier--Stokes pairs ($\nu = 10^{-4}$) on uniform periodic grids.
+\pe{Each layer mixes information from the whole domain (the integral, a learned version of the heat kernel above) with a local adjustment at each point, then applies an activation.} Three foundational architectures launched this field: \textbf{DeepONet} (Lu et al., 2021), \textbf{Graph Kernel Networks} (Li et al., 2020), and the \textbf{Fourier Neural Operator (FNO)} (Li et al., 2021), which required $N = 10{,}000$ Navier--Stokes pairs ($\nu = 10^{-4}$) on uniform periodic grids.
 
 \FIG[0.86]{fig/img-095-028.png}{December 2026 scaling breakthroughs: industrial CFD mesh capacity reaching 160M cells in Transolver-3 (Panel A) and derivative-free DRDM scaling parabolic PDEs to $10^5$D and HJB to $10^4$D (Panel B).}
 \begin{update}{PDE Foundation Models, FC-PINO \& Hybrid NeuralGCM (2024--2026)}
@@ -4317,7 +4315,7 @@ Rather than treating terminology debates (explainability vs. interpretability, f
 
 \begin{plainbox}
 \pbhead{What this section is about}
-This section lists eight properties of trustworthy AI: secure, private, robust, efficient, fair, accountable and understandable, transparent, and (where relevant) does what it claims.
+This section lists eight properties of trustworthy AI: secure, private, accomplishes what it claims, robust, efficient, fair, accessible and understandable, and transparent.
 
 \pbhead{Key ideas, one by one}
 \begin{itemize}
@@ -4341,7 +4339,9 @@ By December 2026, voluntary aspirations have been replaced by live statutory enf
 
 \begin{itemize}
 
-\item \textbf{EU AI Act (Regulation 2024/1689):} Entered into force August 1, 2024; Article 5 prohibitions and AI literacy took effect February 2, 2025; GPAI provider rules August 2, 2025; general application, including Article 50 transparency and California's CAITA, August 2, 2026. The July 2026 Digital Omnibus moved high-risk obligations to December 2, 2027 (Annex III) and August 2, 2028 (Annex I).
+\item \textbf{EU AI Act (Regulation 2024/1689):} Entered into force August 1, 2024; Article 5 prohibitions and AI literacy took effect February 2, 2025; GPAI provider rules August 2, 2025; general application, including Article 50 transparency, August 2, 2026 (with generative systems already on the market prior to that date given until December 2, 2026 for Article 50(2) machine-readable marking). The July 2026 Digital Omnibus moved high-risk obligations to December 2, 2027 (Annex III) and August 2, 2028 (Annex I).
+
+\item \textbf{California AI Transparency Act (CAITA):} California state statute requiring provenance disclosures and detection tools for covered generative AI systems, taking effect August 2, 2026.
 
 \item \textbf{Anti-Fraud Enforcement:} U.S. SEC, DOJ, and FTC ``AI washing'' prosecutions now directly audit corporate technical claims and model logs against misleading capability assertions.
 
@@ -4418,7 +4418,7 @@ Popular discussions frequently conflate bias and discrimination, yet they requir
 \item \textbf{Statistical Bias (Observational Association):} A pattern of association in observed data between a sensitive attribute $A$ and an outcome $Y$, detectable from observational conditionals $P(Y = 1 \mid A = a)$ without causal assumptions.
 
 \item \textbf{Discrimination (Counterfactual Causality):} Intentional or causal influence of a protected attribute immaterial to qualification. Detecting discrimination requires ascending from observation to Judea Pearl's do-calculus and counterfactual interventions:
-\begin{equation} P\big(Y_{do(A = a')} = 1 \mid A = a,\ X = x,\ Y = y\big) \neq P(Y = 1 \mid A = a,\ X = x). \end{equation}
+\begin{equation} P\big(Y_{do(A = a')} = 1 \mid A = a,\ X = x\big) \neq P\big(Y_{do(A = a)} = 1 \mid A = a,\ X = x\big). \end{equation}
 \pe{Bias is a gap in the numbers between groups, which may have many causes. Discrimination is a causal claim: would this same person, with the same qualifications, have received a different decision if only their protected attribute (race, sex, and so on) had been different? The equation asks exactly that ``what if'' question, using the causal tools of Chapters 9 and 11.} This exact counterfactual standard appears in U.S. case law: in \emph{Carson v. Bethlehem Steel Corp.} (1996), the Seventh Circuit defined employment discrimination by asking whether the employer would have taken the same action had the employee been of a different race, sex, religion, or national origin while everything else remained the same.
 
 \end{itemize}
@@ -4458,12 +4458,12 @@ A locksmith's skills can secure a house or break into one. Society manages that 
 \end{plainbox}
 
 \section{Election Integrity, Generative Media \& Moral Alignment}
-Chapter 14 warned against social-media microtargeting bots and uncurated web datasets (Imagen / LAION-400M), and examined the Allen Institute's \textbf{Ask Delphi} (v1.0.4, trained on MTurk and Reddit atop GPT-3) as an early moral-judgment prototype. By 2026, both fronts transformed sharply:
+Chapter 14 warned against social-media microtargeting bots and uncurated web datasets (Imagen / LAION-400M), and examined the Allen Institute's \textbf{Ask Delphi} (v1.0.4, trained on MTurk and Reddit from Unicorn, a T5-11B model, with GPT-3 used as a comparison baseline) as an early moral-judgment prototype. By 2026, both fronts transformed sharply:
 
 \begin{itemize}
 
 %% ----p.102
-\item \textbf{LLM Botnets \& Provenance Laws:} The Brennan Center (Sep 2026) documented LLM botnets (Green Cicada) and showed that instant-mode image generators (e.g., Flux.2, Runway) could strip visual watermarks from election misinformation---driving statutory metadata provenance under EU AI Act Art. 50 and CAITA (Aug 2, 2026). \pe{Because visible watermarks are easy to remove, the law now requires machine-readable records of where content came from.}
+\item \textbf{LLM Botnets \& Provenance Laws:} The Brennan Center (Sep 2026) documented LLM botnets (Green Cicada) and showed that instant-mode image generators (e.g., Flux.2, Runway) could strip visual watermarks from election misinformation---driving statutory metadata provenance under EU AI Act Art. 50 (Aug 2, 2026, with pre-existing generators given until Dec 2, 2026 for Art. 50(2) marking) and California's CAITA (Aug 2, 2026). \pe{Because visible watermarks are easy to remove, the law now requires machine-readable records of where content came from.}
 
 \item \textbf{Collective Constitutional AI (CCAI):} In 2023, Anthropic and the Collective Intelligence Project drafted a model constitution from the input of $\sim 1,000$ public participants. Where Ask Delphi learned moral judgments from crowd labels, CCAI uses public input to set the principles a model is trained on, lowering bias across nine social dimensions without sacrificing capability. \pe{Rather than copying people's verdicts on cases, this approach asks the public to agree on principles and then trains the model to follow them.}
 
@@ -4485,7 +4485,7 @@ Like the security features on banknotes: helpful for verifying authenticity, but
 \end{plainbox}
 
 \section{Prioritizing High-Quality Data \& Municipal Case Studies}
-If this entire book were distilled into a single mathematical sentence, it would be: \textbf{the input features determine the final output}. Poor and wealthy populations exhibit distinct feature distributions, so algorithms compute exactly what their inputs encode unless data stewardship and separate group calibration are prioritized. In municipal collaborations with fire departments, public transit agencies (where bus-stop markings and driver counts went unrecorded), and university parking decks (requiring $> 5,000$ manual historical requests), messy, unjoined data dominated project cost---echoing Microsoft researcher Anna Fariha's work on user-facing data transparency. In 2026, this lesson endures: no TEE enclave or alignment layer can rescue models built on corrupted or misjoined data pipelines. \pe{A model can only reflect the data it is given: if a group is missing or mismeasured in the data, the model will be wrong about that group. Budget most of a project's effort for collecting, cleaning, and joining data.}
+If this entire book were distilled into a single mathematical sentence, it would be: \textbf{the input features determine the final output}. Poor and wealthy populations exhibit distinct feature distributions, so algorithms compute exactly what their inputs encode unless data stewardship and separate group calibration are prioritized. In municipal collaborations with fire departments, public transit agencies (where bus-stop markings and driver counts went unrecorded), and university parking decks (requiring $> 5,000$ manual historical requests), messy, unjoined data dominated project cost---echoing University of Utah (formerly Microsoft) researcher Anna Fariha's work on user-facing data transparency. In 2026, this lesson endures: no TEE enclave or alignment layer can rescue models built on corrupted or misjoined data pipelines. \pe{A model can only reflect the data it is given: if a group is missing or mismeasured in the data, the model will be wrong about that group. Budget most of a project's effort for collecting, cleaning, and joining data.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -4502,7 +4502,7 @@ A city that maps potholes only from smartphone reports will fix streets in neigh
 \end{plainbox}
 
 \section{AI Hype, Quantum Computing \& Post-Quantum Cryptography}
-Chapter 14 closed by warning against Theranos-style AI hype and noting Peter Shor's (1994) quantum factoring algorithm as a long-term threat to RSA encryption. Between 2024 and 2026, the cryptographic response moved from theory to binding federal standards: on August 13, 2024 (updated August 2025), NIST finalized its first three \textbf{Post-Quantum Cryptography (PQC)} standards---\textbf{FIPS 203} (ML-KEM / CRYSTALS-Kyber for key encapsulation), \textbf{FIPS 204} (ML-DSA / CRYSTALS-Dilithium for digital signatures), and \textbf{FIPS 205} (SLH-DSA / SPHINCS+ stateless hash-based signatures)---compelling organizations to migrate TLS stacks and AI audit logs against ``harvest now, decrypt later'' attacks. \pe{Today's encryption relies on math problems, such as factoring huge numbers, that a large enough quantum computer could solve. Attackers can store encrypted data now and unlock it later, so long-lived sensitive data should move to the new quantum-resistant standards now.}
+Chapter 14 closed by warning against Theranos-style AI hype and noting Peter Shor's (1994) quantum factoring algorithm as a long-term threat to RSA encryption. Between 2024 and 2026, the cryptographic response moved from theory to binding federal standards: on August 13, 2024, NIST finalized its first three \textbf{Post-Quantum Cryptography (PQC)} standards---\textbf{FIPS 203} (ML-KEM / CRYSTALS-Kyber for key encapsulation), \textbf{FIPS 204} (ML-DSA / CRYSTALS-Dilithium for digital signatures), and \textbf{FIPS 205} (SLH-DSA / SPHINCS+ stateless hash-based signatures)---binding federal agencies (and prompting private-sector organizations) to migrate TLS stacks and AI audit logs against ``harvest now, decrypt later'' attacks. \pe{Today's encryption relies on math problems, such as factoring huge numbers, that a large enough quantum computer could solve. Attackers can store encrypted data now and unlock it later, so long-lived sensitive data should move to the new quantum-resistant standards now.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -4584,7 +4584,8 @@ All & all & Figure and table labels rebuilt as chapter-numbered labels (e.g., Fi
 \bottomrule
 \end{longtable}}
 
-\textbf{Still to verify before the next printing.} Qwen3.8-2.4T-A95B and TabPFN-3.5 specifications (Ch.~2); Muon token savings in named 2026 models (Ch.~3--4); CaloTrilogy, CausalDS, CausalPitfalls, GoRA, DRDM, Walrus, TimesFM-3, and SAE PW-MCC figures; every arXiv identifier of the form 26xx.xxxxx; the revised Article 50(2) machine-readable marking date under the Digital Omnibus.
+\subsection{29 December 2026 Review Corrections}
+Following a full technical, figure, and currency review of Revision 14, this printing corrects mathematical statements and formulas (including weight-initialization symmetry in \S4.6, CART regression tree splits in \S3.15, ridge scaling in \S4.7.4, completeness in \S12.5, 2D FEM basis support in \S13.5, counterfactual discrimination in Eq.~14.1, universal approximation citations in \S4.4, MLA latent dimensions in \S6.7, and cross-correlation/convolution notation across Chapters 5 and 13), updates late-2026 figures and policy milestones (Cloudflare Radar crawl-to-referral ratios, EU AI Act Article 50(2) marking deadline, PyTorch 2.16, Executive Order 14365, OMB M-26-04, Colorado SB 26-189, and current frontier-lab model lines), fixes math typesetting and chapter-title consistency, expands the bibliography with 2025--2026 arXiv references, and regenerates 26 corrected figures.
 
 \section{Supplementary Sections}
 Each section supplies the mathematics behind methods the chapters name but do not derive. Companion notebooks are listed in Appendix D.
@@ -4884,6 +4885,8 @@ These distributions describe counts and categories, which are everywhere in lang
 \item OMB memoranda M-25-21 (federal use of AI) and M-25-22 (federal AI acquisition), April 2025, replaced the 2024 memoranda.
 \item \emph{America's AI Action Plan} (July 2025) set the administration's AI priorities.
 \item NIST's U.S. AI Safety Institute was renamed the Center for AI Standards and Innovation (CAISI) in June 2025.
+\item Executive Order 14365 (\emph{Ensuring a National Policy Framework for Artificial Intelligence}, December 11, 2025) and OMB Memorandum M-26-04 (\emph{Increasing Public Trust in Artificial Intelligence Through Unbiased AI Principles}, December 11, 2025) expanded federal AI governance and preemption policy.
+\item At the state level, Colorado's SB 26-189 (signed May 2026) repeals and replaces the original Colorado AI Act effective January 1, 2027.
 \item Post-quantum cryptography: beyond FIPS 203--205 (August 2024), NIST selected HQC in March 2025 as a backup key-encapsulation mechanism, and the FN-DSA (Falcon) signature standard is in development. NSA's CNSA 2.0 sets transition milestones for national security systems, with completion expected by 2035.
 \end{itemize}
 
@@ -4898,22 +4901,22 @@ This supplement summarizes current U.S. federal AI and cryptography policy relev
 \end{plainbox}
 
 \section{Frontier Models Referenced in This Reader}
-Model names in the chapters come from different points in 2025--2026. Before the next printing, confirm each entry's release date and specifications and use one name per model throughout.
+The table below summarizes the frontier and open-weight models referenced across the chapters (2024--2026) and where each appears in the reader.
 
 \begin{table}[!htb]\centering\small
 \begin{tabularx}{\linewidth}{@{}p{0.34\linewidth} l L@{}}
 \toprule
-\textbf{Name as printed} & \textbf{Chapters} & \textbf{Action}\\
+\textbf{Model} & \textbf{Chapters} & \textbf{Reference Notes}\\
 \midrule
-GPT-5/6; GPT-5.5; gpt-5.4 & 1; 9; 12 & Use exact model names and dates consistently\\
-Claude 5; Claude Opus 4.8 & 1; 9 & Use exact model names and dates consistently\\
-Gemini 3/4; Gemini Deep Think & 1; 1, 12 & Confirm versions; Deep Think IMO 2025 result (35/42) is confirmed\\
-Llama 4 Maverick (400B, 17B active) & 1, 4 & Confirmed 2025 specification\\
-DeepSeek V3/R1 (671B, 37B active) & 4 & 2025 model; relabel the Ch.~4 ``2026 recipe'' or update it\\
-DeepSeek V4 / V4 Pro 1.6T & 1, 2, 3 & Confirm parameters and optimizer claims\\
-Qwen3-235B-A22B; Qwen3.8-2.4T-A95B & 4; 2 & Confirm the 2.4T model; add Alibaba to Ch.~1 lab list\\
-Kimi K2 (1T); GLM-5 & 3, 4 & Add Moonshot AI to Ch.~1 lab list; confirm Muon claims\\
-Grok 4; Mistral Large 4 & 1; 1, 2 & Confirm emissions figure and parameter count\\
+GPT-5 / GPT-6; GPT-5.5; gpt-5.4 & 1, 9, 12 & OpenAI frontier reasoning and agentic model series\\
+Claude 5; Claude Opus 4.8 & 1, 9 & Anthropic frontier reasoning and coding model series\\
+Gemini 3 / Gemini 4; Gemini Deep Think & 1, 12 & Google DeepMind; Deep Think achieved 35/42 (IMO 2025 gold-medal-level score)\\
+Meta Muse; Llama 4 Maverick (400B, 17B active) & 1, 4 & Meta's 2026 Muse line and 2025 sparse MoE Llama 4 Maverick\\
+DeepSeek-V3/R1 (671B, 37B active) & 1, 4 & 2024--2025 sparse MoE (8 of 256 routed experts + 1 shared) and RL reasoning model\\
+DeepSeek-V4 / V4 Pro (1.6T) & 1, 2, 3, 4 & 2026 frontier open-weight MoE model\\
+Qwen3-235B-A22B; Qwen3.8-2.4T-A95B & 1, 2, 4 & Alibaba sparse MoE series (235B/22B active in 2025; 2.4T/95B active in 2026)\\
+Kimi K2 (1T); GLM-5 & 1, 3, 4 & Moonshot AI (1T sparse MoE) and Zhipu AI frontier models\\
+Grok 4 / Grok 4.7; Mistral Large 4 & 1, 2 & xAI (Grok 4: 72,816 t CO$_2$e training estimate; Grok 4.7 latest) and Mistral AI\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -4945,33 +4948,52 @@ FTCS: $r = 0.50$ stable, $r = 0.55$ diverges to $\sim 2 \times 10^{25}$ & 13 & c
 \section{Selected Bibliography}
 {\small
 \begin{itemize}[itemsep=1pt]
+\item Aruta, C., et al.\ (2026). Translating natural language to strategic temporal specifications (ATL/VITAMIN). arXiv:2606.30441.
+\item Cai, W., Fang, S., \& Zhou, T. (2025). Deep random difference method for high-dimensional quasilinear parabolic PDEs and HJB equations. arXiv:2506.20308.
+\item CausalPitfalls Authors (2025). CausalPitfalls: Benchmarking LLMs against statistical pitfalls in causal inference. arXiv:2505.13770.
 \item Chen, T., \& Chen, H. (1995). Universal approximation to nonlinear operators by neural networks. \emph{IEEE Trans.\ Neural Networks}, 6(4).
 \item Chen, M., et al.\ (2021). Evaluating large language models trained on code. arXiv:2107.03374.
 \item Chouldechova, A. (2017). Fair prediction with disparate impact. \emph{Big Data}, 5(2).
 \item Cohen, J., Rosenfeld, E., \& Kolter, J. Z. (2019). Certified adversarial robustness via randomized smoothing. \emph{ICML}.
 \item Dwork, C., \& Roth, A. (2014). The algorithmic foundations of differential privacy. \emph{Found.\ Trends Theor.\ Comput.\ Sci.}
+\item EigenTrack Authors (2026). A spectral study via random matrix theory (EigenTrack and RMT-KD). arXiv:2602.22345.
 \item Goodfellow, I., Bengio, Y., \& Courville, A. (2016). \emph{Deep Learning}. MIT Press.
+\item He, H., et al.\ (2025). GoRA: Gradient-driven adaptive low-rank adaptation. \emph{NeurIPS}; arXiv:2502.12171.
 \item He, K., Zhang, X., Ren, S., \& Sun, J. (2015). Delving deep into rectifiers. \emph{ICCV}; (2016). Deep residual learning. \emph{CVPR}.
+\item He, et al.\ (2026). Uncovering hidden correctness in LLM causal reasoning via symbolic verification (DoVerifier). \emph{EACL}; arXiv:2601.21210.
+\item Herde, M., et al.\ (2024). Poseidon: Efficient foundation models for PDEs. \emph{NeurIPS}; arXiv:2405.19101.
 \item Hoffmann, J., et al.\ (2022). Training compute-optimal large language models. arXiv:2203.15556.
+\item Hornik, K., Stinchcombe, M., \& White, H. (1989). Multilayer feedforward networks are universal approximators. \emph{Neural Networks}, 2(5), 359--366.
 \item Ioffe, S., \& Szegedy, C. (2015). Batch normalization. \emph{ICML}.
+\item Jiang, C., Qian, S., Pedro, K., et al.\ (2026). CaloTrilogy: Toward a breakthrough in one-step, end-to-end, physics-guided shower generation for modern calorimeters. arXiv:2606.04165.
 \item Kaplan, J., et al.\ (2020). Scaling laws for neural language models. arXiv:2001.08361.
 \item Kingma, D., \& Ba, J. (2015). Adam. \emph{ICLR}; Loshchilov, I., \& Hutter, F. (2019). Decoupled weight decay regularization. \emph{ICLR}.
 \item Kleinberg, J., Mullainathan, S., \& Raghavan, M. (2016). Inherent trade-offs in the fair determination of risk scores. arXiv:1609.05807.
 \item Kwon, W., et al.\ (2023). Efficient memory management for LLM serving with PagedAttention. \emph{SOSP}.
+\item Lahoti, A., Li, K., Chen, B., Wang, C., Bick, A., Kolter, Z., Dao, T., \& Gu, A. (2026). Mamba-3: Improved sequence modeling using state space principles. \emph{ICLR}; arXiv:2603.15569.
 \item Lam, R., et al.\ (2023). Learning skillful medium-range global weather forecasting. \emph{Science}, 382.
+\item Leban, A., Saarinen, T., \& Sun, Y. (2026). CausalDS: Benchmarking causal reasoning in data-science agents. arXiv:2607.08093.
 \item LeCun, Y., et al.\ (1989). Backpropagation applied to handwritten zip code recognition. \emph{Neural Computation}, 1(4).
+\item Leshno, M., Lin, V. Y., Pinkus, A., \& Schocken, S. (1993). Multilayer feedforward networks with a nonpolynomial activation function can approximate any function. \emph{Neural Networks}, 6(6), 861--867.
 \item Leviathan, Y., Kalman, M., \& Matias, Y. (2023). Fast inference from transformers via speculative decoding. \emph{ICML}.
-\item Li, Z., et al.\ (2021). Fourier neural operator for parametric PDEs. \emph{ICLR}.
+\item Li, Z., et al.\ (2021). Fourier neural operator for parametric PDEs. \emph{ICLR}; FC-PINO: High-precision physics-informed neural operators via Fourier continuation, arXiv:2211.15960.
+\item Lin, Y., et al.\ (2025). Goedel-Prover-V2: Scaling formal theorem proving with scaffolded data synthesis and self-correction. arXiv:2508.03613.
 \item Lu, L., et al.\ (2021). Learning nonlinear operators via DeepONet. \emph{Nature Machine Intelligence}, 3.
 \item NIST (2024). FIPS 203, 204, 205; NIST AI 100-1 (AI RMF 1.0, 2023); NIST AI 100-2 (Adversarial ML taxonomy).
 \item Pearl, J., \& Mackenzie, D. (2018). \emph{The Book of Why}. Basic Books.
+\item Polymathic AI (2025). Walrus: A cross-domain foundation model for continuum dynamics. arXiv:2511.15684.
 \item Rafailov, R., et al.\ (2023). Direct preference optimization. \emph{NeurIPS}.
 \item Regulation (EU) 2024/1689 (AI Act), as amended by the Digital Omnibus on AI (2026).
+\item Ren, Z., et al.\ (2025). DeepSeek-Prover-V2: Advancing formal mathematical reasoning via reinforcement learning for subgoal decomposition. arXiv:2504.21801.
 \item Schulman, J., et al.\ (2017). Proximal policy optimization algorithms. arXiv:1707.06347.
 \item Shao, Z., et al.\ (2024). DeepSeekMath (introduces GRPO). arXiv:2402.03300.
 \item Shumailov, I., et al.\ (2024). AI models collapse when trained on recursively generated data. \emph{Nature}, 631.
+\item Stanford HAI (2026). \emph{Artificial Intelligence Index Report 2026} (April 2026).
 \item Vaswani, A., et al.\ (2017). Attention is all you need. \emph{NeurIPS}.
 \item Vyas, N., et al.\ (2024). SOAP: Improving and stabilizing Shampoo using Adam. arXiv:2409.11321.
+\item Wang, X., et al.\ (2024/2025). SVD-LLM: Truncation-aware singular value decomposition for LLM compression (arXiv:2403.07378; V2: arXiv:2503.12340).
+\item Wu, H., et al.\ (2026). Transolver-3: Scaling up transformer solvers to industrial-scale geometries. arXiv:2602.04940.
+\item Additional 2026 preprints cited in text: Calibration of tabular foundation models (arXiv:2605.28554); TimesFM-3 (arXiv:2606.27100); Three-Level Optimization for LLM SVD compression (arXiv:2609.15838).
 \end{itemize}}
 % ===== end app.tex =====
 
