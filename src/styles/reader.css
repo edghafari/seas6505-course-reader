@@ -2141,6 +2141,10 @@ em {
   }
 }
 
+.print-only-video-link {
+  display: none;
+}
+
 /* ---------- Print Stylesheet ---------- */
 @media print {
   .site-header,
@@ -2154,6 +2158,23 @@ em {
   .chapter-header-bar,
   .chapter-video-card {
     display: none !important;
+  }
+  .print-only-video-link {
+    display: block !important;
+    margin: 10pt 0 14pt !important;
+    padding: 7pt 10pt !important;
+    background: #F6F3EA !important;
+    border: 1px solid #033C5A !important;
+    border-left: 3pt solid #AA9868 !important;
+    border-radius: 4pt !important;
+    font-family: var(--font-sans) !important;
+    font-size: 9pt !important;
+    color: #033C5A !important;
+    break-inside: avoid !important;
+  }
+  .print-only-video-link a {
+    color: #0B5D6B !important;
+    text-decoration: underline !important;
   }
   .app-shell {
     display: block;

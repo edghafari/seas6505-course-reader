@@ -625,6 +625,9 @@ function buildChapterPage(ch, idx, chapters, assetHashes) {
 </nav>`;
 
   const videoCardHtml = buildChapterVideoCard(ch, video);
+  const printVideoHtml = video
+    ? `<div class="print-only-video-link"><strong>▶ Chapter ${ch.chapNum} Video (${escapeHtml(video.duration)}):</strong> ${escapeHtml(video.title)} — <a href="${escapeHtml(`https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`)}">https://youtu.be/${escapeHtml(video.id)}</a></div>`
+    : '';
 
   const mainHtml = `<article class="reader-article">
   <header class="chapter-header">
@@ -646,6 +649,7 @@ function buildChapterPage(ch, idx, chapters, assetHashes) {
   </header>
 
   ${videoCardHtml}
+  ${printVideoHtml}
 
   <div class="reader-body">
     ${ch.html}
