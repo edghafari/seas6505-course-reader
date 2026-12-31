@@ -4,10 +4,10 @@ Static web edition of **SEAS 6505: Quantitative Methods in AI — Complete Cours
 
 Compiled directly from the single-file Expanded Edition LaTeX source (`src/latex/SEAS6505_Reader_Rev14_EXPANDED.tex`), producing a self-contained static website with:
 
-- **14 Chapters + Appendices A–E** (16 HTML pages, 183 numbered sections, ~73,600 words)
-- **162 shaded "In Plain English" companion boxes** (`\begin{plainbox}...\end{plainbox}`) at the end of every section and Appendix B supplementary section, with structured `\pbhead` subheadings and collapse toggles
-- **342 inline Plain-English explanations** (`\pe{...}`) paired with an interactive header mode switcher (**Standard** / **Highlight** / **Plain-English**)
-- **1,485 pre-rendered KaTeX math expressions** (85 numbered display equations with one-click LaTeX copy, bundled KaTeX CSS & fonts for offline support)
+- **14 Chapters + Appendices A–E** (16 HTML pages, 188 numbered sections, ~79,600 words)
+- **167 shaded "In Plain English" companion boxes** (`\begin{plainbox}...\end{plainbox}`) at the end of every section and Appendix B supplementary section, with structured `\pbhead` subheadings and collapse toggles
+- **360 inline Plain-English explanations** (`\pe{...}`) paired with an interactive header mode switcher (**Standard** / **Highlight** / **Plain-English**)
+- **1,752 pre-rendered KaTeX math expressions** (90 numbered display equations with one-click LaTeX copy, bundled KaTeX CSS & fonts for offline support)
 - **48 zoomable figures** with interactive lightbox viewer & keyboard navigation (`←` / `→` / `Esc`)
 - **Collapsible December 2026 Update** callout boxes & **10 Exercise** boxes
 - **Instant full-text search** (`⌘K` or `/`) across all chapters, sections, Plain-English boxes, updates, and figures

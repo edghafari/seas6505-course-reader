@@ -61,20 +61,20 @@ const LECTURES = [
 ];
 
 const CHAPTER_TOPICS = {
-  ch01: { session: 'Lecture 1', topics: 'Agent principles, Jagged Frontier, 29.6 GW limits, AIID, EU AI Act, Waves 5–6, 5 Math Pillars' },
-  ch02: { session: 'Lecture 1', topics: 'MoE KV-cache, TabPFN-3.5 ECDFs, robots.txt blocks, model collapse, distributions, LLM A/B tests' },
-  ch03: { session: 'Lecture 2', topics: 'Normal Equation, H100 Roofline, double descent, Logistic/Softmax, Muon/SOAP, SVMs, Trees, CRPS' },
-  ch04: { session: 'Lecture 3', topics: 'Activations (SwiGLU), KL divergence, Glorot/He init, BatchNorm/RMSNorm, Backprop, Muon, SAEs' },
-  ch05: { session: 'Lecture 3', topics: 'Convolution vs. cross-correlation, Toeplitz matrices, 60,000× FLOP savings, ViTs, DiTs, Mamba-3' },
-  ch06: { session: 'Lecture 4', topics: 'SVD geometry, condition number, Eckart–Young compression, PCA, LSA, SVD-LLM, PiSSA/GoRA, MLA' },
-  ch07: { session: 'Lecture 4', topics: "Zipf's law, TF-IDF, BPE, Matryoshka embeddings, Attention, RoPE, PagedAttention, TimesFM-3" },
-  ch08: { session: 'Lecture 5', topics: 'MLE/KL, PixelCNN, VAE ELBO, GANs, Rectified Flow Matching, DiTs, Moshi, CaloTrilogy, dLLMs' },
-  ch09: { session: 'Lecture 5', topics: 'Adjacency/Laplacian, GCN/GAT, Graph Transformers, GraphRAG/HippoRAG 2, AlphaFold 3, CausalDS' },
-  ch10: { session: 'Lecture 6', topics: 'Big-O, Simplex vs. Interior-Point, NVIDIA cuOpt PDLP, duality, zero-sum games, LLM queueing' },
-  ch11: { session: 'Lecture 7', topics: "Bayes' Theorem, do-calculus, paradoxes, Marchenko–Pastur, EigenTrack, AlphaEvolve, V-JEPA 2" },
-  ch12: { session: 'Lecture 7', topics: 'Propositional/FOL/probabilistic/fuzzy/temporal logic, DeepSeek-Prover-V2, IMO Gold-Level, VITAMIN' },
-  ch13: { session: 'Lecture 8', topics: 'Heat/Navier–Stokes, FTCS scheme, FEM, FNO/DeepONet, Poseidon, Transolver-3, NeuralGCM, HJB' },
-  ch14: { session: 'Lecture 8', topics: 'Trustworthy AI, EU AI Act, TEEs vs. FHE, FairSteer, UK AISI, Constitutional AI, NIST PQC' },
+  ch01: { session: 'Lecture 1', topics: 'Agent capabilities, sets & functions, Jagged Frontier, 29.6 GW limits, AIID, EU AI Act, Waves 1–6, 5 Math Pillars' },
+  ch02: { session: 'Lecture 1', topics: 'AI categories, MoE KV-cache, TabPFN-3.5, marginalization, likelihood, parametric laws, A/B & hypothesis tests' },
+  ch03: { session: 'Lecture 2', topics: 'Normal Equation, collinearity/VIF, H100 Roofline, double descent, Logistic/Softmax, Muon/SOAP, SVMs, Trees, CRPS' },
+  ch04: { session: 'Lecture 3', topics: 'Activations (SwiGLU), approximation norms, KL divergence, Glorot/He init, RMSNorm, Backprop, Muon, SAEs' },
+  ch05: { session: 'Lecture 3', topics: 'Convolution vs. cross-correlation, Gabor filters, equivariance, Toeplitz matrices, ViTs, DiTs, Mamba-3' },
+  ch06: { session: 'Lecture 4', topics: 'SVD geometry, condition number, power iteration, Eckart–Young compression, PCA, LSA, PiSSA/GoRA, MLA' },
+  ch07: { session: 'Lecture 4', topics: "Zipf's law, TF-IDF, LDA vs. Discriminant Analysis, Matryoshka embeddings, Attention, RoPE, TimesFM-3" },
+  ch08: { session: 'Lecture 5', topics: 'MLE/KL, Normalizing Flows, PixelCNN, VAE ELBO, GMMs/EM, Hopfield/RBMs, GANs, Rectified Flow, dLLMs' },
+  ch09: { session: 'Lecture 5', topics: 'Adjacency/Laplacian, classical graph theory, random walks/node2vec, GCN/GAT, GraphRAG, AlphaFold 3, CausalDS' },
+  ch10: { session: 'Lecture 6', topics: 'Big-O, Simplex vs. Interior-Point, Calculus of Variations, network flows, CPM, metaheuristics, cuOpt, queueing' },
+  ch11: { session: 'Lecture 7', topics: "Bayes' Theorem, do-calculus, Monty Hall, Wigner/Marchenko–Pastur, stochastic processes, Itô, MDPs, V-JEPA 2" },
+  ch12: { session: 'Lecture 7', topics: 'Propositional/FOL/probabilistic/fuzzy/temporal logic, quantifier duality, DeepSeek-Prover-V2, IMO Gold, VITAMIN' },
+  ch13: { session: 'Lecture 8', topics: 'Heat/Navier–Stokes, FTCS, FEM, Laplace/Fourier, Feynman–Kac Monte Carlo, FNO, Poseidon, Transolver-3, HJB' },
+  ch14: { session: 'Lecture 8', topics: 'Trustworthy AI, global/EU/US policy, TEEs vs. FHE, FairSteer, counterfactuals, UK AISI, Constitutional AI, PQC' },
   appendices: { session: 'Reference', topics: 'Revision notes, supplementary sections with exercises, frontier-model reference, worked examples, bibliography' },
 };
 
@@ -443,7 +443,7 @@ function buildHomePage(chapters, totals, assetHashes) {
       <img class="hero-cover-img" src="./assets/${BOOK_COVER_FILENAME}" alt="The George Washington University — SEAS 6505: Quantitative Methods in Artificial Intelligence, Spring 2027, Edward Ghafari, GW School of Engineering &amp; Applied Science" width="1344" height="756" style="display:block;width:100%;max-width:100%;height:auto;">
     </h1>
     <div class="hero-cover-body">
-      <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (29 December 2026)</div>
+      <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (31 December 2026)</div>
       <p class="hero-subtitle">An original 14-chapter instructor course companion for SEAS 6505 (Dec 2026), aligned with the topical sequence of Hala Nelson's <em>Essential Math for AI</em>, featuring lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews.</p>
 
       <div class="hero-actions">
