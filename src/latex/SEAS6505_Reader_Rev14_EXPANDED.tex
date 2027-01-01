@@ -128,8 +128,10 @@
   \begin{center}
     \vspace*{4pt}
     {\color{gwnavy}\fontsize{20}{24}\selectfont Chapter \arabic{chap}: #1\par}
-    \vspace{12pt}
-    \begin{minipage}{0.86\linewidth}\centering\small\emph{#2}\ifx\relax#3\relax\else\hfill\mbox{--- #3}\fi\end{minipage}
+    \if\relax\detokenize{#2}\relax\else
+      \vspace{12pt}
+      \begin{minipage}{0.86\linewidth}\centering\small\emph{#2}\ifx\relax#3\relax\else\hfill\mbox{--- #3}\fi\end{minipage}
+    \fi
   \end{center}
   \vspace{4pt}
   \chaptervideobox{\arabic{chap}}%
@@ -337,7 +339,7 @@ Ch.\ 14 & \colablink{guided}{SEAS6505_Ch14_Ethics_STUDENT.ipynb}{Fair, Private a
 \end{tabularx}}
 
 % ===== begin ch01.tex =====
-\CHAPTER{Quantitative Foundations of Modern AI}{``The purpose of computing is insight, not numbers.''}{Richard W.\ Hamming (1962)}
+\CHAPTER{Quantitative Foundations of Modern AI}{}{}
 
 \section{Scope and Motivation: Why Quantitative Fluency Matters}
 Modern artificial intelligence underpins automated decision systems across healthcare diagnostics, power grids, financial risk engines, logistics networks, and scientific simulation. Public discussion of AI frequently blurs verifiable engineering capabilities with speculative science fiction. As an engineering discipline, however, every deployed AI model is a concrete mathematical artifact---built from linear maps, probability distributions, optimization loops, and discrete verification rules.
@@ -762,7 +764,7 @@ This wrap-up connects Chapter 1's big picture---what AI systems do, where they f
 % ===== end ch01.tex =====
 \label{ch1-end}
 % ===== begin ch02.tex =====
-\CHAPTER{Data, Distributions, and Statistical Inference}{``In God we trust; all others must bring data.''}{W.\ Edwards Deming (attributed)}
+\CHAPTER{Data, Distributions, and Statistical Inference}{}{}
 
 \section{Chapter Introduction}
 Data is the fuel that powers modern AI systems. Chapter 2 introduces the data types, modeling distinctions, and statistical vocabulary---random variables, joint probability density functions, expectation, variance, covariance, standard distributions, and A/B testing---needed to understand how machines extract insights and make predictions from complex information. \pe{Every model is only as good as the data behind it, and the tools in this chapter are how we describe data: where its typical value sits, how much it varies, and how its pieces move together.}
@@ -1179,7 +1181,7 @@ This summary pulls the chapter together: understand your data, describe it with 
 % ===== end ch02.tex =====
 \label{ch2-end}
 % ===== begin ch03.tex =====
-\CHAPTER{Supervised Learning and Function Approximation}{``All models are wrong, but some are useful.''}{George E.\ P.\ Box (1976)}
+\CHAPTER{Supervised Learning and Function Approximation}{}{}
 
 \section{Overview: End-to-End Machine Learning Modeling Workflow}
 \pe{This chapter is the template for every model in the course: each one is a formula with adjustable knobs, a score for how wrong it is, and a method for turning the knobs to lower that score.} Every machine learning problem shares an eight-step workflow:
@@ -1730,7 +1732,7 @@ The chapter's lesson is that every ML method is a combination of three choices: 
 % ===== end ch03.tex =====
 \label{ch3-end}
 % ===== begin ch04.tex =====
-\CHAPTER{Deep Neural Networks and Optimization}{``Optimization is the grammar of modern machine learning.''}{SEAS 6505 Course Notes}
+\CHAPTER{Deep Neural Networks and Optimization}{}{}
 
 \section{Chapter Introduction: From Dense MLPs to Sparse Frontier Scale}
 Chapter 4 marks the formal transition from classical machine learning models to deep neural networks. In Chapter 3, every model---linear regression, logistic regression, softmax regression, and support vector machines---mapped input features to predictions through a single linear combination followed by at most one fixed transformation. While those models remain interpretable and mathematically transparent, their expressive capacity is bounded by linearity in the feature space unless the practitioner manually engineers nonlinear basis functions or kernel mappings. Deep neural networks eliminate that manual bottleneck by composing multiple layers of linear transformations interleaved with elementary nonlinear activation functions, allowing the training function itself to discover hierarchical representations directly from raw data. \pe{In plain terms, a neural network stacks many simple Chapter 3 models on top of each other, with a small bend between layers, so that it can learn useful features by itself instead of having a person design them.}
@@ -2093,7 +2095,7 @@ The summary ties the chapter together: networks are stacked weighted sums with a
 % ===== end ch04.tex =====
 \label{ch4-end}
 % ===== begin ch05.tex =====
-\CHAPTER{Convolutional Architectures and Spatial Signal Processing}{``Local structure and shared weights turn intractable grids into learnable features.''}{SEAS 6505 Course Notes}
+\CHAPTER{Convolutional Architectures and Spatial Signal Processing}{}{}
 
 \section{Chapter Introduction: Local Inductive Bias in a Transformer Era}
 Chapter 5 develops the mathematical machinery of \textbf{Convolutional Neural Networks (CNNs)}, explaining how weight sharing and local spatial filtering overcome the combinatorial explosion of dense, pixel-by-pixel connections. In classical deep-learning practice (2019--2022), CNNs served as the reigning staple across computer vision and many sequential tasks, exemplified by LeNet (1989) and AlexNet's 62.3 million weights (2012). \pe{A CNN slides one small pattern detector across an image instead of connecting every pixel to every neuron. Because the same detector is reused everywhere, it needs far fewer weights and finds a pattern wherever it appears.}
@@ -2363,7 +2365,7 @@ Convolution is a cheap, local, shared pattern detector. It connects to signal pr
 % ===== end ch05.tex =====
 \label{ch5-end}
 % ===== begin ch06.tex =====
-\CHAPTER{Singular Value Decomposition and Low-Rank Linear Algebra}{``Factoring a matrix reveals the geometry hidden inside its numbers.''}{SEAS 6505 Course Notes}
+\CHAPTER{Singular Value Decomposition and Low-Rank Linear Algebra}{}{}
 
 \section{Chapter Introduction: From Pixel Matrices to Low-Rank AI}
 \textbf{Singular Value Decomposition (SVD)} is one of the most universally applicable factorizations in linear algebra because it exists for any matrix---rectangular or square, invertible or singular. It powers Principal Component Analysis (PCA) in data science and Latent Semantic Analysis (LSA) in natural language processing, transforming dense, coupled arrays into diagonal scalings flanked by orthogonal rotations and reflections. \pe{SVD breaks any table of numbers into its most important patterns, ranked from strongest to weakest. Keeping only the strongest few lets you compress data, remove noise, and see its main structure.}
@@ -2639,7 +2641,7 @@ SVD splits any matrix into rotations and ranked stretches. That single idea powe
 % ===== end ch06.tex =====
 \label{ch6-end}
 % ===== begin ch07.tex =====
-\CHAPTER{Natural Language Processing, Transformers, and Sequential Data}{``You shall know a word by the company it keeps.''}{J.\ R.\ Firth (1957)}
+\CHAPTER{Natural Language Processing, Transformers, and Sequential Data}{}{}
 
 \section{Chapter Introduction: From 2022 NLP Pipelines to 2026 Foundation Systems}
 Chapter 7 addresses how machines---which manipulate only numbers---represent human language and sequential financial data as vectors, projections, and neural sequence models. Earlier NLP engineering stacks (circa 2022) centered on word-level tokenization and stemming, static 300-dimensional embeddings (Word2Vec, GloVe), encoder--decoder Transformers (BERT, GPT-3), open debate over whether recurrent neural networks (RNNs) were obsolete, and TensorFlow/Keras tooling. \pe{Computers only understand numbers, so the central problem of language AI is turning words into lists of numbers that keep their meaning: words with similar meanings should get similar lists.}
@@ -2865,7 +2867,7 @@ Language and time series both reduce to sequences of numbers. The chapter traced
 % ===== end ch07.tex =====
 \label{ch7-end}
 % ===== begin ch08.tex =====
-\CHAPTER{Probabilistic Generative Modeling}{``What I cannot create, I do not understand.''}{Richard P.\ Feynman}
+\CHAPTER{Probabilistic Generative Modeling}{}{}
 
 %% ----p.61
 \textbf{Chapter Overview.} Deterministic machine learning models learn a functional mapping $f(\vec{x};\vec{\omega}) \to y$ from inputs to labels or numerical predictions. Probabilistic generative models adopt a deeper objective: rather than learning only a decision boundary, they estimate the underlying joint probability distribution $p_{\text{data}}(\vec{x}$) (or $p_{\text{data}}(\vec{x}, y$)) that generated the training observations. Once a parameterized model $p_{\text{model}}(\vec{x};\vec{\theta})$ captures that distribution, we can sample entirely novel images, waveforms, molecular conformations, or text sequences that mirror reality. \pe{A classifier learns to tell cats from dogs; a generative model learns what cats look like well enough to draw a new one. Every image, voice, and chatbot generator is built on this idea.} While earlier treatments (e.g., Goodfellow et al., 2016) organized generative AI primarily around Generative Adversarial Networks (GANs), Variational Autoencoders (VAEs), and autoregressive Fully Visible Belief Networks (PixelCNN and WaveNet), by December 2026 continuous-time flow matching and latent Diffusion Transformers (DiTs) have reshaped that hierarchy (Table 8.1).
@@ -3141,7 +3143,7 @@ Every generative model approximates the data's probability distribution. They di
 % ===== end ch08.tex =====
 \label{ch8-end}
 % ===== begin ch09.tex =====
-\CHAPTER{Graph Theory, Graph Neural Networks, and Causal Structure}{``Structure resides not only in points, but in the relations that connect them.''}{SEAS 6505 Course Notes}
+\CHAPTER{Graph Theory, Graph Neural Networks, and Causal Structure}{}{}
 
 
 %% ----p.67
@@ -3385,7 +3387,7 @@ Graphs encode relationships; matrices make them computable; message passing and 
 % ===== end ch09.tex =====
 \label{ch9-end}
 % ===== begin ch10.tex =====
-\CHAPTER{Operations Research, Mathematical Programming, and AI Systems}{``From prediction to prescription: turning forecasts into constrained optimal decisions.''}{SEAS 6505 Course Notes}
+\CHAPTER{Operations Research, Mathematical Programming, and AI Systems}{}{}
 
 %% ----p.73
 \textbf{Chapter Overview.} Operations research (OR) provides the mathematical machinery for making optimal decisions under resource, budget, capacity, and physical constraints. Chapter 10 bridges classical OR---asymptotic complexity, linear and integer programming, the Simplex and Interior-Point methods, network flows, transportation and assignment problems, duality, Lagrange relaxation, zero-sum games, and queueing theory---with modern AI. \pe{Operations research answers ``what is the best decision given my limits?'': the cheapest delivery routes, the most profitable production mix, the shortest wait times.} Between 2022 and December 2026, both sides of this partnership converged: linear programming moved onto GPUs via matrix-free PDLP and GPU barrier solvers, LLMs automated optimization modeling (OptiMUS, AlphaEvolve), Decision-Focused Learning closed the predict-then-optimize loop, and queueing plus game theory moved inside LLM serving clusters and multi-agent coordination (Table 10.1).
@@ -3616,7 +3618,7 @@ Operations research turns decisions into optimization problems with objectives a
 % ===== end ch10.tex =====
 \label{ch10-end}
 % ===== begin ch11.tex =====
-\CHAPTER{Probability Theory, Stochastic Processes, and Causal World Models}{``Probability theory is nothing but common sense reduced to calculation.''}{Pierre-Simon Laplace (1814)}
+\CHAPTER{Probability Theory, Stochastic Processes, and Causal World Models}{}{}
 
 \textbf{Chapter Overview.} Probability theory bridges the stochastic and deterministic worlds, allowing intelligent agents to quantify uncertainty, update beliefs from partial observations, and act under risk. Chapter 11 synthesizes Bayesian networks, Judea Pearl's causal do-calculus and statistical paradoxes, random matrix theory (Wigner, Wishart, Jacobi, and Marchenko--Pastur), stochastic processes and Itô's lemma, Markov decision processes (MDPs) and Bellman optimality, and measure-theoretic foundations. \pe{Probability is the language for ``how sure are we?'' This chapter covers updating beliefs from evidence, telling cause from coincidence, spotting signal in noise, and making decisions over time.}
 
@@ -3815,7 +3817,7 @@ Measure theory is the building code behind probability: most people never read i
 % ===== end ch11.tex =====
 \label{ch11-end}
 % ===== begin ch12.tex =====
-\CHAPTER{Formal Mathematical Logic and Verified Reasoning}{``Logic is the hygiene the mathematician practices to keep his ideas healthy and strong.''}{Hermann Weyl}
+\CHAPTER{Formal Mathematical Logic and Verified Reasoning}{}{}
 
 \section{Motivation: Unifying Statistical Learning with Deductive Proof}
 Symbolic logic formed the earliest foundation of artificial intelligence in the 1950s, well before modern statistical machine learning and deep neural networks. Placing formal logic near the capstone of SEAS 6505 highlights a central synthesis of modern AI systems engineering: statistical models excel at perception and pattern generalization under noise, whereas symbolic deduction provides deterministic, auditable correctness guarantees.
@@ -4210,7 +4212,7 @@ Logic offers guarantees that statistics cannot. Different logics model truth, un
 % ===== end ch12.tex =====
 \label{ch12-end}
 % ===== begin ch13.tex =====
-\CHAPTER{Partial Differential Equations and Scientific Machine Learning}{``Nature speaks to us in the language of differential equations.''}{SEAS 6505 Course Notes}
+\CHAPTER{Partial Differential Equations and Scientific Machine Learning}{}{}
 
 \section{Physical Modeling with Partial Differential Equations}
 Designing a hypersonic vehicle airframe, forecasting medium-range global weather, cooling a megawatt AI datacenter, or pricing multi-asset financial derivatives all depend on \textbf{partial differential equations (PDEs)}---laws relating partial rates of change across space and time. Four canonical families dominate engineering physics: the \textbf{wave equation} (acoustics and electromagnetism), the \textbf{heat / diffusion equation} (thermal transport and probability spreading), the \textbf{Navier--Stokes equations} (incompressible and compressible fluid flow and turbulence), and \textbf{linear/nonlinear elasticity} (structural stress and deformation). \pe{A PDE is a rule linking how a physical field---temperature, air pressure, or stress---evolves in time to how it bends across space. Most of continuum physics and engineering is written in PDEs.} Because nonlinear PDEs rarely admit closed-form formulas and can form sharp discontinuities such as aerodynamic shock waves, mathematical analysis establishes weak solutions and regularity bounds while engineers rely on high-performance numerical solvers.
@@ -4517,7 +4519,7 @@ PDEs describe change across space and time. Classical methods (grids, finite ele
 % ===== end ch13.tex =====
 \label{ch13-end}
 % ===== begin ch14.tex =====
-\CHAPTER{Trustworthy AI: Ethics, Law, Privacy, and Governance}{``Engineering choices about data, objectives, and thresholds are always ethical and legal choices.''}{SEAS 6505 Course Notes}
+\CHAPTER{Trustworthy AI: Ethics, Law, Privacy, and Governance}{}{}
 
 \section{Chapter Introduction}
 AI ethics sits at the intersection of philosophy, mathematics, law, and engineering, and this closing chapter carries one central imperative: \textbf{we need more technical practitioners situated in both AI and policy}. AI cannot be disentangled from governance; the two must evolve together. History warns that when powerful technologies scale across populations before guardrails exist, harms are routinely dismissed as isolated mistakes while accountability lags behind. Technical fluency in data pipelines, objective functions, and counterfactuals is therefore inseparable from legal and ethical stewardship. \pe{The math in this course decides who gets a loan, a job interview, or clinical triage priority. Engineers who understand both the math and the law are needed to make those decisions fair and accountable.}
@@ -4786,7 +4788,7 @@ The chapter's message: the mathematics that builds AI also gives the tools to ma
 % ===== end ch14.tex =====
 \label{ch14-end}
 % ===== begin app.tex =====
-\APPENDIX{Revision Notes, Supplementary Sections, Model Reference, Worked Examples, Bibliography}{Revision 14 \textbar{} 29 December 2026 \textbar{} Course: SEAS 6505 (Spring 2027) \textbar{} Instructor: Dr.~Edward Ghafari}
+\APPENDIX{Revision Notes, Supplementary Sections, Model Reference, Worked Examples, Bibliography}{Revision 14 \textbar{} 31 December 2026 \textbar{} Course: SEAS 6505 (Spring 2027) \textbar{} Instructor: Dr.~Edward Ghafari}
 
 \section{Revision Notes}
 \subsection{Revision 14}
