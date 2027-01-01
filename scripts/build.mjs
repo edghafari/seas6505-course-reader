@@ -13,6 +13,7 @@ const SRC_LATEX = path.join(ROOT, 'src', 'latex');
 const DIST = path.join(ROOT, 'dist');
 const NOTEBOOKS_ZIP_FILENAME = 'SEAS6505_Student_Notebooks.zip';
 const FORMULA_SHEET_FILENAME = 'SEAS6505_Formula_and_Notation_Sheet.pdf';
+const COURSE_SCHEDULE_FILENAME = 'SEAS6505_Course_Schedule_Spring_2027.pdf';
 
 const LECTURES = [
   {
@@ -890,6 +891,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
         <a class="btn-ghost-light" href="#labs-directory">&lt;/&gt; Python Labs (${notebookMeta.total})</a>
         <a class="btn-ghost-light" href="./assets/${NOTEBOOKS_ZIP_FILENAME}" download>↓ All ${notebookMeta.total} Notebooks (.zip)</a>
         <a class="btn-ghost-light" href="./assets/${FORMULA_SHEET_FILENAME}" download>↓ 2-Page Formula Sheet</a>
+        <a class="btn-ghost-light" href="./assets/${COURSE_SCHEDULE_FILENAME}" download>↓ Course Schedule (PDF)</a>
         <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
         <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Revision 14 PDF</a>
       </div>
@@ -1389,6 +1391,10 @@ function main() {
   const formulaSrc = path.join(ROOT, 'src', 'assets', FORMULA_SHEET_FILENAME);
   if (fs.existsSync(formulaSrc)) {
     fs.copyFileSync(formulaSrc, path.join(DIST, 'assets', FORMULA_SHEET_FILENAME));
+  }
+  const scheduleSrc = path.join(ROOT, 'src', 'assets', COURSE_SCHEDULE_FILENAME);
+  if (fs.existsSync(scheduleSrc)) {
+    fs.copyFileSync(scheduleSrc, path.join(DIST, 'assets', COURSE_SCHEDULE_FILENAME));
   }
   const bookCoverSrc = path.join(ROOT, 'src', 'assets', BOOK_COVER_FILENAME);
   if (fs.existsSync(bookCoverSrc)) {
