@@ -444,7 +444,7 @@ function buildHomePage(chapters, totals, assetHashes) {
     </h1>
     <div class="hero-cover-body">
       <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (31 December 2026)</div>
-      <p class="hero-subtitle">An original 14-chapter instructor course companion for SEAS 6505 (Dec 2026), aligned with the topical sequence of Hala Nelson's <em>Essential Math for AI</em>, featuring lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews.</p>
+      <p class="hero-subtitle">An original 14-chapter course reader for GWU SEAS 6505: Quantitative Methods in AI (Dec 2026), featuring lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews—written to support the course syllabus and recommended readings.</p>
 
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
