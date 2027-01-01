@@ -2911,7 +2911,7 @@ em {
   flex-wrap: wrap;
   gap: 10px;
   padding: 12px 16px;
-  background: var(--gw-navy);
+  background: var(--gw-navy-header, #033C5A);
   color: #FFFFFF;
 }
 .chapter-viz-header-main {
