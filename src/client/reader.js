@@ -614,4 +614,95 @@
       if (next) window.location.href = next.href;
     }
   });
+
+  /* ---------- Interactive Chapter Self-Check Quiz ---------- */
+  const quizSection = document.getElementById('chapter-quiz');
+  if (quizSection && currentSlug) {
+    const QUIZ_KEY = 'seas6505_quiz_scores';
+    const cards = Array.from(quizSection.querySelectorAll('.quiz-q-card'));
+    const scorePill = document.getElementById('quiz-score-pill');
+    const resetBtn = quizSection.querySelector('[data-quiz-reset]');
+
+    function loadScores() {
+      return readJson(QUIZ_KEY, {});
+    }
+    function updateScoreDisplay(correctCount, answeredCount) {
+      if (!scorePill) return;
+      if (answeredCount > 0) {
+        scorePill.textContent = `Score: ${correctCount} / ${cards.length}`;
+        const saved = loadScores();
+        const prevBest = Number(saved[currentSlug] || 0);
+        if (correctCount > prevBest) {
+          saved[currentSlug] = correctCount;
+          writeJson(QUIZ_KEY, saved);
+        }
+      } else {
+        const best = loadScores()[currentSlug];
+        scorePill.textContent = typeof best === 'number' ? `Best: ${best} / ${cards.length}` : `${cards.length} Questions`;
+      }
+    }
+
+    function tally() {
+      let correct = 0;
+      let answered = 0;
+      cards.forEach((card) => {
+        if (card.dataset.answered === 'true') {
+          answered += 1;
+          if (card.dataset.isCorrect === 'true') correct += 1;
+        }
+      });
+      updateScoreDisplay(correct, answered);
+    }
+
+    cards.forEach((card) => {
+      const answerIdx = Number(card.dataset.answer);
+      const explain = card.dataset.explain || '';
+      const feedback = card.querySelector('.quiz-feedback');
+      const labels = Array.from(card.querySelectorAll('.quiz-option'));
+
+      labels.forEach((lbl) => {
+        const input = lbl.querySelector('input[type="radio"]');
+        if (!input) return;
+        input.addEventListener('change', () => {
+          const picked = Number(input.value);
+          const ok = picked === answerIdx;
+          card.dataset.answered = 'true';
+          card.dataset.isCorrect = ok ? 'true' : 'false';
+
+          labels.forEach((l) => {
+            l.classList.remove('is-correct', 'is-wrong');
+            const v = Number(l.querySelector('input')?.value);
+            if (v === answerIdx) l.classList.add('is-correct');
+            else if (v === picked && !ok) l.classList.add('is-wrong');
+          });
+
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.className = `quiz-feedback ${ok ? 'is-correct' : 'is-wrong'}`;
+            feedback.innerHTML = `<strong>${ok ? '✓ Correct.' : '✕ Not quite.'}</strong> ${escapeHtml(explain)}`;
+          }
+          tally();
+        });
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        cards.forEach((card) => {
+          delete card.dataset.answered;
+          delete card.dataset.isCorrect;
+          card.querySelectorAll('input[type="radio"]').forEach((inp) => { inp.checked = false; });
+          card.querySelectorAll('.quiz-option').forEach((l) => l.classList.remove('is-correct', 'is-wrong'));
+          const fb = card.querySelector('.quiz-feedback');
+          if (fb) {
+            fb.hidden = true;
+            fb.textContent = '';
+          }
+        });
+        tally();
+      });
+    }
+
+    tally();
+  }
 })();

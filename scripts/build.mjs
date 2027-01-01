@@ -5,12 +5,14 @@ import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import katex from 'katex';
 import { parseChapterTex, splitSingleFileTex, escapeHtml } from './latex-parser.mjs';
+import { CHAPTER_QUIZZES } from './chapter-quizzes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SRC_LATEX = path.join(ROOT, 'src', 'latex');
 const DIST = path.join(ROOT, 'dist');
 const NOTEBOOKS_ZIP_FILENAME = 'SEAS6505_Student_Notebooks.zip';
+const FORMULA_SHEET_FILENAME = 'SEAS6505_Formula_and_Notation_Sheet.pdf';
 
 const LECTURES = [
   {
@@ -887,6 +889,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
         <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
         <a class="btn-ghost-light" href="#labs-directory">&lt;/&gt; Python Labs (${notebookMeta.total})</a>
         <a class="btn-ghost-light" href="./assets/${NOTEBOOKS_ZIP_FILENAME}" download>↓ All ${notebookMeta.total} Notebooks (.zip)</a>
+        <a class="btn-ghost-light" href="./assets/${FORMULA_SHEET_FILENAME}" download>↓ 2-Page Formula Sheet</a>
         <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
         <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Revision 14 PDF</a>
       </div>
@@ -976,6 +979,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
   <section class="home-section" id="notation-guide">
     <div class="home-section-head">
       <h2 class="home-section-title">Master Notation &amp; Overloaded Symbols Guide</h2>
+      <a class="notebook-btn notebook-btn-colab" href="./assets/${FORMULA_SHEET_FILENAME}" download>↓ Download 2-Page Exam Formula Sheet (PDF)</a>
     </div>
     <details class="notation-guide-details" open>
       <summary class="notation-guide-summary">
@@ -1106,12 +1110,53 @@ function buildPrintNotebooksHtml(ch, notebooks) {
   return `<div class="print-only-notebook-link"><strong>&lt;/&gt; Chapter ${ch.chapNum} Python Colab Notebooks:</strong>${links}</div>`;
 }
 
+function buildChapterQuizCard(ch, questions) {
+  if (!questions || !questions.length) return '';
+  const itemsHtml = questions
+    .map((item, qIdx) => {
+      const name = `quiz-${ch.slug}-q${qIdx}`;
+      const optionsHtml = item.options
+        .map(
+          (opt, oIdx) => `<label class="quiz-option">
+            <input type="radio" name="${name}" value="${oIdx}">
+            <span>${escapeHtml(opt)}</span>
+          </label>`
+        )
+        .join('\n');
+      return `<fieldset class="quiz-q-card" data-answer="${item.answer}" data-explain="${escapeHtml(item.explain)}">
+        <legend class="quiz-q-legend">Q${qIdx + 1}. ${escapeHtml(item.q)}</legend>
+        <div class="quiz-options">
+          ${optionsHtml}
+        </div>
+        <div class="quiz-feedback" aria-live="polite" hidden></div>
+      </fieldset>`;
+    })
+    .join('\n');
+
+  return `<section class="chapter-quiz-card" id="chapter-quiz" aria-label="Chapter ${ch.chapNum} Quick Self-Check Quiz">
+  <div class="chapter-quiz-head">
+    <div class="chapter-quiz-head-main">
+      <span class="chapter-quiz-badge">Quick Quiz</span>
+      <h2 class="chapter-quiz-title">Chapter ${ch.chapNum} Concept Self-Check</h2>
+    </div>
+    <div class="chapter-quiz-head-actions">
+      <span class="quiz-score-pill" id="quiz-score-pill">${questions.length} Questions</span>
+      <button type="button" class="quiz-reset-btn" data-quiz-reset>Reset</button>
+    </div>
+  </div>
+  <div class="chapter-quiz-body">
+    ${itemsHtml}
+  </div>
+</section>`;
+}
+
 function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
   const meta = CHAPTER_TOPICS[ch.slug] || { session: 'Course Reader' };
   const video = CHAPTER_VIDEOS[ch.slug] || null;
   const notebooks = notebookMeta.byChapter[ch.slug] || [];
+  const quiz = CHAPTER_QUIZZES[ch.slug] || [];
   const chLabel = ch.isAppendix ? 'Appendices A–E' : `Chapter ${ch.chapNum}`;
 
   const tocVideoItem = video
@@ -1119,6 +1164,9 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
     : '';
   const tocNotebookItem = notebooks.length
     ? `<li class="toc-item"><a class="toc-link toc-link-notebooks" href="#chapter-notebooks">&lt;/&gt; Python Notebooks (${notebooks.length})</a></li>\n`
+    : '';
+  const tocQuizItem = quiz.length
+    ? `\n<li class="toc-item"><a class="toc-link toc-link-quiz" href="#chapter-quiz">✓ Quick Self-Check Quiz (${quiz.length})</a></li>`
     : '';
 
   const tocItems =
@@ -1130,7 +1178,8 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
         <a class="toc-link" href="#${s.id}">${s.num ? `${escapeHtml(s.num)} ` : ''}${escapeHtml(s.title)}</a>
       </li>`
       )
-      .join('\n');
+      .join('\n') +
+    tocQuizItem;
 
   const tocHtml = `<aside class="toc-rail" aria-label="On this page">
   <h2 class="toc-heading">On This Page</h2>
@@ -1180,6 +1229,7 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
     : '';
   const notebooksCardHtml = buildChapterNotebooksCard(ch, notebooks);
   const printNotebooksHtml = buildPrintNotebooksHtml(ch, notebooks);
+  const quizCardHtml = buildChapterQuizCard(ch, quiz);
 
   const mainHtml = `<article class="reader-article">
   <header class="chapter-header">
@@ -1208,6 +1258,8 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   <div class="reader-body">
     ${ch.html}
   </div>
+
+  ${quizCardHtml}
 
   ${pagerHtml}
 </article>`;
@@ -1310,7 +1362,7 @@ function main() {
     }
   }
 
-  // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF, notebooks)
+  // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF, Formula Sheet, notebooks)
   const cssPath = path.join(ROOT, 'src', 'styles', 'reader.css');
   const jsPath = path.join(ROOT, 'src', 'client', 'reader.js');
   const cssBuf = fs.readFileSync(cssPath);
@@ -1334,6 +1386,10 @@ function main() {
   if (fs.existsSync(pdfSrc)) {
     fs.copyFileSync(pdfSrc, path.join(DIST, 'assets', PDF_FILENAME));
   }
+  const formulaSrc = path.join(ROOT, 'src', 'assets', FORMULA_SHEET_FILENAME);
+  if (fs.existsSync(formulaSrc)) {
+    fs.copyFileSync(formulaSrc, path.join(DIST, 'assets', FORMULA_SHEET_FILENAME));
+  }
   const bookCoverSrc = path.join(ROOT, 'src', 'assets', BOOK_COVER_FILENAME);
   if (fs.existsSync(bookCoverSrc)) {
     fs.copyFileSync(bookCoverSrc, path.join(DIST, 'assets', BOOK_COVER_FILENAME));
@@ -1355,9 +1411,10 @@ function main() {
   });
 
   const elapsed = Date.now() - startTime;
+  const totalQuizQs = Object.values(CHAPTER_QUIZZES).reduce((s, q) => s + q.length, 0);
   console.log(`Built SEAS 6505 Course Reader (EXPANDED) in ${elapsed}ms -> dist/`);
   console.log(
-    `Pages: ${chapters.length + 1} | Words: ${totals.words.toLocaleString()} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Notebooks: ${notebookMeta.total} | Updates: ${totals.updates} | Plain-English Boxes: ${totals.plainBoxes} | Inline PE: ${totals.pe}`
+    `Pages: ${chapters.length + 1} | Words: ${totals.words.toLocaleString()} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Notebooks: ${notebookMeta.total} | Quizzes: ${totalQuizQs} | Updates: ${totals.updates} | Plain-English Boxes: ${totals.plainBoxes} | Inline PE: ${totals.pe}`
   );
 }
 
