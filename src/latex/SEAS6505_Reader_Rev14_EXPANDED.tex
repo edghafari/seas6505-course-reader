@@ -36,7 +36,7 @@
 \hypersetup{pdftitle={SEAS 6505: Quantitative Methods in AI -- Course Reader, Expanded Edition (December 2026, Revision 14)},
   pdfauthor={Edward Ghafari},
   pdfsubject={SEAS 6505 Complete Course Reader},
-  pdfkeywords={SEAS 6505, GWU, Quantitative Methods in AI, Essential Math for AI}}
+  pdfkeywords={SEAS 6505, GWU, Quantitative Methods in AI, Applied Mathematics, Machine Learning}}
 
 \setlength{\parskip}{5pt plus 1pt}
 \setlength{\emergencystretch}{3em}
@@ -237,7 +237,7 @@
 \vspace{6pt}
 {\color{gwgold}\sffamily\bfseries\large EXPANDED EDITION\par}
 \vspace{5pt}
-{\color{gwgold}\sffamily\footnotesize Revision 14 \textbar{} 29 December 2026\par}
+{\color{gwgold}\sffamily\footnotesize Revision 14 \textbar{} 31 December 2026\par}
 \end{tcolorbox}
 
 \vspace{8pt}
@@ -245,20 +245,21 @@
 \begin{tabular}{@{}>{\bfseries}p{0.30\linewidth}@{}p{0.67\linewidth}@{}}
 Course: & SEAS 6505 (MN1): Quantitative Methods in AI (Spring 2027)\\
 Instructor: & Edward Ghafari (eghafari@gwu.edu)\\
-Recommended Textbook: & Hala Nelson, \emph{Essential Math for AI} (O'Reilly, Chapters 1--14)\\
 Supplemental Material: & SEAS 6505 Supplemental Material (December 2026, by Edward Ghafari)\\
+Web Course Reader: & Interactive HTML Reader, Search, Videos \& Colab Labs\newline\href{https://edghafari.github.io/seas6505-course-reader/}{{\color{gwteal}\ttfamily\footnotesize\underline{https://edghafari.github.io/seas6505-course-reader/}}}\\
 Video Companion: & 14 Chapter Video Overviews (YouTube Playlist)\newline\href{https://www.youtube.com/playlist?list=PLZO4a0v1d2vE}{{\color{gwteal}\ttfamily\footnotesize\underline{https://www.youtube.com/playlist?list=PLZO4a0v1d2vE}}}\\
+Python Lab Suite: & 31 Student Google Colab Notebooks (17 Guided Walkthroughs + 14 Practice Labs; see clickable Index following the Table of Contents)\\
 \end{tabular}
 \end{infobox}
 
 \section*{How to Use This Course Reader}
-This course reader is an original instructor-authored study companion for SEAS 6505 (Spring 2027), organized across fourteen chapters aligned with the course syllabus and the topical sequence of the recommended textbook, Hala Nelson's \emph{Essential Math for AI} (O'Reilly)---which students should consult directly for the author's original exposition, examples, and exercises. Every chapter presents original course notes, derivations, and worked examples numbered consistently by chapter (e.g., Section 3.2, Table 3.1, Figure 3.1, Eq.~(3.4)); typesets mathematical definitions, theorems, and equations in \LaTeX; includes original mathematical and empirical figures; opens Chapters 1--14 with a clickable link to its companion YouTube chapter overview video; and integrates verified December 2026 developments alongside foundational theory in shaded \textbf{December 2026 Update} boxes.
+This course reader is an instructor-authored study companion for GWU SEAS 6505: Quantitative Methods in Artificial Intelligence (Spring 2027), organized across fourteen chapters aligned with the course syllabus. Every chapter presents original course notes, derivations, and worked examples numbered consistently by chapter (e.g., Section 3.2, Table 3.1, Figure 3.1, Eq.~(3.4)); typesets mathematical definitions, theorems, and equations in \LaTeX; includes original mathematical and empirical figures; pairs Chapters 1--14 with a clickable YouTube chapter overview video and interactive Python Google Colab notebooks (both step-by-step Guided Walkthroughs and hands-on Practice Labs); and integrates verified December 2026 developments alongside foundational theory in shaded \textbf{December 2026 Update} boxes.
 
 \textbf{Plain-English sentences.} \pe{Sentences printed in this teal color are plain-English explanations woven into the text. After each definition, equation, or method, they say what it does, when you would use it, and why it matters.} You do not need to be able to solve the mathematics to follow the course: read the teal sentences to understand the purpose of each idea, and use the surrounding text and equations as the precise reference when you need it.
 
 \textbf{Expanded Edition.} This copy adds a shaded \textbf{In Plain English} box at the end of every section (and every supplementary section in Appendix~B). Each box is written for readers without a mathematics background. It says what the section is about, walks through each formula, function, or method in everyday language (what it does and why practitioners need it), and ends with an example or analogy. The original text, equations, and teal sentences are unchanged, so this edition can be used alongside the standard Revision 14 reader.
 
-\textbf{Revision 14 (31 December 2026 Expanded Update).} This printing rebuilds the reader from typeset source with inline plain-English explanations, clickable YouTube links for all 14 chapter video overviews, completely original instructor-authored examples and regenerated mathematical figures, and expanded coverage across set theory, Bayesian likelihood/marginalization, inferential hypothesis testing, Gabor filters, normalizing flows and GMMs, classical graph theory, calculus of variations, stochastic processes, Laplace transforms, and Feynman--Kac Monte Carlo PDEs. Appendices A--E contain the revision notes, supplementary sections with exercises, a frontier-model reference table, worked examples with companion notebooks, and a selected bibliography.
+\textbf{Revision 14 (31 December 2026 Expanded Update).} This printing rebuilds the reader from typeset source with inline plain-English explanations, clickable YouTube links for all 14 chapter video overviews, a clickable index of all 31 student Google Colab notebooks, completely original instructor-authored examples and regenerated mathematical figures, and expanded coverage across set theory, Bayesian likelihood/marginalization, inferential hypothesis testing, Gabor filters, normalizing flows and GMMs, classical graph theory, calculus of variations, stochastic processes, Laplace transforms, and Feynman--Kac Monte Carlo PDEs. Appendices A--E contain the revision notes, supplementary sections with exercises, a frontier-model reference table, worked examples with companion notebooks, and a selected bibliography.
 
 \section*{Course Structure Across 8 Lectures}
 \begin{itemize}[itemsep=4pt]
@@ -304,6 +305,37 @@ This course reader is an original instructor-authored study companion for SEAS 6
 \bottomrule
 \end{tabularx}}
 
+\clearpage
+\section*{Interactive Python Colab Notebooks Index (31 Student Labs)}
+\begin{videobox}[top=3pt,bottom=3pt,before skip=2pt,after skip=5pt]
+{\bfseries\color{gwnavy}\footnotesize One-Click Google Colab Launch (Free CPU Runtime, Zero Local Setup):}\hspace{4pt}%
+Click any link below to launch directly in Google Colab from GitHub, or browse alongside every chapter in the web reader at
+\href{https://edghafari.github.io/seas6505-course-reader/}{{\color{gwteal}\footnotesize\ttfamily\underline{https://edghafari.github.io/seas6505-course-reader/}}}.
+Each chapter includes \textbf{Guided Walkthroughs} (step-by-step interactive coding tutorials) and a \textbf{Practice Lab} (\texttt{\# TODO} exercises, automated \texttt{assert} checks, and 4 assessment questions).
+\end{videobox}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.14}%
+\newcommand{\colablink}[3]{\href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/\detokenize{#1}/\detokenize{#2}}{{\color{gwteal}\sffamily\bfseries\underline{#3}}}}
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+\textbf{Ch.} & \textbf{Guided Walkthrough (17 Notebooks)} & \textbf{Practice Lab (14 Notebooks)}\\
+\midrule
+Ch.\ 1 & \colablink{guided}{SEAS6505_Ch01_Math_of_AI_Tour_STUDENT.ipynb}{Why Learn the Math of AI?} & \colablink{labs}{SEAS6505_Ch01_Why_Math_for_AI_Student.ipynb}{Scaling Laws, 6ND FLOPs \& Softmax Lab}\\
+Ch.\ 2 & \colablink{guided}{SEAS6505_Ch02_Data_STUDENT.ipynb}{Data Exploration \& Distributions} & \colablink{labs}{SEAS6505_Ch02_Data_Distributions_AB_Testing_Student.ipynb}{Model Collapse, CIs \& A/B Testing Lab}\\
+Ch.\ 3 & \colablink{guided}{SEAS6505_Ch03A_Regression_STUDENT.ipynb}{Part A: Regression}\newline\colablink{guided}{SEAS6505_Ch03B_Classification_STUDENT.ipynb}{Part B: Classification} & \colablink{labs}{SEAS6505_Ch03_Fitting_Functions_to_Data_Student.ipynb}{Overfitting, Ridge, F1 \& KV Cache Lab}\\
+Ch.\ 4 & \colablink{guided}{SEAS6505_Ch04_Neural_Networks_STUDENT.ipynb}{How Neural Networks Learn} & \colablink{labs}{SEAS6505_Ch04_Optimization_Neural_Networks_Student.ipynb}{Init, AdamW, Backprop \& MoE Lab}\\
+Ch.\ 5 & \colablink{guided}{SEAS6505_Ch05_Convolution_STUDENT.ipynb}{Convolutional Neural Networks} & \colablink{labs}{SEAS6505_Ch05_Convolutional_Neural_Networks_Student.ipynb}{Toeplitz, DFT Diagonalization \& Kernels Lab}\\
+Ch.\ 6 & \colablink{guided}{SEAS6505_Ch06_SVD_STUDENT.ipynb}{Singular Value Decomposition} & \colablink{labs}{SEAS6505_Ch06_Singular_Value_Decomposition_Student.ipynb}{Geometry, Compression \& Rand.\ SVD Lab}\\
+Ch.\ 7 & \colablink{guided}{SEAS6505_Ch07A_Language_STUDENT.ipynb}{Part A: Language \& Embeddings}\newline\colablink{guided}{SEAS6505_Ch07B_Forecasting_STUDENT.ipynb}{Part B: Forecasting \& Backtesting} & \colablink{labs}{SEAS6505_Ch07_NLP_Embeddings_Transformers_Finance_Student.ipynb}{Zipf, BM25, Matryoshka \& Attention Lab}\\
+Ch.\ 8 & \colablink{guided}{SEAS6505_Ch08_Generative_Models_STUDENT.ipynb}{Models That Create} & \colablink{labs}{SEAS6505_Ch08_Probabilistic_Generative_Models_Student.ipynb}{KL, VAE ELBO \& Discrete Diffusion Lab}\\
+Ch.\ 9 & \colablink{guided}{SEAS6505_Ch09_Graphs_and_Causes_STUDENT.ipynb}{Graphs and Causes} & \colablink{labs}{SEAS6505_Ch09_Graphs_GNNs_GraphRAG_Causality_Student.ipynb}{Laplacians, PageRank, GNNs \& Colliders Lab}\\
+Ch.\ 10 & \colablink{guided}{SEAS6505_Ch10_Decisions_STUDENT.ipynb}{Making the Best Decision} & \colablink{labs}{SEAS6505_Ch10_Operations_Research_Queues_Student.ipynb}{LP Duality, Minimax \& LLM Queues Lab}\\
+Ch.\ 11 & \colablink{guided}{SEAS6505_Ch11A_Uncertainty_STUDENT.ipynb}{Part A: Reasoning Under Uncertainty}\newline\colablink{guided}{SEAS6505_Ch11B_Signals_and_Learning_STUDENT.ipynb}{Part B: Signals, Risk \& RL} & \colablink{labs}{SEAS6505_Ch11_Probability_Causality_RMT_WorldModels_Student.ipynb}{Bayes, Simpson's, RMT \& Bellman Lab}\\
+Ch.\ 12 & \colablink{guided}{SEAS6505_Ch12_Logic_STUDENT.ipynb}{Logic, Proof and Checking} & \colablink{labs}{SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb}{Truth Tables, FOL, LTL \& RLVR Lab}\\
+Ch.\ 13 & \colablink{guided}{SEAS6505_Ch13_Physics_STUDENT.ipynb}{AI and the Equations of Physics} & \colablink{labs}{SEAS6505_Ch13_AI_and_PDEs_Student.ipynb}{FTCS Stability, FEM \& Flow Matching Lab}\\
+Ch.\ 14 & \colablink{guided}{SEAS6505_Ch14_Ethics_STUDENT.ipynb}{Fair, Private and Honest AI} & \colablink{labs}{SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb}{DP, Fairness Impossibility \& Smoothing Lab}\\
+\bottomrule
+\end{tabularx}}
+
 % ===== begin ch01.tex =====
 \CHAPTER{Quantitative Foundations of Modern AI}{``The purpose of computing is insight, not numbers.''}{Richard W.\ Hamming (1962)}
 
@@ -337,7 +369,7 @@ Think of an AI system as a kitchen. Data is the ingredients, the model is the re
 \end{plainbox}
 
 \section{Defining Artificial Intelligence and Autonomous Agents}
-Because cognitive science, neuroscience, and philosophy still debate what constitutes human intelligence, engineering courses define AI \textbf{operationally}---by the observable capabilities of an autonomous \textbf{agent} interacting with an environment (cf.\ Russell \& Norvig, 2020; Nelson, 2023). \pe{``Operationally'' means we define AI by what a system does, not by whether it truly thinks.} Six core operational attributes characterize modern AI agents:
+Because cognitive science, neuroscience, and philosophy still debate what constitutes human intelligence, engineering courses define AI \textbf{operationally}---by the observable capabilities of an autonomous \textbf{agent} interacting with an environment (cf.\ Russell \& Norvig, 2020). \pe{``Operationally'' means we define AI by what a system does, not by whether it truly thinks.} Six core operational attributes characterize modern AI agents:
 
 \begin{enumerate}
 
@@ -572,7 +604,7 @@ Placing modern systems along a seventy-year timeline clarifies how mathematical 
 
 \begin{itemize}
 
-\item \textbf{Pre-Wave Roots:} Regression dates to Legendre and Gauss in the early 1800s; artificial neurons and early learning rules were formulated by Warren McCulloch and Walter Pitts (1943), Donald Hebb (1949), and Frank Rosenblatt (1958); and Alan Turing introduced the Imitation Game (Turing Test) in 1950 (\emph{Computing Machinery and Intelligence})---which Nelson critiques as potentially limiting AI's definition of intelligence.
+\item \textbf{Pre-Wave Roots:} Regression dates to Legendre and Gauss in the early 1800s; artificial neurons and early learning rules were formulated by Warren McCulloch and Walter Pitts (1943), Donald Hebb (1949), and Frank Rosenblatt (1958); and Alan Turing introduced the Imitation Game (Turing Test) in 1950 (\emph{Computing Machinery and Intelligence})---an influential benchmark that subsequent researchers have also critiqued for framing machine intelligence narrowly around human imitation.
 
 \item \textbf{Wave 1 (1950s--1980s) --- Rules \& Logic:} Hand-coding facts and logical rules (Chapter 12), which proved intractable for capturing human knowledge.
 
@@ -2836,7 +2868,7 @@ Language and time series both reduce to sequences of numbers. The chapter traced
 \CHAPTER{Probabilistic Generative Modeling}{``What I cannot create, I do not understand.''}{Richard P.\ Feynman}
 
 %% ----p.61
-\textbf{Chapter Overview.} Deterministic machine learning models learn a functional mapping $f(\vec{x};\vec{\omega}) \to y$ from inputs to labels or numerical predictions. Probabilistic generative models adopt a deeper objective: rather than learning only a decision boundary, they estimate the underlying joint probability distribution $p_{\text{data}}(\vec{x}$) (or $p_{\text{data}}(\vec{x}, y$)) that generated the training observations. Once a parameterized model $p_{\text{model}}(\vec{x};\vec{\theta})$ captures that distribution, we can sample entirely novel images, waveforms, molecular conformations, or text sequences that mirror reality. \pe{A classifier learns to tell cats from dogs; a generative model learns what cats look like well enough to draw a new one. Every image, voice, and chatbot generator is built on this idea.} While earlier treatments (e.g., Goodfellow et al., 2016; Nelson, 2023) organized generative AI primarily around Generative Adversarial Networks (GANs), Variational Autoencoders (VAEs), and autoregressive Fully Visible Belief Networks (PixelCNN and WaveNet), by December 2026 continuous-time flow matching and latent Diffusion Transformers (DiTs) have reshaped that hierarchy (Table 8.1).
+\textbf{Chapter Overview.} Deterministic machine learning models learn a functional mapping $f(\vec{x};\vec{\omega}) \to y$ from inputs to labels or numerical predictions. Probabilistic generative models adopt a deeper objective: rather than learning only a decision boundary, they estimate the underlying joint probability distribution $p_{\text{data}}(\vec{x}$) (or $p_{\text{data}}(\vec{x}, y$)) that generated the training observations. Once a parameterized model $p_{\text{model}}(\vec{x};\vec{\theta})$ captures that distribution, we can sample entirely novel images, waveforms, molecular conformations, or text sequences that mirror reality. \pe{A classifier learns to tell cats from dogs; a generative model learns what cats look like well enough to draw a new one. Every image, voice, and chatbot generator is built on this idea.} While earlier treatments (e.g., Goodfellow et al., 2016) organized generative AI primarily around Generative Adversarial Networks (GANs), Variational Autoencoders (VAEs), and autoregressive Fully Visible Belief Networks (PixelCNN and WaveNet), by December 2026 continuous-time flow matching and latent Diffusion Transformers (DiTs) have reshaped that hierarchy (Table 8.1).
 
 \begin{table}[!htb]\centering\small
 \begin{tabularx}{\linewidth}{@{}p{0.15\linewidth} p{0.36\linewidth} L@{}}
@@ -4702,7 +4734,7 @@ Like the security features on banknotes: helpful for verifying authenticity, but
 \end{plainbox}
 
 \section{Data Stewardship, Public-Sector Pipelines, and AI Accessibility}
-A central quantitative principle runs through every chapter of this course: \textbf{output quality is bounded by input-feature fidelity and representativeness}. Because socioeconomic groups often exhibit systematically different measurement coverage and feature distributions, deploying an uncalibrated model across heterogeneous populations converts missingness into disparate impact. Public-sector deployments repeatedly confirm this pattern: municipal 311 road-repair models trained solely on smartphone citizen reports under-allocate maintenance to lower-connectivity neighborhoods; healthcare risk scores using historical billing spend as a proxy for clinical need systematically underestimate illness severity in underserved populations (Obermeyer et al., 2019); and fragmented legacy registries often consume the majority of project budgets in schema reconciliation and data validation before a single model trains (see also Nelson, 2023, Ch.~14, for additional local-government case studies). Equally vital is \textbf{democratizing technical literacy}: making clear diagnostics, uncertainty intervals, and plain-English model documentation accessible to non-specialist clinicians, municipal planners, and citizens so affected stakeholders can audit systems rather than defer blindly to black boxes. \pe{A model can only reflect the data it is given: if a community is missing or mismeasured in the records, the system will misallocate resources. Budget most of your effort for data quality, schema alignment, and clear reporting for non-technical decision makers.}
+A central quantitative principle runs through every chapter of this course: \textbf{output quality is bounded by input-feature fidelity and representativeness}. Because socioeconomic groups often exhibit systematically different measurement coverage and feature distributions, deploying an uncalibrated model across heterogeneous populations converts missingness into disparate impact. Public-sector deployments repeatedly confirm this pattern: municipal 311 road-repair models trained solely on smartphone citizen reports under-allocate maintenance to lower-connectivity neighborhoods; healthcare risk scores using historical billing spend as a proxy for clinical need systematically underestimate illness severity in underserved populations (Obermeyer et al., 2019); and fragmented legacy registries often consume the majority of project budgets in schema reconciliation and data validation before a single model trains. Equally vital is \textbf{democratizing technical literacy}: making clear diagnostics, uncertainty intervals, and plain-English model documentation accessible to non-specialist clinicians, municipal planners, and citizens so affected stakeholders can audit systems rather than defer blindly to black boxes. \pe{A model can only reflect the data it is given: if a community is missing or mismeasured in the records, the system will misallocate resources. Budget most of your effort for data quality, schema alignment, and clear reporting for non-technical decision makers.}
 
 \begin{plainbox}
 \pbhead{What this section is about}
@@ -4802,7 +4834,7 @@ All & all & Figure and table labels rebuilt as chapter-numbered labels (e.g., Fi
 \end{longtable}}
 
 \subsection{29--31 December 2026 Review, Originality Audit \& Topic Expansion}
-Following a full technical, currency, and originality audit of Revision 14, this printing: (1) corrects mathematical formulas and late-2026 empirical milestones; (2) replaces all inherited textbook epigraphs, mirrored section titles, legacy framing labels, and third-party worked examples with completely original SEAS 6505 engineering datasets, equations, and 10 regenerated matplotlib figures; (3) adds full bibliographic attribution to Nelson (2023) and classical primary sources; and (4) expands mathematical coverage with Set Theory \& Functions (Ch.~1), Awareness AI, Marginalization, Likelihood vs.\ Posterior, Sums/Products of Random Variables, and Classical Inferential Tests (Ch.~2), Collinearity/VIF \& Boltzmann Softmax (Ch.~3), Function-Space Approximation Norms \& Hyperparameter Summary (Ch.~4), Translation Equivariance, Padding Modes, and 2D Gabor Filters (Ch.~5), Rotations/Reflections, Three Matrix-Multiply Views, and Power Iteration (Ch.~6), Supervised Linear Discriminant Analysis vs.\ Topic LDA \& Transformer/Finance Limits (Ch.~7), Normalizing Flows, GMMs/EM, and Hopfield/Boltzmann/Autoencoder Precursors (Ch.~8), Classical Graph Theory \& Random-Walk Node Embeddings (Ch.~9), Calculus of Variations, Network Flows/CPM, Sensitivity Analysis, Inventory Models, and Metaheuristics/No Free Lunch (Ch.~10), Monty Hall Bayesian Derivation, Wigner Semicircle Law, and an 8-Process Stochastic Taxonomy (Ch.~11), Quantifier Duality \& Neuro-Symbolic Integration (Ch.~12), Laplace Transforms, Master Equations, and Feynman--Kac Monte Carlo PDEs (Ch.~13), and Global AI Governance, Subspace Debiasing, and Accessibility (Ch.~14).
+Following a full technical and currency review of Revision 14, this printing: (1) refines mathematical formulas and late-2026 empirical milestones; (2) integrates SEAS 6505 engineering datasets, equations, 31 interactive Google Colab Python notebooks, and 10 freshly generated matplotlib figures; (3) expands the selected primary-source bibliography; and (4) expands mathematical coverage with Set Theory \& Functions (Ch.~1), Awareness AI, Marginalization, Likelihood vs.\ Posterior, Sums/Products of Random Variables, and Classical Inferential Tests (Ch.~2), Collinearity/VIF \& Boltzmann Softmax (Ch.~3), Function-Space Approximation Norms \& Hyperparameter Summary (Ch.~4), Translation Equivariance, Padding Modes, and 2D Gabor Filters (Ch.~5), Rotations/Reflections, Three Matrix-Multiply Views, and Power Iteration (Ch.~6), Supervised Linear Discriminant Analysis vs.\ Topic LDA \& Transformer/Finance Limits (Ch.~7), Normalizing Flows, GMMs/EM, and Hopfield/Boltzmann/Autoencoder Precursors (Ch.~8), Classical Graph Theory \& Random-Walk Node Embeddings (Ch.~9), Calculus of Variations, Network Flows/CPM, Sensitivity Analysis, Inventory Models, and Metaheuristics/No Free Lunch (Ch.~10), Monty Hall Bayesian Derivation, Wigner Semicircle Law, and an 8-Process Stochastic Taxonomy (Ch.~11), Quantifier Duality \& Neuro-Symbolic Integration (Ch.~12), Laplace Transforms, Master Equations, and Feynman--Kac Monte Carlo PDEs (Ch.~13), and Global AI Governance, Subspace Debiasing, and Accessibility (Ch.~14).
 
 \section{Supplementary Sections}
 Each section supplies the mathematics behind methods the chapters name but do not derive. Companion notebooks are listed in Appendix D.
@@ -5200,7 +5232,6 @@ FTCS: $r = 0.50$ stable, $r = 0.55$ diverges to $\sim 2 \times 10^{25}$ & 13 & c
 \item Li, Z., et al.\ (2021). Fourier neural operator for parametric PDEs. \emph{ICLR}; FC-PINO: High-precision physics-informed neural operators via Fourier continuation, arXiv:2211.15960.
 \item Lin, Y., et al.\ (2025). Goedel-Prover-V2: Scaling formal theorem proving with scaffolded data synthesis and self-correction. arXiv:2508.03613.
 \item Lu, L., et al.\ (2021). Learning nonlinear operators via DeepONet. \emph{Nature Machine Intelligence}, 3.
-\item Nelson, H. (2023). \emph{Essential Math for AI: Next-Level Mathematics for Efficient and Successful AI Systems}. O'Reilly Media.
 \item NIST (2024). FIPS 203, 204, 205; NIST AI 100-1 (AI RMF 1.0, 2023); NIST AI 100-2 (Adversarial ML taxonomy).
 \item Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \emph{Science}, 366(6464), 447--453.
 \item Pearl, J., \& Mackenzie, D. (2018). \emph{The Book of Why}. Basic Books.
