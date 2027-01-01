@@ -101,6 +101,272 @@ const CHAPTER_VIDEOS = {
   ch14: { id: '2s3_RWCerkA', index: 14, duration: '5:50', title: 'The Anatomy of a Decision' },
 };
 
+const GITHUB_REPO = 'edghafari/seas6505-course-reader';
+const GITHUB_BRANCH = 'main';
+const SRC_NOTEBOOKS = path.join(ROOT, 'notebooks');
+
+const NOTEBOOK_TRACKS = {
+  guided: {
+    label: 'Guided Walkthrough',
+    shortLabel: 'Guided',
+    desc: 'Step-by-step interactive tutorial',
+  },
+  labs: {
+    label: 'Practice Lab',
+    shortLabel: 'Lab',
+    desc: '# TODO exercises, self-check asserts & review questions',
+  },
+};
+
+const CHAPTER_NOTEBOOKS = {
+  ch01: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch01_Math_of_AI_Tour_STUDENT.ipynb',
+      title: 'Why Learn the Mathematics of AI?',
+      summary: 'Build a tiny digit classifier from scratch and see what linear algebra, calculus, and probability do inside AI.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch01_Why_Math_for_AI_Student.ipynb',
+      title: 'Quantitative AI Lab: Scaling Laws & Softmax',
+      summary: 'Chinchilla scaling, 6ND FLOPs compute budgeting, numerically stable softmax, and 4 assessment questions.',
+    },
+  ],
+  ch02: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch02_Data_STUDENT.ipynb',
+      title: 'Data, Data, Data: Exploration & Distributions',
+      summary: 'Compare synthetic vs. real data, inspect empirical distributions, outliers, and data leakage before modeling.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch02_Data_Distributions_AB_Testing_Student.ipynb',
+      title: 'Distributions, Model Collapse & A/B Testing Lab',
+      summary: 'Recursive model collapse, confidence intervals, pass@k evaluation, A/B power sizing, and p-hacking checks.',
+    },
+  ],
+  ch03: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch03A_Regression_STUDENT.ipynb',
+      title: 'Part A: Predicting a Number with Regression',
+      summary: 'Linear regression, Normal Equation, gradient descent, Ridge regularization, and train/validation/test splits.',
+    },
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch03B_Classification_STUDENT.ipynb',
+      title: 'Part B: Predicting a Category with Classification',
+      summary: 'Logistic regression, decision boundaries, confusion matrices, precision/recall, ROC curves, and thresholds.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch03_Fitting_Functions_to_Data_Student.ipynb',
+      title: 'Regression, Overfitting, Classification & KV Cache Lab',
+      summary: 'Polynomial overfitting, collinearity & Ridge, logistic GD + F1, Llama-3-70B KV cache sizing, and k-Means.',
+    },
+  ],
+  ch04: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch04_Neural_Networks_STUDENT.ipynb',
+      title: 'How Neural Networks Learn',
+      summary: 'Stacking layers with nonlinear activations, loss landscapes, backpropagation, and optimizer dynamics.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch04_Optimization_Neural_Networks_Student.ipynb',
+      title: 'Initialization, AdamW, Backprop & MoE Lab',
+      summary: 'He vs. naive 50-layer init, SGD/Momentum/AdamW on ill-conditioned bowls, MLP backprop check, and MoE routing.',
+    },
+  ],
+  ch05: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch05_Convolution_STUDENT.ipynb',
+      title: 'Convolutional Neural Networks',
+      summary: '1D/2D filtering, translation equivariance, edge detectors, feature maps, pooling, and spatial inductive bias.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch05_Convolutional_Neural_Networks_Student.ipynb',
+      title: 'Toeplitz Matrices, DFT Diagonalization & 2D Kernels Lab',
+      summary: 'Convolution vs. cross-correlation, Toeplitz matrix form, Circulant FFT diagonalization, and 2D Sobel pooling.',
+    },
+  ],
+  ch06: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch06_SVD_STUDENT.ipynb',
+      title: 'Singular Value Decomposition',
+      summary: 'Low-rank matrix approximation, energy retention, image compression, PCA, and separating signal from noise.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch06_Singular_Value_Decomposition_Student.ipynb',
+      title: 'Geometry, Conditioning, Compression & Randomized SVD Lab',
+      summary: 'Geometric SVD action, condition number sensitivity, rank-k compression & tail energy, and Randomized SVD.',
+    },
+  ],
+  ch07: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch07A_Language_STUDENT.ipynb',
+      title: 'Part A: How Computers Handle Language',
+      summary: 'Tokenization, word embeddings, cosine geometry, semantic analogies, and scaled dot-product attention.',
+    },
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch07B_Forecasting_STUDENT.ipynb',
+      title: 'Part B: Forecasting & Avoiding Backtest Pitfalls',
+      summary: 'Sequential time-series splits, walk-forward validation, non-stationarity, and financial evaluation traps.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch07_NLP_Embeddings_Transformers_Finance_Student.ipynb',
+      title: 'Zipf, BM25, Matryoshka Vectors & Self-Attention Lab',
+      summary: 'Attention 1/√d_k saturation, BM25 retrieval, causal self-attention implementation, and Matryoshka truncation.',
+    },
+  ],
+  ch08: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch08_Generative_Models_STUDENT.ipynb',
+      title: 'Models That Create',
+      summary: 'Sampling from learned distributions, latent spaces, VAEs, denoising trajectories, and likelihood vs. sample quality.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch08_Probabilistic_Generative_Models_Student.ipynb',
+      title: 'KL Divergence, VAE ELBO & Discrete Diffusion Lab',
+      summary: 'Forward vs. reverse KL mode behavior, VAE ELBO & reparameterization trick, Naive Bayes, and masked diffusion.',
+    },
+  ],
+  ch09: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch09_Graphs_and_Causes_STUDENT.ipynb',
+      title: 'Graphs and Causes',
+      summary: 'Graph structure, centrality, message passing, structural causal diagrams, and distinguishing correlation from causation.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch09_Graphs_GNNs_GraphRAG_Causality_Student.ipynb',
+      title: 'Laplacians, PageRank, GNN Over-Smoothing & Colliders Lab',
+      summary: 'Graph Laplacian & Fiedler spectral cut, PageRank iteration, GNN over-smoothing, and Chain/Fork/Collider DAGs.',
+    },
+  ],
+  ch10: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch10_Decisions_STUDENT.ipynb',
+      title: 'Making the Best Decision',
+      summary: 'Linear programming, feasible regions, constraints, greedy vs. optimal routing, and decision-making under trade-offs.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch10_Operations_Research_Queues_Student.ipynb',
+      title: 'LP Duality, Minimax Games & LLM Serving Queues Lab',
+      summary: 'Primal/dual LP shadow prices, zero-sum minimax Nash equilibrium, Little’s Law, and M/M/1 & M/G/1 LLM queues.',
+    },
+  ],
+  ch11: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch11A_Uncertainty_STUDENT.ipynb',
+      title: 'Part A: Reasoning Under Uncertainty',
+      summary: 'Bayes’ Theorem, base-rate neglect, belief updating, conditional independence, and probabilistic inference.',
+    },
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch11B_Signals_and_Learning_STUDENT.ipynb',
+      title: 'Part B: Signals, Risk & Learning by Trial and Error',
+      summary: 'Stochastic trajectories, noise vs. signal spectra, exploration–exploitation, and sequential reinforcement learning.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch11_Probability_Causality_RMT_WorldModels_Student.ipynb',
+      title: 'Bayes, Simpson’s Paradox, Marchenko–Pastur & Bellman Lab',
+      summary: 'Base-rate trap, backdoor adjustment, Marchenko–Pastur eigenvalue bulk + outlier spike, Itô’s lemma, and Bellman.',
+    },
+  ],
+  ch12: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch12_Logic_STUDENT.ipynb',
+      title: 'Logic, Proof and Checking',
+      summary: 'Propositional logic, quantifier order, open-world microservice deduction, and automated SMT verification.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb',
+      title: 'Truth Tables, FOL Deduction, LTL & RLVR Lab',
+      summary: 'Equivalence verifier, forward-chaining FOL open-world engine, LTL safety/liveness checker, and RLVR amplification.',
+    },
+  ],
+  ch13: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch13_Physics_STUDENT.ipynb',
+      title: 'AI and the Equations of Physics',
+      summary: 'Heat diffusion, numerical time-stepping, physics-informed losses, operator generalization, and sharp-feature limits.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch13_AI_and_PDEs_Student.ipynb',
+      title: 'FTCS Stability, FEM, Fourier Kernel & Flow Matching Lab',
+      summary: 'FTCS CFL stability blow-up, Crank–Nicolson, 1D FEM stiffness assembly, and 2D Flow Matching continuity ODE.',
+    },
+  ],
+  ch14: [
+    {
+      track: 'guided',
+      file: 'SEAS6505_Ch14_Ethics_STUDENT.ipynb',
+      title: 'Fair, Private and Honest AI',
+      summary: 'Group fairness trade-offs, differential privacy noise calibration, calibration vs. parity, and audit metrics.',
+    },
+    {
+      track: 'labs',
+      file: 'SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb',
+      title: 'Differential Privacy, Fairness Impossibility & Robustness Lab',
+      summary: 'Laplace/Gaussian DP, impossibility theorem demo, counterfactual fairness, certified smoothing, and dual-use bounds.',
+    },
+  ],
+};
+
+function getNotebookUrls(nb, rootPrefix) {
+  const relPath = `notebooks/${nb.track}/${nb.file}`;
+  return {
+    colabUrl: `https://colab.research.google.com/github/${GITHUB_REPO}/blob/${GITHUB_BRANCH}/${relPath}`,
+    githubUrl: `https://github.com/${GITHUB_REPO}/blob/${GITHUB_BRANCH}/${relPath}`,
+    downloadUrl: `${rootPrefix}${relPath}`,
+  };
+}
+
+function loadNotebookMetadata() {
+  const stats = {};
+  let total = 0;
+  for (const [slug, list] of Object.entries(CHAPTER_NOTEBOOKS)) {
+    stats[slug] = list.map((nb) => {
+      const fullPath = path.join(SRC_NOTEBOOKS, nb.track, nb.file);
+      if (!fs.existsSync(fullPath)) {
+        throw new Error(`Missing notebook file for ${slug}: ${fullPath}`);
+      }
+      const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      const cells = Array.isArray(parsed.cells) ? parsed.cells : [];
+      const codeCells = cells.filter((c) => c.cell_type === 'code').length;
+      total += 1;
+      return {
+        ...nb,
+        cellCount: cells.length,
+        codeCells,
+      };
+    });
+  }
+  return { byChapter: stats, total };
+}
+
 function copyDirSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
@@ -397,7 +663,7 @@ function buildHtmlShell({
 </html>`;
 }
 
-function buildHomePage(chapters, totals, assetHashes) {
+function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
   const chMap = new Map(chapters.map((c) => [c.slug, c]));
 
   const lectureCards = LECTURES.map((lec) => {
@@ -421,9 +687,13 @@ function buildHomePage(chapters, totals, assetHashes) {
     .map((c) => {
       const meta = CHAPTER_TOPICS[c.slug] || { session: '—', topics: '' };
       const video = CHAPTER_VIDEOS[c.slug];
+      const notebooks = notebookMeta.byChapter[c.slug] || [];
       const chBadge = c.isAppendix ? 'App.' : `Ch. ${c.chapNum}`;
       const videoLinkHtml = video
         ? `<br><a class="toc-video-link" href="./chapters/${c.slug}.html#chapter-video" title="Watch Chapter ${c.chapNum} video: ${escapeHtml(video.title)}">▶ ${escapeHtml(video.duration)} video</a>`
+        : '';
+      const notebookLinkHtml = notebooks.length
+        ? `<br><a class="toc-notebook-link" href="./chapters/${c.slug}.html#chapter-notebooks" title="Open Chapter ${c.chapNum} Python Colab notebooks">&lt;/&gt; ${notebooks.length} ${notebooks.length === 1 ? 'notebook' : 'notebooks'}</a>`
         : '';
       return `<tr>
         <td><strong>${chBadge}</strong></td>
@@ -432,7 +702,7 @@ function buildHomePage(chapters, totals, assetHashes) {
           <span class="toc-topics">${escapeHtml(meta.topics)}</span>
         </td>
         <td style="white-space:nowrap">${escapeHtml(meta.session)}</td>
-        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.stats.readingMinutes} min · ${c.stats.figures} fig${videoLinkHtml}</td>
+        <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.8rem">${c.stats.readingMinutes} min · ${c.stats.figures} fig${videoLinkHtml}${notebookLinkHtml}</td>
       </tr>`;
     })
     .join('\n');
@@ -444,7 +714,6 @@ function buildHomePage(chapters, totals, assetHashes) {
     </h1>
     <div class="hero-cover-body">
       <div class="hero-edition-kicker">Complete Course Reader · December 2026 Expanded Edition · Revision 14 (31 December 2026)</div>
-      <p class="hero-subtitle">An original 14-chapter course reader for GWU SEAS 6505: Quantitative Methods in AI (Dec 2026), featuring lossless LaTeX mathematics, plain-English guides, and 14 chapter video overviews—written to support the course syllabus and recommended readings.</p>
 
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
@@ -458,6 +727,7 @@ function buildHomePage(chapters, totals, assetHashes) {
   <section class="home-stats-strip" aria-label="Course reader overview statistics">
     <div class="stat-tile"><div class="stat-tile-num">14 + App.</div><div class="stat-tile-label">Chapters &amp; Appendices A–E</div></div>
     <div class="stat-tile"><div class="stat-tile-num">14 Videos</div><div class="stat-tile-label">Chapter Video Overviews</div></div>
+    <div class="stat-tile"><div class="stat-tile-num">${notebookMeta.total} Labs</div><div class="stat-tile-label">Python Colab Notebooks</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.sections}</div><div class="stat-tile-label">Numbered Sections</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.plainBoxes}</div><div class="stat-tile-label">In Plain English Boxes</div></div>
     <div class="stat-tile"><div class="stat-tile-num">${totals.pe}</div><div class="stat-tile-label">Inline Plain-English Guides</div></div>
@@ -561,19 +831,81 @@ function buildChapterVideoCard(ch, video) {
 </section>`;
 }
 
-function buildChapterPage(ch, idx, chapters, assetHashes) {
+function buildChapterNotebooksCard(ch, notebooks) {
+  if (!notebooks || !notebooks.length) return '';
+  const countLabel = `${notebooks.length} ${notebooks.length === 1 ? 'notebook' : 'notebooks'}`;
+  const itemsHtml = notebooks
+    .map((nb) => {
+      const track = NOTEBOOK_TRACKS[nb.track] || { label: nb.track };
+      const { colabUrl, githubUrl, downloadUrl } = getNotebookUrls(nb, '../');
+      const ariaTitle = `${nb.title} (${track.label})`;
+      return `<article class="notebook-item">
+        <div class="notebook-item-grid">
+          <div class="notebook-item-info">
+            <div class="notebook-item-head">
+              <span class="notebook-track-pill is-${escapeHtml(nb.track)}">${escapeHtml(track.label)}</span>
+              <span class="notebook-item-cells">${nb.codeCells} code cells · Free Colab CPU</span>
+            </div>
+            <h3 class="notebook-item-title">${escapeHtml(nb.title)}</h3>
+            <p class="notebook-item-summary">${escapeHtml(nb.summary)}</p>
+          </div>
+          <footer class="notebook-item-actions">
+            <a class="notebook-btn notebook-btn-colab" href="${escapeHtml(colabUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(ariaTitle)} in Google Colab">▶ Open in Colab</a>
+            <a class="notebook-btn notebook-btn-download" href="${escapeHtml(downloadUrl)}" download="${escapeHtml(nb.file)}" aria-label="Download ${escapeHtml(ariaTitle)} notebook file">↓ .ipynb</a>
+            <a class="notebook-btn notebook-btn-github" href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(ariaTitle)} on GitHub">GitHub ↗</a>
+          </footer>
+        </div>
+      </article>`;
+    })
+    .join('\n');
+
+  return `<section class="chapter-notebooks-card" id="chapter-notebooks" aria-label="Chapter ${ch.chapNum} Python Lab Notebooks">
+  <details class="chapter-notebooks-details" open>
+    <summary class="chapter-notebooks-summary">
+      <span class="chapter-notebooks-summary-main">
+        <span class="chapter-notebooks-chevron" aria-hidden="true">▾</span>
+        <span class="chapter-notebooks-badge">Python Labs</span>
+        <span class="chapter-notebooks-heading">Chapter ${ch.chapNum} Interactive Colab Notebooks</span>
+      </span>
+      <span class="chapter-notebooks-meta">${countLabel} · Guided Walkthrough + Practice Lab</span>
+    </summary>
+    <div class="chapter-notebooks-list">
+      ${itemsHtml}
+    </div>
+  </details>
+</section>`;
+}
+
+function buildPrintNotebooksHtml(ch, notebooks) {
+  if (!notebooks || !notebooks.length) return '';
+  const links = notebooks
+    .map((nb) => {
+      const track = NOTEBOOK_TRACKS[nb.track]?.label || nb.track;
+      const { colabUrl } = getNotebookUrls(nb, '../');
+      return `<div><strong>${escapeHtml(track)}:</strong> ${escapeHtml(nb.title)} — <a href="${escapeHtml(colabUrl)}">${escapeHtml(colabUrl)}</a></div>`;
+    })
+    .join('');
+  return `<div class="print-only-notebook-link"><strong>&lt;/&gt; Chapter ${ch.chapNum} Python Colab Notebooks:</strong>${links}</div>`;
+}
+
+function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   const prev = idx > 0 ? chapters[idx - 1] : null;
   const next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
   const meta = CHAPTER_TOPICS[ch.slug] || { session: 'Course Reader' };
   const video = CHAPTER_VIDEOS[ch.slug] || null;
+  const notebooks = notebookMeta.byChapter[ch.slug] || [];
   const chLabel = ch.isAppendix ? 'Appendices A–E' : `Chapter ${ch.chapNum}`;
 
   const tocVideoItem = video
     ? `<li class="toc-item"><a class="toc-link toc-link-video" href="#chapter-video">▶ Chapter Video (${escapeHtml(video.duration)})</a></li>\n`
     : '';
+  const tocNotebookItem = notebooks.length
+    ? `<li class="toc-item"><a class="toc-link toc-link-notebooks" href="#chapter-notebooks">&lt;/&gt; Python Notebooks (${notebooks.length})</a></li>\n`
+    : '';
 
   const tocItems =
     tocVideoItem +
+    tocNotebookItem +
     ch.sections
       .map(
         (s) => `<li class="${s.level === 3 ? 'toc-item-sub' : 'toc-item'}">
@@ -628,6 +960,8 @@ function buildChapterPage(ch, idx, chapters, assetHashes) {
   const printVideoHtml = video
     ? `<div class="print-only-video-link"><strong>▶ Chapter ${ch.chapNum} Video (${escapeHtml(video.duration)}):</strong> ${escapeHtml(video.title)} — <a href="${escapeHtml(`https://www.youtube.com/watch?v=${video.id}&list=${YOUTUBE_PLAYLIST_ID}&index=${video.index}`)}">https://youtu.be/${escapeHtml(video.id)}</a></div>`
     : '';
+  const notebooksCardHtml = buildChapterNotebooksCard(ch, notebooks);
+  const printNotebooksHtml = buildPrintNotebooksHtml(ch, notebooks);
 
   const mainHtml = `<article class="reader-article">
   <header class="chapter-header">
@@ -650,6 +984,8 @@ function buildChapterPage(ch, idx, chapters, assetHashes) {
 
   ${videoCardHtml}
   ${printVideoHtml}
+  ${notebooksCardHtml}
+  ${printNotebooksHtml}
 
   <div class="reader-body">
     ${ch.html}
@@ -678,6 +1014,9 @@ function main() {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(path.join(DIST, 'chapters'), { recursive: true });
   fs.mkdirSync(path.join(DIST, 'assets', 'katex'), { recursive: true });
+
+  // 0. Load and validate all chapter Python notebooks
+  const notebookMeta = loadNotebookMetadata();
 
   // 1. Parse all 14 chapters + Appendices A–E from the single-file EXPANDED LaTeX source
   const singleFile = path.join(SRC_LATEX, 'SEAS6505_Reader_Rev14_EXPANDED.tex');
@@ -753,7 +1092,7 @@ function main() {
     }
   }
 
-  // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF)
+  // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF, notebooks)
   const cssPath = path.join(ROOT, 'src', 'styles', 'reader.css');
   const jsPath = path.join(ROOT, 'src', 'client', 'reader.js');
   const cssBuf = fs.readFileSync(cssPath);
@@ -768,6 +1107,9 @@ function main() {
   fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
   copyDirSync(path.join(katexDist, 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
   copyDirSync(path.join(SRC_LATEX, 'fig'), path.join(DIST, 'fig'));
+  if (fs.existsSync(SRC_NOTEBOOKS)) {
+    copyDirSync(SRC_NOTEBOOKS, path.join(DIST, 'notebooks'));
+  }
   const pdfSrc = path.join(ROOT, 'src', 'assets', PDF_FILENAME);
   if (fs.existsSync(pdfSrc)) {
     fs.copyFileSync(pdfSrc, path.join(DIST, 'assets', PDF_FILENAME));
@@ -786,16 +1128,16 @@ function main() {
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
   // 6. Emit HTML pages
-  fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(chapters, totals, assetHashes), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(chapters, totals, assetHashes, notebookMeta), 'utf8');
   chapters.forEach((ch, idx) => {
-    const html = buildChapterPage(ch, idx, chapters, assetHashes);
+    const html = buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta);
     fs.writeFileSync(path.join(DIST, 'chapters', `${ch.slug}.html`), html, 'utf8');
   });
 
   const elapsed = Date.now() - startTime;
   console.log(`Built SEAS 6505 Course Reader (EXPANDED) in ${elapsed}ms -> dist/`);
   console.log(
-    `Pages: ${chapters.length + 1} | Words: ${totals.words.toLocaleString()} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Updates: ${totals.updates} | Plain-English Boxes: ${totals.plainBoxes} | Inline PE: ${totals.pe}`
+    `Pages: ${chapters.length + 1} | Words: ${totals.words.toLocaleString()} | Sections: ${totals.sections} | Math: ${totals.mathExprs} (${totals.equations} numbered) | Figures: ${totals.figures} | Notebooks: ${notebookMeta.total} | Updates: ${totals.updates} | Plain-English Boxes: ${totals.plainBoxes} | Inline PE: ${totals.pe}`
   );
 }
 

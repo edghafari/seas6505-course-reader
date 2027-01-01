@@ -924,6 +924,286 @@ button {
   text-decoration: underline;
 }
 
+.toc-link-notebooks {
+  color: var(--gw-navy);
+  font-weight: 600;
+}
+
+.toc-notebook-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gw-navy);
+  text-decoration: none;
+}
+
+.toc-notebook-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Chapter Python Lab Notebooks Card ---------- */
+.chapter-notebooks-card {
+  margin: 0 0 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.chapter-notebooks-details {
+  display: block;
+}
+
+.chapter-notebooks-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.chapter-notebooks-summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-notebooks-details:not([open]) > .chapter-notebooks-summary {
+  border-bottom-color: transparent;
+}
+
+.chapter-notebooks-summary:hover {
+  background: var(--bg-hover);
+}
+
+.chapter-notebooks-summary:focus-visible {
+  outline: 2px solid var(--gw-teal);
+  outline-offset: -2px;
+}
+
+.chapter-notebooks-summary-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.chapter-notebooks-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--gw-navy);
+  font-size: 0.72rem;
+  transform: rotate(-90deg);
+}
+
+.chapter-notebooks-details[open] > .chapter-notebooks-summary .chapter-notebooks-chevron {
+  transform: rotate(0deg);
+}
+
+.chapter-notebooks-badge {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--gw-teal);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .chapter-notebooks-badge {
+  color: #061820;
+}
+
+.chapter-notebooks-heading {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gw-navy);
+  line-height: 1.3;
+}
+
+.chapter-notebooks-meta {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.chapter-notebooks-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.chapter-notebooks-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-notebooks-chevron {
+    transition: transform 0.2s ease;
+  }
+  .chapter-notebooks-details::details-content {
+    transition: block-size 0.24s ease-in-out, content-visibility 0.24s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.chapter-notebooks-list {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notebook-item {
+  container-type: inline-size;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  padding: 12px 14px;
+}
+
+.notebook-item-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.notebook-item-info {
+  min-width: 0;
+}
+
+.notebook-item-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.notebook-track-pill {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.notebook-track-pill.is-guided {
+  background: var(--gw-teal-bg);
+  color: var(--gw-teal);
+  border: 1px solid var(--gw-teal-border);
+}
+
+.notebook-track-pill.is-labs {
+  background: var(--gw-gold-soft);
+  color: var(--gw-navy);
+  border: 1px solid rgba(170, 152, 104, 0.45);
+}
+
+.notebook-item-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.notebook-item-cells {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.notebook-item-summary {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.notebook-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.notebook-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.notebook-btn-colab {
+  background: var(--gw-navy-header);
+  color: #FFFFFF !important;
+  border: 1px solid transparent;
+}
+
+.notebook-btn-colab:hover {
+  filter: brightness(1.14);
+}
+
+.notebook-btn-download,
+.notebook-btn-github {
+  background: var(--bg-surface);
+  color: var(--gw-navy) !important;
+  border: 1px solid var(--border-strong);
+}
+
+.notebook-btn-download:hover,
+.notebook-btn-github:hover {
+  background: var(--bg-hover);
+  border-color: var(--gw-navy);
+}
+
+@container (max-width: 560px) {
+  .notebook-item-grid {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+.print-only-notebook-link {
+  display: none;
+}
+
 /* ---------- Reader Prose Typography ---------- */
 .reader-body {
   font-family: var(--reader-font);
@@ -2156,10 +2436,12 @@ em {
   .callout-toggle,
   .figure-zoom-hint,
   .chapter-header-bar,
-  .chapter-video-card {
+  .chapter-video-card,
+  .chapter-notebooks-card {
     display: none !important;
   }
-  .print-only-video-link {
+  .print-only-video-link,
+  .print-only-notebook-link {
     display: block !important;
     margin: 10pt 0 14pt !important;
     padding: 7pt 10pt !important;
@@ -2172,7 +2454,8 @@ em {
     color: #033C5A !important;
     break-inside: avoid !important;
   }
-  .print-only-video-link a {
+  .print-only-video-link a,
+  .print-only-notebook-link a {
     color: #0B5D6B !important;
     text-decoration: underline !important;
   }
