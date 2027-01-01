@@ -570,6 +570,10 @@ function buildSidebar(chapters, activeSlug, rootPrefix) {
     <span class="nav-item-num">⌂</span>
     <span class="nav-item-title">Course Overview &amp; Syllabus</span>
   </a>
+  <a class="nav-item-link${activeSlug === 'visualizers' ? ' is-current' : ''}" href="${rootPrefix}visualizers.html">
+    <span class="nav-item-num">∑</span>
+    <span class="nav-item-title">Visualizer Studio (14)</span>
+  </a>
 
   <div class="sidebar-progress">
     <div class="sidebar-progress-top">
@@ -749,9 +753,11 @@ function buildHtmlShell({
   mainHtml,
   tocHtml = '',
   assetHashes = {},
+  extraScripts = [],
 }) {
   const cssVer = assetHashes.css ? `?v=${assetHashes.css}` : '';
   const jsVer = assetHashes.js ? `?v=${assetHashes.js}` : '';
+  const extraScriptsHtml = extraScripts.map((src) => `\n  <script src="${src}" defer></script>`).join('');
   const faviconSvg = encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#033C5A"/><rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#AA9868" stroke-width="3"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#FFFFFF">GW</text></svg>'
   );
@@ -796,7 +802,7 @@ function buildHtmlShell({
   </div>
   ${buildModals()}
   <script src="${rootPrefix}assets/search-index.js" defer></script>
-  <script src="${rootPrefix}assets/reader.js${jsVer}" defer></script>
+  <script src="${rootPrefix}assets/reader.js${jsVer}" defer></script>${extraScriptsHtml}
 </body>
 </html>`;
 }
@@ -887,6 +893,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
 
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
+        <a class="btn-ghost-light" href="./visualizers.html">∑ Visualizer Studio (14)</a>
         <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
         <a class="btn-ghost-light" href="#labs-directory">&lt;/&gt; Python Labs (${notebookMeta.total})</a>
         <a class="btn-ghost-light" href="./assets/${NOTEBOOKS_ZIP_FILENAME}" download>↓ All ${notebookMeta.total} Notebooks (.zip)</a>
@@ -1161,11 +1168,15 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   const quiz = CHAPTER_QUIZZES[ch.slug] || [];
   const chLabel = ch.isAppendix ? 'Appendices A–E' : `Chapter ${ch.chapNum}`;
 
+  const hasViz = /^ch\d{2}$/.test(ch.slug);
   const tocVideoItem = video
     ? `<li class="toc-item"><a class="toc-link toc-link-video" href="#chapter-video">▶ Chapter Video (${escapeHtml(video.duration)})</a></li>\n`
     : '';
   const tocNotebookItem = notebooks.length
     ? `<li class="toc-item"><a class="toc-link toc-link-notebooks" href="#chapter-notebooks">&lt;/&gt; Python Notebooks (${notebooks.length})</a></li>\n`
+    : '';
+  const tocVizItem = hasViz
+    ? `<li class="toc-item"><a class="toc-link toc-link-viz" href="#chapter-visualizer">∑ Interactive Visualizer</a></li>\n`
     : '';
   const tocQuizItem = quiz.length
     ? `\n<li class="toc-item"><a class="toc-link toc-link-quiz" href="#chapter-quiz">✓ Quick Self-Check Quiz (${quiz.length})</a></li>`
@@ -1174,6 +1185,7 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   const tocItems =
     tocVideoItem +
     tocNotebookItem +
+    tocVizItem +
     ch.sections
       .map(
         (s) => `<li class="${s.level === 3 ? 'toc-item-sub' : 'toc-item'}">
@@ -1231,6 +1243,22 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
     : '';
   const notebooksCardHtml = buildChapterNotebooksCard(ch, notebooks);
   const printNotebooksHtml = buildPrintNotebooksHtml(ch, notebooks);
+  const vizCardHtml = hasViz
+    ? `<section class="chapter-viz-card no-print" id="chapter-visualizer" data-chapter-viz="${ch.slug}" aria-label="Interactive chapter visualizer">
+  <div class="chapter-viz-header">
+    <div class="chapter-viz-header-main">
+      <span class="chapter-viz-badge">∑ Interactive Visualizer</span>
+      <span class="chapter-viz-title">Loading interactive lab…</span>
+    </div>
+    <div class="chapter-viz-actions">
+      <a class="chapter-viz-studio-btn" href="../visualizers.html">All 14 Labs ↗</a>
+      <button type="button" class="chapter-viz-toggle-btn" data-viz-toggle aria-expanded="true">Hide</button>
+    </div>
+  </div>
+  <p class="chapter-viz-sub"></p>
+  <div class="chapter-viz-body"></div>
+</section>`
+    : '';
   const quizCardHtml = buildChapterQuizCard(ch, quiz);
 
   const mainHtml = `<article class="reader-article">
@@ -1249,6 +1277,7 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
     <div class="chapter-header-bar">
       <button type="button" class="icon-btn" data-complete-toggle>Mark chapter complete</button>
       <button type="button" class="icon-btn" data-bookmark-current>☆ Bookmark chapter</button>
+      ${hasViz ? '<a class="icon-btn" href="#chapter-visualizer">∑ Visualizer</a>' : ''}
     </div>
   </header>
 
@@ -1256,6 +1285,7 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
   ${printVideoHtml}
   ${notebooksCardHtml}
   ${printNotebooksHtml}
+  ${vizCardHtml}
 
   <div class="reader-body">
     ${ch.html}
@@ -1278,6 +1308,37 @@ function buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta) {
     mainHtml,
     tocHtml,
     assetHashes,
+    extraScripts: hasViz ? [`../assets/visualizers.js?v=${assetHashes.viz}`] : [],
+  });
+}
+
+function buildVisualizersPage(chapters, assetHashes) {
+  const mainHtml = `<div class="home-container" id="viz-studio">
+  <section class="home-section">
+    <div class="home-section-head">
+      <h1 class="home-section-title" style="font-size:1.8rem">∑ SEAS 6505 Quantitative AI Visualizer Studio (14 Live SVG Labs)</h1>
+    </div>
+    <p class="home-section-sub">Experiment interactively with the core mathematical concepts across all 14 chapters — every visualizer below is also embedded directly inside its corresponding chapter.</p>
+    <div class="sim-tabs" role="tablist" aria-label="Filter visualizers by topic" style="margin-bottom:16px">
+      <button type="button" class="sim-tab is-active" data-viz-filter="all">All 14 Chapters</button>
+      <button type="button" class="sim-tab" data-viz-filter="core">Foundations, Stats &amp; SVD (4)</button>
+      <button type="button" class="sim-tab" data-viz-filter="deep">Deep Learning, CNN, NLP &amp; VAE (4)</button>
+      <button type="button" class="sim-tab" data-viz-filter="systems">Graphs, OR, Markov, Logic, PDE &amp; DP (6)</button>
+    </div>
+    <div class="calc-grid" id="viz-studio-grid"></div>
+  </section>
+</div>`;
+  return buildHtmlShell({
+    title: 'Quantitative AI Visualizer Studio (14 Labs) — SEAS 6505 Course Reader',
+    description: 'Interactive in-browser SVG labs for all 14 chapters of SEAS 6505: Quantitative Methods in AI.',
+    rootPrefix: './',
+    bodyAttrs: 'data-chapter="visualizers" data-chapter-title="Visualizer Studio"',
+    shellClass: 'is-home',
+    crumbLabel: 'Visualizer Studio (14)',
+    sidebarHtml: buildSidebar(chapters, 'visualizers', './'),
+    mainHtml,
+    assetHashes,
+    extraScripts: [`./assets/visualizers.js?v=${assetHashes.viz}`],
   });
 }
 
@@ -1367,14 +1428,18 @@ function main() {
   // 5. Copy static assets (CSS, JS, KaTeX CSS & fonts, figures, PDF, Formula Sheet, notebooks)
   const cssPath = path.join(ROOT, 'src', 'styles', 'reader.css');
   const jsPath = path.join(ROOT, 'src', 'client', 'reader.js');
+  const vizPath = path.join(ROOT, 'src', 'client', 'visualizers.js');
   const cssBuf = fs.readFileSync(cssPath);
   const jsBuf = fs.readFileSync(jsPath);
+  const vizBuf = fs.readFileSync(vizPath);
   const assetHashes = {
     css: crypto.createHash('sha256').update(cssBuf).digest('hex').slice(0, 8),
     js: crypto.createHash('sha256').update(jsBuf).digest('hex').slice(0, 8),
+    viz: crypto.createHash('sha256').update(vizBuf).digest('hex').slice(0, 8),
   };
   fs.writeFileSync(path.join(DIST, 'assets', 'reader.css'), cssBuf);
   fs.writeFileSync(path.join(DIST, 'assets', 'reader.js'), jsBuf);
+  fs.writeFileSync(path.join(DIST, 'assets', 'visualizers.js'), vizBuf);
   const katexDist = path.join(ROOT, 'node_modules', 'katex', 'dist');
   fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(DIST, 'assets', 'katex', 'katex.min.css'));
   copyDirSync(path.join(katexDist, 'fonts'), path.join(DIST, 'assets', 'katex', 'fonts'));
@@ -1411,6 +1476,7 @@ function main() {
 
   // 6. Emit HTML pages
   fs.writeFileSync(path.join(DIST, 'index.html'), buildHomePage(chapters, totals, assetHashes, notebookMeta), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'visualizers.html'), buildVisualizersPage(chapters, assetHashes), 'utf8');
   chapters.forEach((ch, idx) => {
     const html = buildChapterPage(ch, idx, chapters, assetHashes, notebookMeta);
     fs.writeFileSync(path.join(DIST, 'chapters', `${ch.slug}.html`), html, 'utf8');
