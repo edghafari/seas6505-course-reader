@@ -350,6 +350,15 @@ function renderInline(str, ctx) {
           i = arg.endIdx;
           continue;
         }
+        if (cmd === 'href') {
+          flushBuf();
+          const urlArg = readBalanced(str, pos);
+          const textArg = readBalanced(str, urlArg.endIdx);
+          const cleanUrl = urlArg.content.replace(/\\_/g, '_').replace(/\\&/g, '&').replace(/\\%/g, '%').trim();
+          out += `<a class="reader-ext-link" href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">${renderInline(textArg.content, ctx)}</a>`;
+          i = textArg.endIdx;
+          continue;
+        }
         if (cmd === 'ref') {
           flushBuf();
           const arg = readBalanced(str, pos);

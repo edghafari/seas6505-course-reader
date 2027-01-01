@@ -1,13 +1,16 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { fileURLToPath } from 'url';
+import katex from 'katex';
 import { parseChapterTex, splitSingleFileTex, escapeHtml } from './latex-parser.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SRC_LATEX = path.join(ROOT, 'src', 'latex');
 const DIST = path.join(ROOT, 'dist');
+const NOTEBOOKS_ZIP_FILENAME = 'SEAS6505_Student_Notebooks.zip';
 
 const LECTURES = [
   {
@@ -367,6 +370,138 @@ function loadNotebookMetadata() {
   return { byChapter: stats, total };
 }
 
+const NOTATION_GUIDE = [
+  { sym: String.raw`\vec{x},\, X,\, \vec{\omega},\, \vec{\theta}`, ch: 'All', desc: 'Input feature vector, design/data matrix, and learnable model weights or parameters.' },
+  { sym: String.raw`\|\vec{x}\|_p,\, \|A\|_F,\, \|A\|_2`, ch: '3, 4, 6', desc: 'Vector ℓp norm (p = 1, 2, ∞); matrix Frobenius norm vs. spectral norm (largest singular value).' },
+  { sym: String.raw`\kappa(A) = \sigma_1 / \sigma_r`, ch: '3, 6, 10', desc: 'Matrix condition number measuring worst-case sensitivity of linear solves Ax = b to perturbations.' },
+  { sym: String.raw`\sigma(\cdot)\text{ vs. }\sigma\text{ vs. }\sigma_i`, ch: '2, 3, 4, 6', desc: 'Logistic sigmoid (Ch. 3–4); standard deviation (Ch. 2, 11); i-th singular value (Ch. 6).' },
+  { sym: String.raw`\lambda`, ch: '3, 6, 9–11', desc: 'Ridge/LASSO penalty (Ch. 3); eigenvalue or Fiedler value λ₂ (Ch. 6, 9, 11); arrival rate (Ch. 2, 10); dual multiplier (Ch. 10).' },
+  { sym: String.raw`L\text{ vs. }\mathcal{L}`, ch: '3, 4, 8–10, 13', desc: 'Loss (Ch. 3–4); likelihood (Ch. 2, 8); graph Laplacian D − A (Ch. 9); Lagrangian (Ch. 10); Laplace transform / operator (Ch. 13).' },
+  { sym: String.raw`\nabla f,\, J_f,\, H_f`, ch: '3, 4, 10, 13', desc: 'Gradient vector, Jacobian matrix of first partial derivatives, and Hessian matrix of second partials.' },
+  { sym: String.raw`\eta\text{ vs. }\gamma`, ch: '3, 4, 11', desc: 'Optimization learning rate / step size η (Ch. 3–4); reinforcement-learning discount factor γ ∈ [0, 1) (Ch. 11).' },
+  { sym: String.raw`P(Y \mid do(X=x))`, ch: '9, 11', desc: 'Pearl’s causal intervention (graph surgery), distinct from observational conditioning P(Y | X = x).' },
+  { sym: String.raw`H(P),\, D_{\mathrm{KL}}(P\|Q)`, ch: '3, 4, 8', desc: 'Shannon entropy and asymmetric Kullback–Leibler divergence (always ≥ 0).' },
+  { sym: String.raw`Q,\, K,\, V,\, d_k`, ch: '7, 8', desc: 'Transformer query, key, value projections and head dimension scaling dot products by 1/√d_k.' },
+  { sym: String.raw`A = U\Sigma V^t`, ch: '6, 9, 10', desc: 'Singular Value Decomposition (Ch. 6); A also denotes graph adjacency matrix (Ch. 9) and LP constraint matrix (Ch. 10).' },
+  { sym: String.raw`\forall,\, \exists,\, \neg,\, \to,\, \Box,\, \Diamond`, ch: '12', desc: 'First-order quantifiers, negation, implication, and LTL Always (□ / G) and Eventually (◇ / F).' },
+  { sym: String.raw`\partial_t u,\, \Delta u,\, r`, ch: '13', desc: 'Time partial derivative, spatial Laplacian ∇²u, and CFL stability ratio r = αΔt / Δx².' },
+  { sym: String.raw`\varepsilon,\, \delta,\, R`, ch: '14', desc: 'Differential privacy budget (ε, δ) (smaller ε = stronger privacy) and randomized-smoothing certified radius R.' },
+];
+
+function renderMathInline(tex) {
+  return katex.renderToString(tex, { displayMode: false, throwOnError: false, strict: 'ignore' });
+}
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function createZipBuffer(entries) {
+  const localChunks = [];
+  const centralChunks = [];
+  let offset = 0;
+
+  for (const { name, data } of entries) {
+    const nameBuf = Buffer.from(name, 'utf8');
+    const comp = zlib.deflateRawSync(data, { level: 6 });
+    const crc = crc32(data);
+
+    const local = Buffer.alloc(30 + nameBuf.length);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(0x0800, 6);
+    local.writeUInt16LE(8, 8);
+    local.writeUInt16LE(0, 10);
+    local.writeUInt16LE(0x599f, 12); // 2026-12-31 DOS date
+    local.writeUInt32LE(crc, 14);
+    local.writeUInt32LE(comp.length, 18);
+    local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(nameBuf.length, 26);
+    local.writeUInt16LE(0, 28);
+    nameBuf.copy(local, 30);
+
+    localChunks.push(local, comp);
+
+    const central = Buffer.alloc(46 + nameBuf.length);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(20, 4);
+    central.writeUInt16LE(20, 6);
+    central.writeUInt16LE(0x0800, 8);
+    central.writeUInt16LE(8, 10);
+    central.writeUInt16LE(0, 12);
+    central.writeUInt16LE(0x599f, 14);
+    central.writeUInt32LE(crc, 16);
+    central.writeUInt32LE(comp.length, 20);
+    central.writeUInt32LE(data.length, 24);
+    central.writeUInt16LE(nameBuf.length, 28);
+    central.writeUInt16LE(0, 30);
+    central.writeUInt16LE(0, 32);
+    central.writeUInt16LE(0, 34);
+    central.writeUInt16LE(0, 36);
+    central.writeUInt32LE(0, 38);
+    central.writeUInt32LE(offset, 42);
+    nameBuf.copy(central, 46);
+
+    centralChunks.push(central);
+    offset += local.length + comp.length;
+  }
+
+  const centralBuf = Buffer.concat(centralChunks);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(0, 4);
+  eocd.writeUInt16LE(0, 6);
+  eocd.writeUInt16LE(entries.length, 8);
+  eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(centralBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+  eocd.writeUInt16LE(0, 20);
+
+  return Buffer.concat([...localChunks, centralBuf, eocd]);
+}
+
+function buildNotebooksZip(notebookMeta) {
+  const readmeText = [
+    'SEAS 6505: Quantitative Methods in AI — Student Python Colab Notebooks (31 Labs)',
+    'GW School of Engineering & Applied Science | Course Reader Rev. 14',
+    'Web Reader: https://edghafari.github.io/seas6505-course-reader/',
+    '',
+    'Folders:',
+    '  guided/  — 17 step-by-step Guided Walkthrough tutorials (Ch. 1–14, A/B splits for Ch. 3, 7, 11)',
+    '  labs/    — 14 Practice Labs (# TODO coding exercises, assert checks, and 4 review questions each)',
+    '',
+    'Runtime: Standard free Google Colab CPU runtime or local JupyterLab / VS Code (numpy, matplotlib, networkx).',
+    '',
+  ].join('\n');
+
+  const entries = [
+    { name: 'SEAS6505_Student_Notebooks/README.txt', data: Buffer.from(readmeText, 'utf8') },
+  ];
+
+  for (const list of Object.values(notebookMeta.byChapter)) {
+    for (const nb of list) {
+      const fullPath = path.join(SRC_NOTEBOOKS, nb.track, nb.file);
+      entries.push({
+        name: `SEAS6505_Student_Notebooks/${nb.track}/${nb.file}`,
+        data: fs.readFileSync(fullPath),
+      });
+    }
+  }
+  return createZipBuffer(entries);
+}
+
 function copyDirSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
@@ -707,6 +842,38 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
     })
     .join('\n');
 
+  const labsDirRows = chapters
+    .filter((c) => !c.isAppendix)
+    .map((c) => {
+      const nbs = notebookMeta.byChapter[c.slug] || [];
+      const guided = nbs.filter((n) => n.track === 'guided');
+      const labs = nbs.filter((n) => n.track === 'labs');
+      const renderStack = (list) =>
+        `<div class="labs-dir-stack">${list
+          .map((nb) => {
+            const { colabUrl, downloadUrl } = getNotebookUrls(nb, './');
+            return `<div class="labs-dir-entry">
+              <a class="labs-dir-colab" href="${escapeHtml(colabUrl)}" target="_blank" rel="noopener noreferrer" title="Open ${escapeHtml(nb.title)} in Google Colab">▶ ${escapeHtml(nb.title)}</a>
+              <a class="labs-dir-dl" href="${escapeHtml(downloadUrl)}" download="${escapeHtml(nb.file)}" title="Download ${escapeHtml(nb.file)}">↓ .ipynb</a>
+            </div>`;
+          })
+          .join('')}</div>`;
+      return `<tr>
+        <td><strong><a class="toc-chapter-link" href="./chapters/${c.slug}.html#chapter-notebooks">Ch. ${c.chapNum}</a></strong></td>
+        <td>${renderStack(guided)}</td>
+        <td>${renderStack(labs)}</td>
+      </tr>`;
+    })
+    .join('\n');
+
+  const notationRows = NOTATION_GUIDE.map(
+    (item) => `<tr>
+      <td class="notation-sym-cell">${renderMathInline(item.sym)}</td>
+      <td style="white-space:nowrap;font-family:var(--font-mono);font-size:0.78rem">${escapeHtml(item.ch)}</td>
+      <td>${escapeHtml(item.desc)}</td>
+    </tr>`
+  ).join('\n');
+
   const mainHtml = `<div class="home-container">
   <section class="hero-cover" aria-label="SEAS 6505 Course Reader Cover">
     <h1 class="hero-cover-plate">
@@ -718,6 +885,8 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
       <div class="hero-actions">
         <a class="btn-primary" href="./chapters/ch01.html">Start Reading Chapter 1 →</a>
         <a class="btn-ghost-light" href="${YOUTUBE_PLAYLIST_URL}" target="_blank" rel="noopener noreferrer">▶ Video Playlist (14)</a>
+        <a class="btn-ghost-light" href="#labs-directory">&lt;/&gt; Python Labs (${notebookMeta.total})</a>
+        <a class="btn-ghost-light" href="./assets/${NOTEBOOKS_ZIP_FILENAME}" download>↓ All ${notebookMeta.total} Notebooks (.zip)</a>
         <button type="button" class="btn-ghost-light" data-open-search>⌕ Search Reader (⌘K)</button>
         <a class="btn-ghost-light" href="./assets/${PDF_FILENAME}" download>↓ Revision 14 PDF</a>
       </div>
@@ -781,6 +950,55 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="home-section" id="labs-directory">
+    <div class="home-section-head">
+      <h2 class="home-section-title">Interactive Python Colab Labs Directory (${notebookMeta.total} Notebooks)</h2>
+      <a class="notebook-btn notebook-btn-colab" href="./assets/${NOTEBOOKS_ZIP_FILENAME}" download>↓ Download All ${notebookMeta.total} Notebooks (.zip)</a>
+    </div>
+    <div class="table-scroll">
+      <table class="reader-table">
+        <thead>
+          <tr>
+            <th>Ch.</th>
+            <th>Guided Walkthrough (17 Tutorials)</th>
+            <th>Practice Lab (14 Exercise &amp; Review Notebooks)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${labsDirRows}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="home-section" id="notation-guide">
+    <div class="home-section-head">
+      <h2 class="home-section-title">Master Notation &amp; Overloaded Symbols Guide</h2>
+    </div>
+    <details class="notation-guide-details" open>
+      <summary class="notation-guide-summary">
+        <span>Disambiguating shared mathematical symbols across Chapters 1–14</span>
+        <span class="chapter-notebooks-meta">15 core symbols · click to collapse</span>
+      </summary>
+      <div class="notation-guide-body">
+        <div class="table-scroll">
+          <table class="reader-table">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Chapters</th>
+                <th>Meaning(s) &amp; Disambiguation</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${notationRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </section>
 </div>`;
 
@@ -1109,6 +1327,8 @@ function main() {
   copyDirSync(path.join(SRC_LATEX, 'fig'), path.join(DIST, 'fig'));
   if (fs.existsSync(SRC_NOTEBOOKS)) {
     copyDirSync(SRC_NOTEBOOKS, path.join(DIST, 'notebooks'));
+    const zipBuf = buildNotebooksZip(notebookMeta);
+    fs.writeFileSync(path.join(DIST, 'assets', NOTEBOOKS_ZIP_FILENAME), zipBuf);
   }
   const pdfSrc = path.join(ROOT, 'src', 'assets', PDF_FILENAME);
   if (fs.existsSync(pdfSrc)) {

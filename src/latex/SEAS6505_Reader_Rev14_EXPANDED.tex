@@ -117,6 +117,35 @@
     \renderchaptervideo{14}{2s3_RWCerkA}{5:50}{The Anatomy of a Decision}\fi
 }
 
+% ---------- Chapter Python Colab Lab Boxes ----------
+\newtcolorbox{colabbox}[1][]{enhanced,colback=gwtealbg,colframe=gwteal,borderline west={3pt}{0pt}{gwteal},
+  boxrule=0.6pt,arc=1.5pt,left=8pt,right=8pt,top=4pt,bottom=4pt,before skip=0pt,after skip=8pt,
+  fontupper=\sffamily\footnotesize,#1}
+\newcommand{\chcolab}[3]{\href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/\detokenize{#1}/\detokenize{#2}}{{\color{gwteal}\bfseries\underline{#3}}}}
+\newcommand{\renderchaptercolab}[3]{% #1=ch, #2=guided links, #3=lab link
+  \begin{colabbox}%
+    {\colorbox{gwteal}{\color{white}\bfseries\scriptsize\strut\ Chapter #1 Colab Labs\ }}%
+    \hspace{5pt}{\bfseries\color{gwnavy}Guided:} #2\hspace{6pt}{\color{gwslate}\textbar}\hspace{6pt}{\bfseries\color{gwnavy}Practice Lab:} #3%
+  \end{colabbox}%
+}
+\newcommand{\chaptercolabbox}[1]{%
+  \ifcase#1\or
+    \renderchaptercolab{1}{\chcolab{guided}{SEAS6505_Ch01_Math_of_AI_Tour_STUDENT.ipynb}{Why Learn the Math of AI?}}{\chcolab{labs}{SEAS6505_Ch01_Why_Math_for_AI_Student.ipynb}{Scaling Laws \& Softmax Lab}}\or
+    \renderchaptercolab{2}{\chcolab{guided}{SEAS6505_Ch02_Data_STUDENT.ipynb}{Data \& Distributions}}{\chcolab{labs}{SEAS6505_Ch02_Data_Distributions_AB_Testing_Student.ipynb}{Model Collapse \& A/B Testing Lab}}\or
+    \renderchaptercolab{3}{\chcolab{guided}{SEAS6505_Ch03A_Regression_STUDENT.ipynb}{Part A: Regression}, \chcolab{guided}{SEAS6505_Ch03B_Classification_STUDENT.ipynb}{Part B: Classification}}{\chcolab{labs}{SEAS6505_Ch03_Fitting_Functions_to_Data_Student.ipynb}{Overfitting, F1 \& KV Cache Lab}}\or
+    \renderchaptercolab{4}{\chcolab{guided}{SEAS6505_Ch04_Neural_Networks_STUDENT.ipynb}{How Neural Networks Learn}}{\chcolab{labs}{SEAS6505_Ch04_Optimization_Neural_Networks_Student.ipynb}{Init, AdamW, Backprop \& MoE Lab}}\or
+    \renderchaptercolab{5}{\chcolab{guided}{SEAS6505_Ch05_Convolution_STUDENT.ipynb}{Convolutional Neural Networks}}{\chcolab{labs}{SEAS6505_Ch05_Convolutional_Neural_Networks_Student.ipynb}{Toeplitz, DFT \& 2D Kernels Lab}}\or
+    \renderchaptercolab{6}{\chcolab{guided}{SEAS6505_Ch06_SVD_STUDENT.ipynb}{Singular Value Decomposition}}{\chcolab{labs}{SEAS6505_Ch06_Singular_Value_Decomposition_Student.ipynb}{Geometry, Compression \& Rand.\ SVD Lab}}\or
+    \renderchaptercolab{7}{\chcolab{guided}{SEAS6505_Ch07A_Language_STUDENT.ipynb}{Part A: Language}, \chcolab{guided}{SEAS6505_Ch07B_Forecasting_STUDENT.ipynb}{Part B: Forecasting}}{\chcolab{labs}{SEAS6505_Ch07_NLP_Embeddings_Transformers_Finance_Student.ipynb}{BM25, Matryoshka \& Attention Lab}}\or
+    \renderchaptercolab{8}{\chcolab{guided}{SEAS6505_Ch08_Generative_Models_STUDENT.ipynb}{Models That Create}}{\chcolab{labs}{SEAS6505_Ch08_Probabilistic_Generative_Models_Student.ipynb}{KL, VAE ELBO \& Diffusion Lab}}\or
+    \renderchaptercolab{9}{\chcolab{guided}{SEAS6505_Ch09_Graphs_and_Causes_STUDENT.ipynb}{Graphs and Causes}}{\chcolab{labs}{SEAS6505_Ch09_Graphs_GNNs_GraphRAG_Causality_Student.ipynb}{Laplacians, PageRank, GNNs \& Colliders Lab}}\or
+    \renderchaptercolab{10}{\chcolab{guided}{SEAS6505_Ch10_Decisions_STUDENT.ipynb}{Making the Best Decision}}{\chcolab{labs}{SEAS6505_Ch10_Operations_Research_Queues_Student.ipynb}{LP Duality, Minimax \& LLM Queues Lab}}\or
+    \renderchaptercolab{11}{\chcolab{guided}{SEAS6505_Ch11A_Uncertainty_STUDENT.ipynb}{Part A: Uncertainty}, \chcolab{guided}{SEAS6505_Ch11B_Signals_and_Learning_STUDENT.ipynb}{Part B: Signals \& RL}}{\chcolab{labs}{SEAS6505_Ch11_Probability_Causality_RMT_WorldModels_Student.ipynb}{Bayes, RMT \& Bellman Lab}}\or
+    \renderchaptercolab{12}{\chcolab{guided}{SEAS6505_Ch12_Logic_STUDENT.ipynb}{Logic, Proof \& Checking}}{\chcolab{labs}{SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb}{Truth Tables, FOL, LTL \& RLVR Lab}}\or
+    \renderchaptercolab{13}{\chcolab{guided}{SEAS6505_Ch13_Physics_STUDENT.ipynb}{AI \& Equations of Physics}}{\chcolab{labs}{SEAS6505_Ch13_AI_and_PDEs_Student.ipynb}{FTCS Stability, FEM \& Flow Matching Lab}}\or
+    \renderchaptercolab{14}{\chcolab{guided}{SEAS6505_Ch14_Ethics_STUDENT.ipynb}{Fair, Private \& Honest AI}}{\chcolab{labs}{SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb}{DP, Fairness \& Certified Smoothing Lab}}\fi
+}
+
 % ---------- Chapters ----------
 % \CHAPTER{title}{epigraph}{attribution}
 \newcommand{\CHAPTER}[3]{%
@@ -135,6 +164,7 @@
   \end{center}
   \vspace{4pt}
   \chaptervideobox{\arabic{chap}}%
+  \chaptercolabbox{\arabic{chap}}%
   \startcontents[chap]
   {\color{gwnavy}\large Contents\par}\vspace{3pt}
   {\small\printcontents[chap]{}{1}[2]{}\par}
@@ -335,6 +365,35 @@ Ch.\ 11 & \colablink{guided}{SEAS6505_Ch11A_Uncertainty_STUDENT.ipynb}{Part A: R
 Ch.\ 12 & \colablink{guided}{SEAS6505_Ch12_Logic_STUDENT.ipynb}{Logic, Proof and Checking} & \colablink{labs}{SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb}{Truth Tables, FOL, LTL \& RLVR Lab}\\
 Ch.\ 13 & \colablink{guided}{SEAS6505_Ch13_Physics_STUDENT.ipynb}{AI and the Equations of Physics} & \colablink{labs}{SEAS6505_Ch13_AI_and_PDEs_Student.ipynb}{FTCS Stability, FEM \& Flow Matching Lab}\\
 Ch.\ 14 & \colablink{guided}{SEAS6505_Ch14_Ethics_STUDENT.ipynb}{Fair, Private and Honest AI} & \colablink{labs}{SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb}{DP, Fairness Impossibility \& Smoothing Lab}\\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+\section*{Master Notation \& Overloaded Symbols Guide}
+\begin{videobox}[top=3pt,bottom=3pt,before skip=2pt,after skip=5pt]
+{\bfseries\color{gwnavy}\footnotesize Navigating Multi-Discipline Math Notation:}\hspace{4pt}%
+Because SEAS 6505 integrates linear algebra, probability, optimization, graph theory, queueing, formal logic, and PDEs, several standard letters carry distinct meanings across chapters. Use this 1-page reference whenever a familiar symbol appears in a new domain.
+\end{videobox}
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
+\toprule
+\textbf{Symbol} & \textbf{Chapters} & \textbf{Meaning(s) and Disambiguation}\\
+\midrule
+$\vec{x},\, X,\, \vec{\omega},\, \vec{\theta}$ & All & Input vector $\vec{x} \in \mathbb{R}^d$, design/data matrix $X \in \mathbb{R}^{m \times d}$, model weights $\vec{\omega}$ or parameters $\vec{\theta}$.\\
+$\|\vec{x}\|_p,\, \|A\|_F,\, \|A\|_2$ & 3, 4, 6 & Vector $\ell_p$ norm ($p=1,2,\infty$); matrix Frobenius norm $\sqrt{\sum_{ij} A_{ij}^2}$ vs.\ spectral norm $\sigma_1(A)$.\\
+$\kappa(A) = \sigma_1/\sigma_r$ & 3, 6, 10 & Matrix condition number measuring worst-case sensitivity of linear solves $A\vec{x}=\vec{b}$ to perturbations.\\
+$\sigma(\cdot)$ vs.\ $\sigma$ vs.\ $\sigma_i$ & 2, 3, 4, 6 & Logistic sigmoid $(1+e^{-s})^{-1}$ (Ch.\ 3--4); standard deviation (Ch.\ 2, 11); $i$-th singular value (Ch.\ 6).\\
+$\lambda$ & 3, 6, 9, 10, 11 & Ridge/LASSO penalty (Ch.\ 3); eigenvalue or Fiedler algebraic connectivity $\lambda_2$ (Ch.\ 6, 9, 11); Poisson/queue arrival rate (Ch.\ 2, 10); Lagrange dual multiplier (Ch.\ 10).\\
+$L$ vs.\ $\mathcal{L}$ & 3, 4, 8, 9, 10, 13 & Loss function $L(\vec{\omega})$ (Ch.\ 3--4); likelihood $L(\theta\mid\text{data})$ (Ch.\ 2, 8); graph Laplacian $L = D - A$ (Ch.\ 9); Lagrangian $\mathcal{L}$ (Ch.\ 10); Laplace transform $\mathcal{L}\{f\}$ or differential operator (Ch.\ 13).\\
+$\nabla f,\, J_f,\, H_f$ & 3, 4, 10, 13 & Gradient vector $\nabla f$, Jacobian matrix of first partial derivatives $J_f$, and Hessian matrix of second partials $H_f$.\\
+$\eta$ vs.\ $\gamma$ & 3, 4, 11, 14 & Optimization step size / learning rate $\eta$ (Ch.\ 3--4); RL discount factor $\gamma \in [0,1)$ (Ch.\ 11).\\
+$p(x),\, P(A\mid B),\, \mathbb{E}[\cdot]$ & 2, 8, 11 & Probability density/mass, conditional probability, and expectation; $P(Y \mid do(X=x))$ denotes Pearl's causal intervention (Ch.\ 9, 11), distinct from conditioning $P(Y \mid X=x)$.\\
+$H(P),\, D_{\mathrm{KL}}(P\|Q)$ & 3, 4, 8 & Shannon entropy $-\sum p_i \log p_i$ and Kullback--Leibler divergence $\sum p_i \log(p_i/q_i) \ge 0$ (asymmetric).\\
+$Q,\, K,\, V,\, d_k$ & 7, 8 & Transformer query, key, value projections and head dimension $d_k$ scaling dot products by $1/\sqrt{d_k}$.\\
+$A = U\Sigma V^t$ & 6, 9 & Singular Value Decomposition (Ch.\ 6); $A$ also denotes graph adjacency matrix (Ch.\ 9) and LP constraint matrix (Ch.\ 10).\\
+$\forall,\, \exists,\, \neg,\, \to,\, \Box,\, \Diamond$ & 12 & Universal/existential quantifiers, negation, implication, and Linear Temporal Logic \emph{Always} ($\Box / G$) and \emph{Eventually} ($\Diamond / F$).\\
+$\partial_t u,\, \Delta u = \nabla^2 u$ & 13 & Time partial derivative and spatial Laplacian $\sum_i \partial^2 u/\partial x_i^2$; CFL stability ratio $r = \alpha\Delta t / \Delta x^2$.\\
+$\varepsilon,\, \delta$ & 14 & Differential privacy budget $(\varepsilon,\delta)$ (smaller $\varepsilon$ = stronger privacy) and randomized-smoothing certified radius $R$.\\
 \bottomrule
 \end{tabularx}}
 
@@ -761,6 +820,23 @@ This wrap-up connects Chapter 1's big picture---what AI systems do, where they f
 \item Every subsequent chapter develops one mathematical layer of that engineering stack.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Operational AI engineering:} Production AI systems are concrete mathematical artifacts---built from linear maps, optimization loops, probability distributions, and discrete verifiers---governed by physical power, memory, and latency budgets rather than human-like cognition.
+\item \textbf{Jagged Frontier \& compute scaling:} Frontier capability gains follow predictable empirical scaling relations ($C \approx 6ND$), yet performance remains sharply uneven across verification-heavy vs.\ open-ended tasks.
+\item \textbf{Set-theoretic and functional foundations:} Modeling any AI pipeline begins by specifying exact input/output domains, codomains, compositions, and invariants across the five mathematical pillars of SEAS 6505.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Compute budgeting ($6ND$):} Estimate the total training FLOPs required for a dense $N = 70 \times 10^9$ parameter model trained on $D = 1.5 \times 10^13$ tokens. Assuming $40\%$ Model FLOPs Utilization on NVIDIA H100 GPUs ($989\text{ TFLOPS}$ BF16 peak), how many H100-hours are needed?
+\item \textbf{Function properties:} Give one machine-learning example of a mapping that is surjective but not injective, and explain why non-injectivity creates ambiguity for model inversion and privacy audits.
+\item \textbf{Jagged Frontier design:} Pick a real engineering workflow (e.g., medical coding, firmware verification, or financial compliance) and identify one subtask where an LLM agent is reliable and one subtask that requires a deterministic verifier harness.
+\item \textbf{Hands-on lab:} Complete the scaling-law and numerically stable softmax exercises in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch01_Why_Math_for_AI_Student.ipynb}{Chapter~1 Practice Lab} and explore the end-to-end classifier in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch01_Math_of_AI_Tour_STUDENT.ipynb}{Chapter~1 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch01.tex =====
 \label{ch1-end}
 % ===== begin ch02.tex =====
@@ -1178,6 +1254,23 @@ This summary pulls the chapter together: understand your data, describe it with 
 \item Fair, well-sized comparisons are the only reliable way to claim an improvement.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Data governs ceiling performance:} Measurement bias, schema drift, survivorship bias, and recursive synthetic-data collapse degrade model quality faster than architectural tweaks can compensate.
+\item \textbf{Probabilistic literacy:} Distinguishing joint, marginal, and conditional distributions---and separating likelihood $L(\theta \mid x)$ from posterior $P(\theta \mid x)$---underpins every statistical estimator and generative model.
+\item \textbf{Rigorous evaluation:} Point accuracy without confidence intervals, $\text{pass@}k$ calibration, and adequately powered A/B hypothesis tests invites $p$-hacking and misleading benchmark claims.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Benchmark confidence interval:} Model~A scores $74\%$ and Model~B scores $71\%$ on a $n = 400$ item evaluation suite. Compute the $95\%$ normal-approximation margin of error for each score and determine whether the $3$-point gap is statistically conclusive.
+\item \textbf{Marginalization \& Bayes:} Given a discrete joint table $P(X, Y)$ where $P(X=1, Y=1)=0.12$, $P(X=1, Y=0)=0.08$, $P(X=0, Y=1)=0.18$, and $P(X=0, Y=0)=0.62$, compute the marginals $P(X=1)$ and $P(Y=1)$, and test whether $X$ and $Y$ are independent.
+\item \textbf{Model collapse diagnosis:} Explain mathematically why iteratively training on samples from a previous generation's fitted Gaussian shrinks variance and truncates distribution tails.
+\item \textbf{Hands-on lab:} Reproduce the model-collapse simulation, A/B sample-size calculation, and $p$-hacking audit in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch02_Data_Distributions_AB_Testing_Student.ipynb}{Chapter~2 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch02_Data_STUDENT.ipynb}{Chapter~2 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch02.tex =====
 \label{ch2-end}
 % ===== begin ch03.tex =====
@@ -1416,7 +1509,10 @@ You are on a foggy hillside and want to reach the lowest point. You cannot see t
 
 \section{Matrix Calculus and Deriving the Normal Equation}
 Extrema on a closed interval occur at interior critical points ($g'(\theta) = 0$ or derivative undefined) or interval endpoints. For $g(\theta) = 2 + (0.4\theta - 1.2)^2$ on $[-2, 7]$ (Fig.~3.1, right):
-\[ g(-2) = 6.00, \quad g(7) = 4.56, \quad g'(\theta) = 2(0.4)(0.4\theta - 1.2) = 0 \implies \theta = 3, \quad g(3) = 2.00 \ \text{(global minimum)}. \]
+\begin{align*}
+g(-2) &= 6.00, \qquad g(7) = 4.56,\\
+g'(\theta) &= 2(0.4)(0.4\theta - 1.2) = 0 \implies \theta = 3, \qquad g(3) = 2.00 \ \text{(global minimum)}.
+\end{align*}
 
 \pe{A derivative is a slope. The lowest point can only be where the slope is zero, where there is a sharp corner, or at an edge of the allowed range; the example checks each candidate and keeps the smallest.}
 
@@ -1618,7 +1714,11 @@ Decision trees convert features into Boolean threshold tests (e.g., petal length
 \item \textbf{Gini Impurity:} For $c$ classes with counts $n_1 + \cdots + n_c = n$, $\text{Gini} = 1 - \sum_{j=1}^{c}(n_j/n)^2$, and splits minimize $\frac{n_{\text{left}}}{n}\text{Gini(Left)} + \frac{n_{\text{right}}}{n}\text{Gini(Right)}$. \pe{Gini is a faster mixing score, the chance that two randomly picked members disagree, and usually picks the same questions as entropy.}
 
 \item \textbf{Regression Decision Trees (CART):} Binary splits minimize the size-weighted child mean squared error (equivalently, the total sum of squared errors) around child leaf averages $\bar{y}_{\text{left}}, \bar{y}_{\text{right}}$:
-\[ \frac{n_{\text{left}}}{n}\!\left(\frac{1}{n_{\text{left}}}\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2\right) + \frac{n_{\text{right}}}{n}\!\left(\frac{1}{n_{\text{right}}}\sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right) = \frac{1}{n}\!\left(\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2 + \sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right). \]
+\begin{align*}
+&\frac{n_{\text{left}}}{n}\!\left(\frac{1}{n_{\text{left}}}\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2\right)
++ \frac{n_{\text{right}}}{n}\!\left(\frac{1}{n_{\text{right}}}\sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right)\\
+&\qquad = \frac{1}{n}\!\left(\sum_{i \in \text{Left}}\big|y^i_{\text{true}} - \bar{y}_{\text{left}}\big|^2 + \sum_{i \in \text{Right}}\big|y^i_{\text{true}} - \bar{y}_{\text{right}}\big|^2\right).
+\end{align*}
 \pe{For numeric answers, the tree picks the split that makes each side's values closest to that side's own average.}
 
 \item \textbf{Shortcomings:} Sensitive to small data perturbations, restricted to axis-parallel splits (mitigated via SVD/PCA), and prone to overfitting without pruning. \pe{Limit the depth, or use a forest, to keep a tree honest.}
@@ -1729,6 +1829,23 @@ The chapter's lesson is that every ML method is a combination of three choices: 
 \item Use several performance measures, especially when classes are imbalanced.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Function fitting as optimization:} Supervised learning casts prediction as minimizing an empirical loss plus regularization over a hypothesis class, trading bias against variance and numerical conditioning ($\kappa(X^tX) = \kappa(X)^2$).
+\item \textbf{Hardware-aware scaling:} The GPU Roofline distinguishes compute-bound batched GEMM from memory-bandwidth-bound autoregressive decoding and KV-cache sizing.
+\item \textbf{Beyond binary accuracy:} Calibrated probabilities (Brier score, CRPS), precision--recall trade-offs, and proper train/validation/test isolation separate trustworthy models from overfit prototypes.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Ridge conditioning:} Show how adding $\lambda \|\vec{\omega}\|_2^2$ to MSE modifies the Normal Equation to $(X^tX + \lambda I)\vec{\omega} = X^t\vec{y}$, and explain why any $\lambda > 0$ makes the system strictly positive definite even when columns of $X$ are collinear.
+\item \textbf{Softmax temperature:} For logits $\vec{z} = (2.0, 1.0, 0.0)$, compute the Boltzmann softmax distribution $\text{softmax}(\vec{z}/T)$ at $T = 1$ and $T = 0.25$. How does lowering $T$ change Shannon entropy?
+\item \textbf{Imbalanced classification:} A fraud detector with $0.5\%$ base prevalence achieves $99.5\%$ accuracy by predicting ``not fraud'' on every transaction. Compute its precision, recall, and $F_1$ score, and explain which metric should govern threshold tuning.
+\item \textbf{Hands-on lab:} Experiment with polynomial overfitting, Ridge regularization, logistic decision boundaries, and KV-cache memory budgets in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch03_Fitting_Functions_to_Data_Student.ipynb}{Chapter~3 Practice Lab} and Guided Walkthroughs (\href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch03A_Regression_STUDENT.ipynb}{Part~A: Regression}, \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch03B_Classification_STUDENT.ipynb}{Part~B: Classification}).
+\end{enumerate}
+
 % ===== end ch03.tex =====
 \label{ch3-end}
 % ===== begin ch04.tex =====
@@ -2092,6 +2209,23 @@ The summary ties the chapter together: networks are stacked weighted sums with a
 \item Good initialization, normalization, and regularization make training stable and results general.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Depth requires nonlinearity and variance control:} Without nonpolynomial activations (ReLU, GELU, SwiGLU), stacked layers collapse into a single linear map; without Glorot/He initialization and RMSNorm/residual paths, gradients vanish or explode exponentially with depth.
+\item \textbf{Reverse-mode AD scales to billions of weights:} Backpropagation computes exact parameter gradients in $O(1)$ times the cost of a forward pass by reusing intermediate activations via the chain rule.
+\item \textbf{Curvature-aware optimizers \& sparse routing:} AdamW, SOAP, and Muon tame anisotropic loss valleys, while Sparse Mixture-of-Experts decouples total parameter capacity from per-token FLOPs.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Variance propagation:} In a $50$-layer linear network where each layer scales signal standard deviation by $0.9$ (or $1.1$), compute the output standard deviation factor $0.9^{50}$ (and $1.1^{50}$). Explain how He initialization $\mathrm{Var}(w) = 2/n_{\text{in}}$ prevents both regimes under ReLU.
+\item \textbf{Chain rule by hand:} For a 1D two-layer scalar network $\hat{y} = w_2\,\sigma(w_1 x)$ with squared loss $L = \frac{1}{2}(\hat{y} - y)^2$, derive $\partial L / \partial w_1$ and $\partial L / \partial w_2$ explicitly.
+\item \textbf{Condition number \& GD convergence:} Explain why vanilla gradient descent zig-zags on a quadratic bowl with condition number $\kappa = 100$ and how Momentum and AdamW accelerate progress along the shallow valley.
+\item \textbf{Hands-on lab:} Run the 50-layer initialization test, AdamW vs.\ SGD bowl race, finite-difference backprop verification, and MoE router in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch04_Optimization_Neural_Networks_Student.ipynb}{Chapter~4 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch04_Neural_Networks_STUDENT.ipynb}{Chapter~4 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch04.tex =====
 \label{ch4-end}
 % ===== begin ch05.tex =====
@@ -2362,6 +2496,23 @@ Convolution is a cheap, local, shared pattern detector. It connects to signal pr
 \item CNNs remain the efficient choice wherever speed and power are limited.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Convolution is structured linear algebra:} Every 1D/2D convolutional layer is a sparse, weight-sharing Toeplitz (or block-Toeplitz) matrix multiplication whose circular form is diagonalized by the Discrete Fourier Transform.
+\item \textbf{Inductive bias vs.\ global context:} Local receptive fields and weight sharing confer translation equivariance with orders-of-magnitude fewer parameters than dense MLPs, while Vision Transformers and State Space Models (Mamba-3) trade spatial locality for long-range context.
+\item \textbf{Spatial geometry bookkeeping:} Output tensor size $\lfloor (n + 2p - k)/s \rfloor + 1$ determines receptive-field growth, aliasing, and memory footprint across multi-stage backbones.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Output dimension \& parameter count:} A $32 \times 32 \times 3$ RGB image passes through a convolutional layer with $16$ filters of size $5 \times 5$, stride $s = 1$, and zero-padding $p = 2$. Compute the output tensor dimensions and the total number of learnable parameters (including biases), and compare with a dense layer of the same output size.
+\item \textbf{Convolution vs.\ cross-correlation:} Given signal $x = [1, 2, 3, 4]$ and asymmetric kernel $k = [1, 0, -1]$, compute the valid 1D cross-correlation and valid 1D mathematical convolution. When do the two operations coincide?
+\item \textbf{Equivariance vs.\ invariance:} Distinguish translation \emph{equivariance} (convolution) from approximate translation \emph{invariance} (pooling/global average pooling), and give a vision task where each property is desirable.
+\item \textbf{Hands-on lab:} Verify Toeplitz equivalence, FFT diagonalization, and 2D Sobel edge detection in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch05_Convolutional_Neural_Networks_Student.ipynb}{Chapter~5 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch05_Convolution_STUDENT.ipynb}{Chapter~5 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch05.tex =====
 \label{ch5-end}
 % ===== begin ch06.tex =====
@@ -2638,6 +2789,23 @@ SVD splits any matrix into rotations and ranked stretches. That single idea powe
 \item Low-rank approximations save memory and compute with little loss.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Universal matrix geometry:} Every real matrix $A \in \mathbb{R}^{m \times n}$ admits an SVD $A = U\Sigma V^t$ decomposing its action into an orthogonal rotation/reflection ($V^t$), axis-aligned scaling ($\Sigma$), and a second orthogonal map ($U$).
+\item \textbf{Optimal low-rank approximation:} By the Eckart--Young--Mirsky theorem, truncating to the top $k$ singular triplets achieves the minimum possible Frobenius and spectral reconstruction error, powering PCA, LSA, LoRA/PiSSA/GoRA, and Multi-Head Latent Attention (MLA).
+\item \textbf{Scalable computation:} Power iteration and randomized range-finding SVD extract dominant singular subspaces of massive matrices without forming full $O(mn\min(m,n))$ decompositions.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Compression ratio \& tail energy:} A weight matrix $W \in \mathbb{R}^{1024 \times 1024}$ is approximated by its rank-$64$ truncated SVD $U_{64}\Sigma_{64}V_{64}^t$. Calculate the storage reduction factor and state the exact relative Frobenius error in terms of the discarded singular values $\sigma_{65}, \dots, \sigma_{1024}$.
+\item \textbf{Condition number \& pseudoinverse:} Suppose $A$ has singular values $\sigma_1 = 20$, $\sigma_2 = 5$, and $\sigma_3 = 10^{-4}$. Compute $\kappa(A)$ and explain why small noise in $\vec{b}$ blows up $A^+\vec{b}$ unless $\sigma_3$ is truncated or damped.
+\item \textbf{SVD vs.\ eigendecomposition:} Why does SVD exist for every rectangular matrix $A \in \mathbb{R}^{m \times n}$, whereas eigendecomposition requires $A$ to be square (and orthogonality of eigenvectors requires symmetry/normality)?
+\item \textbf{Hands-on lab:} Visualize geometric SVD ellipses, rank-$k$ compression, and randomized SVD accuracy in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch06_Singular_Value_Decomposition_Student.ipynb}{Chapter~6 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch06_SVD_STUDENT.ipynb}{Chapter~6 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch06.tex =====
 \label{ch6-end}
 % ===== begin ch07.tex =====
@@ -2864,6 +3032,23 @@ Language and time series both reduce to sequences of numbers. The chapter traced
 \item Attention connects any two positions directly, which is why transformers dominate.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Geometry of meaning:} Representing tokens and documents as dense vectors transforms lexical similarity (Zipf, TF-IDF, BM25) into semantic cosine geometry and adaptive Matryoshka embeddings.
+\item \textbf{Attention \& positional structure:} Scaled dot-product attention $\mathrm{softmax}(QK^t/\sqrt{d_k})V$ enables content-based global routing, while Rotary Position Embeddings (RoPE) encode relative token offsets via orthogonal 2D block rotations.
+\item \textbf{Sequential \& financial rigor:} Non-stationarity, regime shifts, and look-ahead leakage invalidate random cross-validation on time series, making strict walk-forward splits essential for forecasting models.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Why divide by $\sqrt{d_k}$?} If entries of $\vec{q}, \vec{k} \in \mathbb{R}^{d_k}$ are i.i.d.\ with mean $0$ and variance $1$, compute $\mathrm{Var}(\vec{q}^t\vec{k})$ and explain what happens to softmax gradients at $d_k = 128$ if the $1/\sqrt{d_k}$ scaling is omitted.
+\item \textbf{LDA disambiguation:} Contrast \emph{Linear Discriminant Analysis} (supervised dimensionality reduction maximizing between-class to within-class scatter) with \emph{Latent Dirichlet Allocation} (unsupervised generative topic modeling over bag-of-words corpora).
+\item \textbf{Backtest leakage audit:} A financial forecasting pipeline standardizes returns using the full 10-year sample mean and variance before splitting into train and test years. Identify the exact data leakage and explain how to fix it with expanding-window scaling.
+\item \textbf{Hands-on lab:} Implement causal self-attention, BM25 retrieval, and Matryoshka truncation in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch07_NLP_Embeddings_Transformers_Finance_Student.ipynb}{Chapter~7 Practice Lab} and Guided Walkthroughs (\href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch07A_Language_STUDENT.ipynb}{Part~A: Language}, \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch07B_Forecasting_STUDENT.ipynb}{Part~B: Forecasting}).
+\end{enumerate}
+
 % ===== end ch07.tex =====
 \label{ch7-end}
 % ===== begin ch08.tex =====
@@ -3140,6 +3325,23 @@ Every generative model approximates the data's probability distribution. They di
 \item Generated data must be validated before it is trusted, as the CERN example shows.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Modeling $p(\vec{x})$ directly:} Generative models learn the underlying data distribution rather than a decision boundary, with maximum likelihood estimation equivalent to minimizing forward KL divergence $D_{\mathrm{KL}}(p_{\text{data}} \| p_\theta)$.
+\item \textbf{Four complementary families:} Normalizing flows use exact invertible Jacobians, VAEs maximize a tractable Evidence Lower Bound (ELBO), GANs play an implicit minimax game, and rectified flow / diffusion models learn continuous velocity or denoising fields.
+\item \textbf{Efficiency via straight paths:} Rectified Flow Matching straightens curved stochastic diffusion trajectories into nearly linear ODEs, cutting sampling steps from hundreds of NFEs to single digits.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Forward vs.\ reverse KL:} Explain why fitting a unimodal Gaussian $q_\theta$ to a bimodal target $p$ via forward KL $D_{\mathrm{KL}}(p \| q_\theta)$ produces a ``mode-covering'' distribution, whereas reverse KL $D_{\mathrm{KL}}(q_\theta \| p)$ produces a ``mode-seeking'' distribution.
+\item \textbf{VAE ELBO balance:} Write the two terms of the VAE ELBO and explain what happens to generated sample quality if the KL weight $\beta \to 0$ versus $\beta \gg 1$.
+\item \textbf{Change-of-variables determinant:} Why must a normalizing flow restrict each layer's Jacobian matrix to be triangular (or easily invertible) with a fast-to-compute log-determinant?
+\item \textbf{Hands-on lab:} Compare forward/reverse KL, reparameterized VAE ELBO training, and discrete masked diffusion in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch08_Probabilistic_Generative_Models_Student.ipynb}{Chapter~8 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch08_Generative_Models_STUDENT.ipynb}{Chapter~8 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch08.tex =====
 \label{ch8-end}
 % ===== begin ch09.tex =====
@@ -3384,6 +3586,23 @@ Graphs encode relationships; matrices make them computable; message passing and 
 \item Draw the causal graph before trusting a correlation.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Spectral graph structure:} The graph Laplacian $L = D - A$ encodes connectivity, smoothness ($\vec{x}^t L \vec{x} = \sum_{(i,j)\in E}(x_i - x_j)^2$), and community bottlenecks via its Fiedler value $\lambda_2$ and eigenvector.
+\item \textbf{Message passing \& over-smoothing:} Graph Neural Networks generalize convolutions to irregular relational domains, but stacking too many unweighted message-passing layers drives node representations toward a uniform stationary vector.
+\item \textbf{Graphs for reasoning \& causality:} Knowledge graphs power multi-hop GraphRAG retrieval, while directed acyclic graphs (Chains, Forks, Colliders) formalize which variables must---or must not---be conditioned on to estimate causal effects.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Laplacian computation:} For a 3-node path graph $1 - 2 - 3$, write the adjacency matrix $A$, degree matrix $D$, and Laplacian $L = D - A$. Verify that $\vec{1} = (1,1,1)^t$ is an eigenvector with eigenvalue $\lambda_1 = 0$.
+\item \textbf{PageRank damping:} Why does PageRank include a damping factor $d = 0.85$ with teleportation $(1-d)/N$? What failure occurs on a directed graph with dangling nodes or disconnected cycles if $d = 1$?
+\item \textbf{Collider bias:} In a collider $X \to Z \leftarrow Y$ where $X$ and $Y$ are independent causes of $Z$, explain why conditioning on $Z$ induces a spurious correlation between $X$ and $Y$ (Berkson's paradox).
+\item \textbf{Hands-on lab:} Run spectral Fiedler cuts, PageRank convergence, GNN over-smoothing depth sweeps, and causal DAG junction tests in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch09_Graphs_GNNs_GraphRAG_Causality_Student.ipynb}{Chapter~9 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch09_Graphs_and_Causes_STUDENT.ipynb}{Chapter~9 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch09.tex =====
 \label{ch9-end}
 % ===== begin ch10.tex =====
@@ -3615,6 +3834,23 @@ Operations research turns decisions into optimization problems with objectives a
 \item Humans must keep oversight of automated decisions that affect people.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{From prediction to prescription:} Operations research turns ML forecasts into optimal resource allocations under hard constraints via linear/quadratic/integer programming, network flows, and duality.
+\item \textbf{Shadow prices \& strong duality:} Dual variables quantify the exact marginal value of relaxing each bottleneck resource (GPU memory, power, bandwidth), while KKT conditions certify global optimality for convex programs.
+\item \textbf{Queueing governs live AI serving:} Little's Law ($L = \lambda W$) and M/G/1 queueing explain why heavy-tailed LLM output lengths cause tail latency to spike steeply as utilization $\rho \to 1$.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Graphical LP \& binding constraints:} Maximize $3x_1 + 2x_2$ subject to $x_1 + x_2 \le 4$, $x_1 \le 2$, $x_1, x_2 \ge 0$. Evaluate all corner points of the feasible region, identify the optimal solution, and state which constraints are binding.
+\item \textbf{Little's Law for LLM serving:} An inference cluster processes $\lambda = 40$ requests/second with an average end-to-end latency of $W = 3.5$ seconds. How many requests are concurrently in flight on average?
+\item \textbf{M/M/1 vs.\ M/G/1 tail latency:} Explain using the Pollaczek--Khinchine formula why doubling the variance of output token length increases mean queueing wait time even when average throughput and utilization $\rho$ stay fixed.
+\item \textbf{Hands-on lab:} Solve primal/dual LPs, compute zero-sum Nash equilibria, and simulate M/M/1 vs.\ M/G/1 LLM serving queues in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch10_Operations_Research_Queues_Student.ipynb}{Chapter~10 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch10_Decisions_STUDENT.ipynb}{Chapter~10 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch10.tex =====
 \label{ch10-end}
 % ===== begin ch11.tex =====
@@ -3814,6 +4050,23 @@ Measure theory is the rigorous foundation that makes probability work for contin
 \pbhead{An everyday picture}
 Measure theory is the building code behind probability: most people never read it, but it is why the building does not fall down.
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Uncertainty \& causal intervention:} Bayes' rule prevents base-rate neglect, while Pearl's $do$-calculus and backdoor adjustment resolve confounding reversals like Simpson's paradox where observational conditioning fails.
+\item \textbf{Random Matrix Theory separates signal from noise:} The Wigner semicircle and Marchenko--Pastur laws predict exact pure-noise eigenvalue bounds $[\lambda_-, \lambda_+]$, allowing outlier spectral spikes to reveal genuine low-rank structure.
+\item \textbf{Stochastic dynamics \& sequential agency:} Stochastic differential equations (It\^o's lemma) model continuous diffusion/finance trajectories, while MDPs, Bellman optimality, and latent world models govern sequential decision-making under uncertainty.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Base-rate trap:} A rare hardware fault affects $0.2\%$ of GPUs. A diagnostic test has $98\%$ sensitivity (true positive rate) and $95\%$ specificity (true negative rate). Given a positive alert, compute the exact posterior probability that the GPU is actually faulty.
+\item \textbf{Marchenko--Pastur bulk edges:} For a pure-noise matrix $X \in \mathbb{R}^{p \times n}$ with aspect ratio $q = p/n = 0.25$ and unit variance $\sigma^2 = 1$, compute the Marchenko--Pastur support bounds $\lambda_\pm = \sigma^2(1 \pm \sqrt{q})^2$. Would an empirical eigenvalue of $4.8$ indicate signal or noise?
+\item \textbf{Observational vs.\ interventional probability:} Explain in one concrete example why $P(Y \mid X = x)$ differs from $P(Y \mid do(X = x))$, and describe what graph surgery does to the incoming edges of $X$.
+\item \textbf{Hands-on lab:} Test Simpson's paradox backdoor adjustment, Marchenko--Pastur spike detection, It\^o's lemma, and Bellman iteration in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch11_Probability_Causality_RMT_WorldModels_Student.ipynb}{Chapter~11 Practice Lab} and Guided Walkthroughs (\href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch11A_Uncertainty_STUDENT.ipynb}{Part~A: Uncertainty}, \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch11B_Signals_and_Learning_STUDENT.ipynb}{Part~B: Signals \& RL}).
+\end{enumerate}
+
 % ===== end ch11.tex =====
 \label{ch11-end}
 % ===== begin ch12.tex =====
@@ -4209,6 +4462,23 @@ Logic offers guarantees that statistics cannot. Different logics model truth, un
 \item Verified reasoning is becoming a practical tool for code and mathematics.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Sound deduction vs.\ plausible text:} Propositional, first-order, and temporal logics guarantee deductive validity and open-world humility (returning \texttt{UNKNOWN} instead of fabricating unproven claims).
+\item \textbf{Quantifiers \& temporal specifications:} Quantifier order ($\forall\exists$ vs.\ $\exists\forall$) and De Morgan duality govern formal requirements, while LTL safety ($\Box \neg \text{bad}$) and liveness ($\Box(\text{req} \to \Diamond \text{grant})$) specify autonomous agent behavior over time.
+\item \textbf{Neuro-symbolic verification at scale:} Coupling broad neural proposers with sound deterministic verifiers (Z3, Lean~4, RLVR) amplifies modest single-try accuracy into near-certain verified outputs---provided the formal specification matches human intent.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Contrapositive \& negation:} Prove via truth table that $P \to Q$ is logically equivalent to $\neg Q \to \neg P$ (contrapositive), but \emph{not} equivalent to its converse $Q \to P$.
+\item \textbf{Quantifier negation:} Using De Morgan's quantifier duality, negate the safety statement ``For every deployed model $m$, there exists a guardrail $g$ that blocks prompt injection,'' and interpret the result as a concrete red-team test target.
+\item \textbf{Verifier amplification:} If a neural prover solves a theorem on any single attempt with independent probability $p = 0.15$ and a sound compiler checks every candidate with zero false positives, how many parallel samples $k$ are required so that $1 - (1 - p)^k \ge 0.95$?
+\item \textbf{Hands-on lab:} Build the propositional equivalence checker, forward-chaining FOL microservice engine, and LTL trace verifier in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb}{Chapter~12 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch12_Logic_STUDENT.ipynb}{Chapter~12 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch12.tex =====
 \label{ch12-end}
 % ===== begin ch13.tex =====
@@ -4516,6 +4786,23 @@ PDEs describe change across space and time. Classical methods (grids, finite ele
 \item The same mathematics powers both physical simulation and generative AI.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Classical numerical guarantees:} Finite difference, finite element, and spectral methods trade simplicity, geometry flexibility, and speed, with explicit time-steppers strictly bounded by CFL stability limits (e.g., $r = \alpha\Delta t/\Delta x^2 \le 1/2$ for 1D FTCS heat diffusion).
+\item \textbf{Transform \& probabilistic dualities:} Fourier/Laplace transforms turn constant-coefficient differential operators into algebraic multipliers, while Feynman--Kac connects parabolic PDEs to Monte Carlo SDE expectations that break the curse of dimensionality.
+\item \textbf{Scientific ML escapes fixed grids:} PINNs enforce physical residuals directly in the loss, while neural operators (FNO, DeepONet, Poseidon, Transolver-3) learn resolution-invariant mappings between infinite-dimensional function spaces.
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{CFL time-step constraint:} For 1D heat diffusion $u_t = \alpha u_{xx}$ with diffusivity $\alpha = 0.02$ and spatial grid spacing $\Delta x = 0.05$, compute the maximum stable explicit FTCS time step $\Delta t_{\max}$. If you halve $\Delta x$ to $0.025$, by what factor does $\Delta t_{\max}$ shrink?
+\item \textbf{Fourier diagonalization:} Show why applying $\partial^2 / \partial x^2$ to a spatial Fourier mode $e^{ikx}$ multiplies it by $-k^2$, and explain why this allows a Fourier Neural Operator layer to perform global spatial mixing in $O(N \log N)$ operations.
+\item \textbf{PINNs vs.\ neural operators:} When would you deploy a Physics-Informed Neural Network for a single boundary-value problem versus training a neural operator (FNO/DeepONet) across a family of initial conditions or geometries?
+\item \textbf{Hands-on lab:} Trigger the FTCS stability blow-up, assemble a 1D FEM stiffness matrix, and integrate a 2D Flow Matching continuity ODE in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch13_AI_and_PDEs_Student.ipynb}{Chapter~13 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch13_Physics_STUDENT.ipynb}{Chapter~13 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch13.tex =====
 \label{ch13-end}
 % ===== begin ch14.tex =====
@@ -4785,6 +5072,23 @@ The chapter's message: the mathematics that builds AI also gives the tools to ma
 \item Protect data in use, and prepare encryption for the quantum era.
 \end{itemize}
 \end{plainbox}
+
+\section{Chapter Takeaways and Self-Check Exercises}
+\textbf{Key Takeaways.}
+\begin{itemize}
+\item \textbf{Ethics \& governance are quantitative constraints:} Differential privacy ($\varepsilon,\delta$), impossibility theorems across fairness metrics, certified adversarial radii, and confidential-computing overhead turn policy goals into explicit mathematical trade-offs.
+\item \textbf{Impossibility forces explicit value choices:} When base rates differ across groups, no imperfect risk score can simultaneously satisfy calibration, equal false-positive rates, and equal false-negative rates---requiring domain-specific stakeholder alignment.
+\item \textbf{Layered defense \& regulatory compliance:} Trustworthy deployment combines technical safeguards (DP, TEEs, post-quantum cryptography, randomized smoothing) with risk-tiered governance (EU AI Act, NIST AI RMF, independent evaluations).
+\end{itemize}
+
+\textbf{Self-Check Exercises.}
+\begin{enumerate}
+\item \textbf{Laplace DP noise scale:} A counting query with $\ell_1$ sensitivity $\Delta f = 1$ is released under $\varepsilon$-differential privacy using Laplace noise $\mathrm{Lap}(0, \Delta f / \varepsilon)$. Compare the noise standard deviation $\sqrt{2}\,\Delta f/\varepsilon$ at $\varepsilon = 0.5$ versus $\varepsilon = 5.0$, and explain the privacy--utility trade-off.
+\item \textbf{Fairness impossibility:} Suppose Group~A has a $20\%$ positive base rate and Group~B has a $50\%$ positive base rate. Explain why an imperfectly calibrated classifier cannot simultaneously equalize false positive rates and false negative rates across both groups.
+\item \textbf{TEEs vs.\ FHE in production:} Compare GPU Trusted Execution Environments (Hopper/Blackwell TEEs) and Fully Homomorphic Encryption along two axes: runtime latency overhead and trust assumptions.
+\item \textbf{Hands-on lab:} Calibrate Laplace/Gaussian DP, verify the fairness impossibility trade-off, and test randomized smoothing certificates in the \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb}{Chapter~14 Practice Lab} and \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/guided/SEAS6505_Ch14_Ethics_STUDENT.ipynb}{Chapter~14 Guided Walkthrough}.
+\end{enumerate}
+
 % ===== end ch14.tex =====
 \label{ch14-end}
 % ===== begin app.tex =====
@@ -5173,25 +5477,27 @@ Grok 4 / Grok 4.7; Mistral Large 4 & 1, 2 & xAI (Grok 4: 72,816 t CO$_2$e traini
 \end{table}
 
 \section{Worked Examples and Companion Notebooks}
-All values were computed in Python; each notebook ends with exercises.
+All quantitative benchmarks and derivations below are reproducible in free CPU Google Colab runtimes (zero local installation required). Click any link in the right-hand column to open the corresponding student Practice Lab directly in Google Colab; every chapter also pairs with step-by-step Guided Walkthrough notebooks listed in the frontmatter index and at \href{https://edghafari.github.io/seas6505-course-reader/}{edghafari.github.io/seas6505-course-reader}.
 
-\begin{table}[!htb]\centering\small
-\begin{tabularx}{\linewidth}{@{}L l l@{}}
+\begin{table}[!htb]\centering\footnotesize
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
 \toprule
-\textbf{Example and result} & \textbf{Ch.} & \textbf{Notebook}\\
+\textbf{Ch.} & \textbf{Key Worked Examples \& Experiments} & \textbf{Practice Lab (Colab)}\\
 \midrule
-Training compute: $6ND = 6.3 \times 10^{24}$ FLOPs $\approx$ 4.4M H100-hours at 40\% & 1, 3 & ch03\\
-KV cache, Llama-3-70B FP16: 327,680 B/token, 10.7\,GB per 32K tokens & 2 & ch03\\
-Benchmark CI: 70\% on 500 items $\pm$4.0 points & 2, 3 & ch02\\
-pass@$k$ with $n = 20$, $c = 3$: pass@1 $= 0.15$, pass@10 $= 0.89$ & 12 & ch02\\
-A/B sample size, 10\% $\to$ 11\%: $\approx$14,750 per arm & 2 & ch02\\
-SGD vs.\ momentum vs.\ Adam at $\kappa = 100$; He vs.\ naive init over 50 layers & 4 & ch04\\
-Valid correlation as Toeplitz product; circulant diagonalized by the DFT & 5 & ch05\\
-SVD: chapter examples; rank-50 storage 8.2$\times$ smaller; error = tail energy & 6 & ch06\\
-Little's law (200 in flight); M/M/1 latency vs.\ utilization; M/G/1 heavy tails & 10 & ch10\\
-Simpson's paradox: pooled B 82.6\% vs.\ A 78.0\%; adjusted A 83.3\% vs.\ B 77.9\% & 11 & ch11\\
-Marchenko--Pastur edges 0.25--2.25 reproduced; planted spike at 10.5 & 11 & ch11\\
-FTCS: $r = 0.50$ stable, $r = 0.55$ diverges to $\sim 2 \times 10^{25}$ & 13 & ch13\\
+1 & Chinchilla scaling, training compute $6ND = 6.3 \times 10^{24}$ FLOPs ($\approx 4.4\text{M}$ H100-hrs), stable softmax & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch01_Why_Math_for_AI_Student.ipynb}{Ch.\ 1 Lab}\\
+2 & Recursive model collapse, $70\% \pm 4.0$ benchmark CI, $\text{pass@}k$, A/B sizing ($\approx 14{,}750$/arm), p-hacking & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch02_Data_Distributions_AB_Testing_Student.ipynb}{Ch.\ 2 Lab}\\
+3 & Polynomial overfitting, collinearity \& Ridge, logistic GD + F1, Llama-3-70B KV cache ($10.74$\,GB), $k$-Means & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch03_Fitting_Functions_to_Data_Student.ipynb}{Ch.\ 3 Lab}\\
+4 & He vs.\ naive init over 50 layers, SGD/Momentum/AdamW at $\kappa=100$, MLP backprop check, sparse MoE router & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch04_Optimization_Neural_Networks_Student.ipynb}{Ch.\ 4 Lab}\\
+5 & Convolution vs.\ cross-correlation, Toeplitz matrix product, circulant DFT diagonalization, 2D Sobel \& pooling & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch05_Convolutional_Neural_Networks_Student.ipynb}{Ch.\ 5 Lab}\\
+6 & Geometric SVD \& conditioning, rank-50 ($8.2\times$) compression \& tail energy, randomized SVD, PCA & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch06_Singular_Value_Decomposition_Student.ipynb}{Ch.\ 6 Lab}\\
+7 & Attention $1/\sqrt{d_k}$ saturation, Zipf \& BM25 retrieval, causal self-attention, Matryoshka truncation & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch07_NLP_Embeddings_Transformers_Finance_Student.ipynb}{Ch.\ 7 Lab}\\
+8 & Forward vs.\ reverse KL mode behavior, VAE ELBO \& reparameterization, Naive Bayes, masked discrete diffusion & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch08_Probabilistic_Generative_Models_Student.ipynb}{Ch.\ 8 Lab}\\
+9 & Graph Laplacian \& Fiedler spectral cut, PageRank ($d=0.85$), GNN over-smoothing, Chain/Fork/Collider DAGs & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch09_Graphs_GNNs_GraphRAG_Causality_Student.ipynb}{Ch.\ 9 Lab}\\
+10 & Primal/dual LP \& shadow prices, minimax Nash game, Little's Law (200 in flight), M/M/1 \& M/G/1 LLM queues & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch10_Operations_Research_Queues_Student.ipynb}{Ch.\ 10 Lab}\\
+11 & Bayes base-rate trap, Simpson's paradox backdoor ($83.3\%$ vs.\ $77.9\%$), Marchenko--Pastur $[0.25,2.25]$ + spike $10.5$, It\^o \& Bellman & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch11_Probability_Causality_RMT_WorldModels_Student.ipynb}{Ch.\ 11 Lab}\\
+12 & Truth-table equivalences, open-world FOL microservice deduction, LTL safety/liveness, fuzzy \& RLVR amplification & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch12_Mathematical_Logic_Formal_Reasoning_Student.ipynb}{Ch.\ 12 Lab}\\
+13 & FTCS stability ($r=0.50$ vs.\ $0.55 \to 2\times 10^{25}$), Crank--Nicolson, 1D FEM assembly, 2D Flow Matching continuity ODE & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch13_AI_and_PDEs_Student.ipynb}{Ch.\ 13 Lab}\\
+14 & Laplace/Gaussian DP, fairness impossibility ($0.3$ vs.\ $0.6$), counterfactuals, certified smoothing, dual-use bounds & \href{https://colab.research.google.com/github/edghafari/seas6505-course-reader/blob/main/notebooks/labs/SEAS6505_Ch14_Ethics_Privacy_Fairness_Law_Student.ipynb}{Ch.\ 14 Lab}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -5200,22 +5506,22 @@ FTCS: $r = 0.50$ stable, $r = 0.55$ diverges to $\sim 2 \times 10^{25}$ & 13 & c
 {\small
 \begin{itemize}[itemsep=1pt]
 \item Aruta, C., et al.\ (2026). Translating natural language to strategic temporal specifications (ATL/VITAMIN). arXiv:2606.30441.
+\item Bolukbasi, T., Chang, K.-W., Zou, J. Y., Saligrama, V., \& Kalai, A. T. (2016). Man is to computer programmer as woman is to homemaker? Debiasing word embeddings. \emph{NeurIPS}.
 \item Cai, W., Fang, S., \& Zhou, T. (2025). Deep random difference method for high-dimensional quasilinear parabolic PDEs and HJB equations. arXiv:2506.20308.
 \item CausalPitfalls Authors (2025). CausalPitfalls: Benchmarking LLMs against statistical pitfalls in causal inference. arXiv:2505.13770.
-\item Chen, T., \& Chen, H. (1995). Universal approximation to nonlinear operators by neural networks. \emph{IEEE Trans.\ Neural Networks}, 6(4).
 \item Chen, M., et al.\ (2021). Evaluating large language models trained on code. arXiv:2107.03374.
+\item Chen, T., \& Chen, H. (1995). Universal approximation to nonlinear operators by neural networks. \emph{IEEE Trans.\ Neural Networks}, 6(4).
 \item Chouldechova, A. (2017). Fair prediction with disparate impact. \emph{Big Data}, 5(2).
-\item Bolukbasi, T., Chang, K.-W., Zou, J. Y., Saligrama, V., \& Kalai, A. T. (2016). Man is to computer programmer as woman is to homemaker? Debiasing word embeddings. \emph{NeurIPS}.
 \item Cohen, J., Rosenfeld, E., \& Kolter, J. Z. (2019). Certified adversarial robustness via randomized smoothing. \emph{ICML}.
 \item Daugman, J. G. (1985). Uncertainty relation for resolution in space, spatial frequency, and orientation optimized by two-dimensional visual cortical filters. \emph{J.\ Opt.\ Soc.\ Am.\ A}, 2(7), 1160--1169.
 \item Dempster, A. P., Laird, N. M., \& Rubin, D. B. (1977). Maximum likelihood from incomplete data via the EM algorithm. \emph{J.\ R.\ Stat.\ Soc.\ B}, 39(1), 1--38.
 \item Dwork, C., \& Roth, A. (2014). The algorithmic foundations of differential privacy. \emph{Found.\ Trends Theor.\ Comput.\ Sci.}
-\item Grover, A., \& Leskovec, J. (2016). node2vec: Scalable feature learning for networks. \emph{KDD}.
-\item Goodfellow, I., Bengio, Y., \& Courville, A. (2016). \emph{Deep Learning}. MIT Press. (See also Dinh, L., Sohl-Dickstein, J., \& Bengio, S., 2017, RealNVP, \emph{ICLR}.)
 \item EigenTrack Authors (2026). A spectral study via random matrix theory (EigenTrack and RMT-KD). arXiv:2602.22345.
+\item Goodfellow, I., Bengio, Y., \& Courville, A. (2016). \emph{Deep Learning}. MIT Press. (See also Dinh, L., Sohl-Dickstein, J., \& Bengio, S., 2017, RealNVP, \emph{ICLR}.)
+\item Grover, A., \& Leskovec, J. (2016). node2vec: Scalable feature learning for networks. \emph{KDD}.
+\item He, et al.\ (2026). Uncovering hidden correctness in LLM causal reasoning via symbolic verification (DoVerifier). \emph{EACL}; arXiv:2601.21210.
 \item He, H., et al.\ (2025). GoRA: Gradient-driven adaptive low-rank adaptation. \emph{NeurIPS}; arXiv:2502.12171.
 \item He, K., Zhang, X., Ren, S., \& Sun, J. (2015). Delving deep into rectifiers. \emph{ICCV}; (2016). Deep residual learning. \emph{CVPR}.
-\item He, et al.\ (2026). Uncovering hidden correctness in LLM causal reasoning via symbolic verification (DoVerifier). \emph{EACL}; arXiv:2601.21210.
 \item Herde, M., et al.\ (2024). Poseidon: Efficient foundation models for PDEs. \emph{NeurIPS}; arXiv:2405.19101.
 \item Hoffmann, J., et al.\ (2022). Training compute-optimal large language models. arXiv:2203.15556.
 \item Hornik, K., Stinchcombe, M., \& White, H. (1989). Multilayer feedforward networks are universal approximators. \emph{Neural Networks}, 2(5), 359--366.
@@ -5238,11 +5544,11 @@ FTCS: $r = 0.50$ stable, $r = 0.55$ diverges to $\sim 2 \times 10^{25}$ & 13 & c
 \item Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \emph{Science}, 366(6464), 447--453.
 \item Pearl, J., \& Mackenzie, D. (2018). \emph{The Book of Why}. Basic Books.
 \item Perozzi, B., Al-Rfou, R., \& Skiena, S. (2014). DeepWalk: Online learning of social representations. \emph{KDD}.
-\item Russell, S., \& Norvig, P. (2020). \emph{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
 \item Polymathic AI (2025). Walrus: A cross-domain foundation model for continuum dynamics. arXiv:2511.15684.
 \item Rafailov, R., et al.\ (2023). Direct preference optimization. \emph{NeurIPS}.
 \item Regulation (EU) 2024/1689 (AI Act), as amended by the Digital Omnibus on AI (2026).
 \item Ren, Z., et al.\ (2025). DeepSeek-Prover-V2: Advancing formal mathematical reasoning via reinforcement learning for subgoal decomposition. arXiv:2504.21801.
+\item Russell, S., \& Norvig, P. (2020). \emph{Artificial Intelligence: A Modern Approach} (4th ed.). Pearson.
 \item Schulman, J., et al.\ (2017). Proximal policy optimization algorithms. arXiv:1707.06347.
 \item Shao, Z., et al.\ (2024). DeepSeekMath (introduces GRPO). arXiv:2402.03300.
 \item Shumailov, I., et al.\ (2024). AI models collapse when trained on recursively generated data. \emph{Nature}, 631.
