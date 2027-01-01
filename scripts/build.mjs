@@ -1010,7 +1010,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
 
   return buildHtmlShell({
     title: 'SEAS 6505: Quantitative Methods in AI — Complete Course Reader (Expanded Edition, Revision 14)',
-    description: 'GW Engineering SEAS 6505 Complete Course Reader (December 2026 Expanded Edition, Revision 14) by Edward Ghafari — 14 chapters + Appendices A–E with 162 In Plain English companion boxes, inline teal guides, and typeset LaTeX math.',
+    description: `GW Engineering SEAS 6505 Complete Course Reader (December 2026 Expanded Edition, Revision 14) by Edward Ghafari — 14 chapters + Appendices A–E with ${totals.plainBoxes} In Plain English companion boxes, inline teal guides, and typeset LaTeX math.`,
     rootPrefix: './',
     bodyAttrs: 'data-chapter="home" data-chapter-title="Course Overview"',
     shellClass: 'is-home',

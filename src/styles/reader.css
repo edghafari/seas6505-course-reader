@@ -2691,6 +2691,16 @@ em {
 }
 
 @media (max-width: 540px) {
+  .site-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .brand-school {
+    display: none;
+  }
+  .brand-link {
+    gap: 8px;
+  }
   .chapter-video-play-btn {
     left: 50%;
   }
