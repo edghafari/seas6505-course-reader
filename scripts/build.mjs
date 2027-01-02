@@ -928,7 +928,7 @@ function buildHomePage(chapters, totals, assetHashes, notebookMeta) {
       <div class="editorial-card">
         <h3>Expanded Edition (Revision 14)</h3>
         <p>This copy adds a shaded <strong>In Plain English</strong> box at the end of every section (and every supplementary section in Appendix B). Each box is written for readers without a mathematics background: it says what the section is about, walks through each formula, function, or method in everyday language (what it does and why practitioners need it), and ends with an example or analogy.</p>
-        <p>The original text, chapter-numbered equations, <strong>December 2026 Update</strong> boxes, and Appendices A–E are preserved alongside the Plain-English guides.</p>
+        <p>The 14-chapter topical sequence follows the GWU SEAS 6505 syllabus (originally structured alongside Hala Nelson, <em>Essential Math for AI</em>, O’Reilly Media, 2023). All prose, derivations, Plain-English guides, interactive visualizers, figures, quizzes, and Python notebooks are original instructor-authored materials.</p>
       </div>
       <div class="editorial-card">
         <h3>Interactive Plain-English Layer</h3>

@@ -285,7 +285,7 @@ Python Lab Suite: & 31 Student Google Colab Notebooks (17 Guided Walkthroughs + 
 \end{infobox}
 
 \section*{How to Use This Course Reader}
-This course reader is an instructor-authored study companion for GWU SEAS 6505: Quantitative Methods in Artificial Intelligence (Spring 2027), organized across fourteen chapters aligned with the course syllabus. Every chapter presents original course notes, derivations, and worked examples numbered consistently by chapter (e.g., Section 3.2, Table 3.1, Figure 3.1, Eq.~(3.4)); typesets mathematical definitions, theorems, and equations in \LaTeX; includes original mathematical and empirical figures; pairs Chapters 1--14 with a clickable YouTube chapter overview video and interactive Python Google Colab notebooks (both step-by-step Guided Walkthroughs and hands-on Practice Labs); and integrates verified December 2026 developments alongside foundational theory in shaded \textbf{December 2026 Update} boxes.
+This course reader is an instructor-authored study companion for GWU SEAS 6505: Quantitative Methods in Artificial Intelligence (Spring 2027), organized across fourteen chapters aligned with the course syllabus. The 14-chapter topical sequence follows the GWU SEAS 6505 syllabus (originally structured alongside Hala Nelson, \emph{Essential Math for AI}, O'Reilly Media, 2023); all prose, derivations, Plain-English guides, interactive visualizers, figures, self-check quizzes, and Python notebooks are original instructor-authored materials. Every chapter presents numbered course notes, derivations, and worked examples (e.g., Section 3.2, Table 3.1, Figure 3.1, Eq.~(3.4)); typesets mathematical definitions, theorems, and equations in \LaTeX; pairs Chapters 1--14 with a clickable YouTube chapter overview video and interactive Python Google Colab notebooks (both step-by-step Guided Walkthroughs and hands-on Practice Labs); and integrates verified December 2026 developments alongside foundational theory in shaded \textbf{December 2026 Update} boxes.
 
 \textbf{Plain-English sentences.} \pe{Sentences printed in this teal color are plain-English explanations woven into the text. After each definition, equation, or method, they say what it does, when you would use it, and why it matters.} You do not need to be able to solve the mathematics to follow the course: read the teal sentences to understand the purpose of each idea, and use the surrounding text and equations as the precise reference when you need it.
 
@@ -577,7 +577,7 @@ Classical statistical and deep learning deployments face four recurring structur
 \begin{enumerate}
 
 %% ----p.8
-\item \textbf{Intelligence:} Current AI has only partially achieved \textbf{Artificial Narrow Intelligence (ANI)}---having achieved neither \textbf{Artificial General Intelligence (AGI)} nor \textbf{Artificial Super Intelligence (ASI)}. A 2022 image model trained on humans could not recognize cats without retraining or generate text without architectural changes. Moreover, machines cannot genuinely experience human emotions (love, closeness, happiness, pride, dignity, caring, sadness, loss); mimicking emotions is fundamentally different from experiencing them. \pe{Narrow AI is excellent at one job; general AI would handle any intellectual job a person can.}
+\item \textbf{Intelligence:} Current AI has only partially achieved \textbf{Artificial Narrow Intelligence (ANI)}---having achieved neither \textbf{Artificial General Intelligence (AGI)} nor \textbf{Artificial Super Intelligence (ASI)}. Earlier single-task vision models trained on one object class could not generalize to unseen categories or produce fluent text without retraining and architectural redesign. Moreover, machines cannot genuinely experience human emotions (love, closeness, happiness, pride, dignity, caring, sadness, loss); mimicking emotions is fundamentally different from experiencing them. \pe{Narrow AI is excellent at one job; general AI would handle any intellectual job a person can.}
 
 \item \textbf{Large volumes of labeled data:} High-performing supervised systems require massive labeled datasets (e.g., MRIs labeled cancer/not-cancer, YouTube videos labeled safe/unsafe, house features paired with price), yet real-world data is often confidential, unorganized, unstructured, biased, incomplete, and expensive to curate and warehouse. \pe{``Labeled'' means each example comes with the right answer attached, which usually requires paid human effort.}
 
@@ -1026,7 +1026,7 @@ This section introduces the language of chance: a random variable is a quantity 
 A positive test for a rare disease is less alarming than it sounds: Bayes' Rule shows that if the disease is very rare, many positives are false alarms. The starting rarity matters as much as the test's accuracy.
 \end{plainbox}
 
-\section{Expectation, Mean, Variance, and Uncertainty}
+\section{Moments, Dispersion, and Estimation Uncertainty}
 Four quantities quantify center and spread:
 
 \begin{itemize}
@@ -2063,7 +2063,7 @@ During training, dropout randomly zeroes out neurons in each layer---typically d
 \subsection{Early Stopping}
 After each training epoch, the engineer evaluates the loss on a held-out validation subset. Under classical U-shaped generalization, once validation error begins rising while training error continues falling, training halts and parameters revert to the checkpoint with lowest validation error. \pe{Stop studying when practice-exam scores start getting worse, and keep the version that scored best.}
 
-\subsection{Batch Normalization of Each Layer}
+\subsection{Batch Normalization and Activation Scaling}
 %% ----p.39
 Introduced by Ioffe and Szegedy (2015) to combat \emph{internal covariate shift}---the shifting distribution of layer inputs as earlier weights update---Batch Normalization standardizes activations across each mini-batch of size $b$:
 \begin{equation} \mu_j = \frac{1}{b}\sum_{i=1}^{b} x_{ij}, \quad \sigma_j^2 = \frac{1}{b}\sum_{i=1}^{b}(x_{ij} - \mu_j)^2, \quad \hat{x}_{ij} = \frac{x_{ij} - \mu_j}{\sqrt{\sigma_j^2 + \epsilon}}, \quad y_{ij} = \gamma_j\hat{x}_{ij} + \beta_j \ \ \text{(each feature } j\text{)} \end{equation}
@@ -2622,7 +2622,7 @@ This section shows what SVD looks like geometrically by following what a $2 \tim
 Pressing on a round piece of dough flattens it into an oval. The SVD tells you which direction it spread most and by how much.
 \end{plainbox}
 
-\section{The Condition Number and Computational Stability}
+\section{Matrix Conditioning and Numerical Sensitivity}
 For a square matrix, $|\det(A)| = \sigma_1\sigma_2\cdots\sigma_r$. The $\ell^2$ \textbf{condition number} measures how unevenly $A$ stretches space:
 \begin{equation} \kappa = \frac{\sigma_1}{\sigma_r}. \end{equation}
 %% ----p.51
@@ -3649,7 +3649,7 @@ Chapter 10 covers operations research (OR): the mathematics of making the best d
 Planning the cheapest delivery routes for 50 stops by hand is hopeless. OR provides methods that find the best plan systematically.
 \end{plainbox}
 
-\section{Optimization: The Heart of Operations Research}
+\section{Constrained Optimization Frameworks in Operations Research}
 In machine learning, optimization typically minimizes an unconstrained differentiable loss $L(\vec{\omega})$. In operations research, we minimize an objective $f(\vec{x})$ subject to explicit feasibility constraints:
 \begin{equation} \min_{\vec{x} \in F} f(\vec{x}), \qquad F = \{\vec{x} \in \mathbb{R}^n : g_i(\vec{x}) \leq 0,\ h_j(\vec{x}) = 0\}. \end{equation}
 %% ----p.74
@@ -5540,6 +5540,7 @@ All quantitative benchmarks and derivations below are reproducible in free CPU G
 \item Li, Z., et al.\ (2021). Fourier neural operator for parametric PDEs. \emph{ICLR}; FC-PINO: High-precision physics-informed neural operators via Fourier continuation, arXiv:2211.15960.
 \item Lin, Y., et al.\ (2025). Goedel-Prover-V2: Scaling formal theorem proving with scaffolded data synthesis and self-correction. arXiv:2508.03613.
 \item Lu, L., et al.\ (2021). Learning nonlinear operators via DeepONet. \emph{Nature Machine Intelligence}, 3.
+\item Nelson, H. (2023). \emph{Essential Math for AI: Next-Level Mathematics for Machine Learning}. O'Reilly Media.
 \item NIST (2024). FIPS 203, 204, 205; NIST AI 100-1 (AI RMF 1.0, 2023); NIST AI 100-2 (Adversarial ML taxonomy).
 \item Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \emph{Science}, 366(6464), 447--453.
 \item Pearl, J., \& Mackenzie, D. (2018). \emph{The Book of Why}. Basic Books.
